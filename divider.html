@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoCare voltage divider playground</title>
+<meta name="claude:search" content="An interactive learning page about a flex sensor in a voltage divider. Move a slider to bend a finger, watch the sensor resistance, the output voltage and the 12-bit ADC number (0 to 4095) change, and compare reading once with averaging 20 noisy readings. Thai and English labels, cream and navy circuit drawing.">
+<style>
+:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 4px}
+h2{font-size:21px;line-height:1.2;margin:28px 0 8px}
+p{margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+.badge{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
+.en{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}
+.small{font-size:13px;color:#4a5268}
+.pic{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px;margin-top:12px}
+svg{display:block;width:100%;height:auto}
+label.sl{display:block;font-weight:600;margin:14px 0 2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.num b{display:block;font-size:25px;line-height:1.15}
+.num span{font-size:13px;display:block}
+.formula{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.meter{position:relative;height:96px;margin:10px 4px 0}
+.track{position:absolute;left:0;right:0;top:30px;height:16px;border-radius:8px;background:#e5e1d7}
+.band{position:absolute;top:30px;height:16px;opacity:.9}
+.blab{position:absolute;top:52px;font-size:13px;line-height:1.2;transform:translateX(-50%);text-align:center;width:80px}
+.ptr{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.ptr::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--acc)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:#4a5268}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+button{font:inherit;font-size:15px;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.live .num b{font-size:34px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:8px}
+footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>VoCare · ห้องลองเล่น 3 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>งอนิ้ว แล้วตัวเลขเปลี่ยนอย่างไร<br><span style="font-size:22px">Bend a finger: how does the number change?</span></h1>
+
+<div class="pic"><svg id="pic" viewBox="0 0 400 300" role="img" aria-label="นิ้วกับวงจรแบ่งแรงดัน / Finger and voltage divider"></svg></div>
+
+<label class="sl" for="bend">งอนิ้ว / Finger bend: <span id="bendOut">10%</span></label>
+<input type="range" id="bend" min="0" max="100" value="10" step="1">
+<div class="ends"><span>เหยียดตรง / Straight</span><span>งอสุด / Fully bent</span></div>
+
+<div class="nums">
+<div class="num"><span>ความต้านทาน flex / Flex resistance</span><b id="rOut">–</b></div>
+<div class="num"><span>แรงดันกลาง / Vout</span><b id="vOut">–</b></div>
+<div class="num"><span>ตัวเลข ADC / ADC number</span><b id="aOut">–</b></div>
+</div>
+<div class="formula" id="fOut"></div>
+<div class="formula" id="fOut2" style="margin-top:6px"></div>
+
+<div class="meter" id="meter">
+<div class="track"></div>
+<div class="band" style="left:29.9%;width:10.9%;background:#c9d3e6"></div>
+<div class="band" style="left:51.3%;width:13.6%;background:#f0cdbd"></div>
+<div class="blab" style="left:35.3%">แบมือจริง<br>open hand</div>
+<div class="blab" style="left:58.1%">กำมือจริง<br>fist</div>
+<div class="ptr" id="ptr">ADC</div>
+</div>
+<div class="ends"><span>0</span><span>4095</span></div>
+<p class="small" style="margin-top:6px">แถบสีคือช่วงค่าเฉลี่ยของถุงมือจริงทั้ง 5 นิ้ว: แบมือ 1,225 ถึง 1,670 และกำมือ 2,100 ถึง 2,656 (paper ตาราง 4.2) · The coloured bands are real glove averages over the 5 fingers: open hand 1,225 to 1,670, fist 2,100 to 2,656 (paper Table 4.2).</p>
+
+<p>บอร์ดวัดความต้านทานตรง ๆ ไม่ได้ วัดได้แค่แรงดัน เราจึงต่อ flex sensor กับตัวต้านทาน 20 kΩ เป็นวงจรแบ่งแรงดัน ตัวต้านทานต่อขึ้นไฟ 3.3 V ส่วน flex sensor ต่อลงกราวด์ แล้ววัดแรงดันที่จุดกลาง ยิ่งงอนิ้ว flex sensor ยิ่งต้านไฟมาก แรงดันจุดกลางจึงสูงขึ้น ADC แปลงแรงดันนี้เป็นตัวเลข 0 ถึง 4095 (12 บิต)</p>
+<p class="en">The board cannot measure resistance. It can only measure voltage. So each flex sensor is joined to a 20 kΩ resistor as a voltage divider. The resistor goes up to 3.3 V, the flex sensor goes down to ground, and the board measures the voltage at the middle point. The more the finger bends, the higher the flex resistance, so the middle voltage rises. The ADC turns this voltage into a number from 0 to 4095 (12-bit).</p>
+<p class="small">ค่าจริงจากแหล่งข้อมูล: flex sensor เหยียดตรงราว 10 kΩ และงอ 60 ถึง 110 kΩ (paper ตาราง 3.1) · ในหน้านี้ สไลเดอร์เปลี่ยนความต้านทานแบบเส้นตรงจาก 10 kΩ ถึง 110 kΩ ซึ่งเป็นค่าสมมติเพื่อการเรียน เซนเซอร์จริงไม่ได้เปลี่ยนแบบเส้นตรง และกำมือจริงก็งอไม่สุด<br>From the sources: the flex sensor is about 10 kΩ straight and 60 to 110 kΩ bent (paper Table 3.1). On this page the slider changes the resistance in a straight line from 10 kΩ to 110 kΩ. That mapping is illustrative. A real sensor is not linear, and a real fist does not bend it fully.</p>
+
+<h2>อ่านครั้งเดียว หรือเฉลี่ย 20 ครั้ง / Read once or average 20</h2>
+<p>ตัวเลขที่อ่านแต่ละครั้งแกว่งไปมานิดหน่อยเพราะสัญญาณรบกวน ถุงมือจึงอ่านแต่ละนิ้ว 20 ครั้งแล้วหาค่าเฉลี่ย ลองกดสลับดูว่าตัวเลขนิ่งขึ้นแค่ไหน</p>
+<p class="en">Each single reading wobbles a little because of noise. So the glove reads each finger 20 times and takes the average. Switch between the two buttons and see how much steadier the number gets.</p>
+<div class="toggle" role="group" aria-label="วิธีอ่าน / Reading mode">
+<button id="mOnce" aria-pressed="true">อ่านครั้งเดียว<br>Read once</button>
+<button id="mAvg" aria-pressed="false">เฉลี่ย 20 ครั้ง<br>Average 20</button>
+</div>
+<div class="live">
+<div class="num"><span>ค่าที่อ่านได้ตอนนี้ / Reading now</span><b id="liveOut">–</b></div>
+<div class="num"><span>แกว่ง (มากสุด ลบ น้อยสุด ของ 10 ค่าล่าสุด) / Swing of last 10</span><b id="swingOut">–</b></div>
+</div>
+<div class="strip"><svg id="strip" viewBox="0 0 400 120" role="img" aria-label="10 ค่าล่าสุด / Last 10 readings"></svg></div>
+<p class="small" style="margin-top:6px">ขนาดสัญญาณรบกวนในหน้านี้เป็นค่าสมมติเพื่อการเรียน ส่วนผลจริงจากการจำลองวงจรใน paper คือ เฉลี่ย 20 ครั้งแล้วการแกว่งลดจาก 158 เหลือ 16 (ลดลง 89.9%) และอ่านครบ 5 นิ้วใช้เวลาราว 6.2 มิลลิวินาที · The noise size on this page is illustrative. In the paper's circuit simulation, averaging 20 readings cut the swing from 158 to 16 steps (89.9% less), and reading all 5 fingers takes about 6.2 ms.</p>
+
+<footer>
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขจริงมาจาก paper ของโครงงาน · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. Real numbers come from the project paper. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+</footer>
+</main>
+
+<script>
+{
+const VCC = 3.3, RFIX = 20, R0 = 10, R1 = 110, NOISE = 50; // kΩ; NOISE = illustrative standard deviation in ADC steps
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const rOf = b => R0 + (R1 - R0) * b / 100;
+const vOf = r => VCC * r / (RFIX + r);
+const adcOf = v => Math.round(v / VCC * 4095);
+
+// ---- picture: finger on the left, circuit on the right ----
+const svg = $("pic");
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+const txt = (x, y, s, a) => { const t = el("text", Object.assign({ x, y, "font-size": 13, fill: "#1E2A4A" }, a || {})); t.textContent = s; return t; };
+
+// finger: palm block + 3 segments
+el("rect", { x: 10, y: 150, width: 70, height: 46, rx: 14, fill: "#e9d9c6", stroke: "#1E2A4A", "stroke-width": 1.5 });
+const seg = [];
+let parent = el("g", { transform: "translate(74 162)" });
+const lens = [56, 40, 32];
+for (let i = 0; i < 3; i++) {
+  const g = el("g", {}, parent);
+  el("rect", { x: 0, y: 0, width: lens[i] + 6, height: 24, rx: 11, fill: "#e9d9c6", stroke: "#1E2A4A", "stroke-width": 1.5 }, g);
+  el("rect", { x: 2, y: -3, width: lens[i] + 2, height: 5, rx: 2, fill: "#C85A32" }, g);
+  seg.push(g);
+  parent = el("g", { transform: `translate(${lens[i]} 0)` }, g);
+}
+txt(10, 120, "แถบส้ม = flex sensor", { "font-size": 12 });
+txt(10, 135, "orange strip = flex sensor", { "font-size": 12 });
+
+// circuit
+const X = 290;
+el("path", { d: `M${X} 30V52 M${X} 52l-10 5 20 10-20 10 20 10-20 10 10 5V118 M${X} 118V150 M${X} 150H340 M${X} 150V176`, fill: "none", stroke: "#1E2A4A", "stroke-width": 2.5 });
+el("rect", { x: X - 9, y: 176, width: 18, height: 64, rx: 4, fill: "#fff", stroke: "#C85A32", "stroke-width": 3 });
+el("path", { d: `M${X} 240V262 M${X - 16} 262h32 M${X - 10} 268h20 M${X - 4} 274h8`, fill: "none", stroke: "#1E2A4A", "stroke-width": 2.5 });
+el("circle", { cx: X, cy: 150, r: 5, fill: "#C85A32" });
+el("rect", { x: 340, y: 134, width: 52, height: 32, rx: 6, fill: "#1E2A4A" });
+txt(366, 155, "ADC", { fill: "#fff", "text-anchor": "middle", "font-weight": 700 });
+txt(X, 22, "3.3 V", { "text-anchor": "middle", "font-weight": 700 });
+txt(X - 16, 90, "20 kΩ", { "text-anchor": "end", "font-weight": 700 });
+txt(X - 16, 106, "คงที่ / fixed", { "text-anchor": "end", "font-size": 12 });
+const rLab = txt(X - 16, 206, "", { "text-anchor": "end", "font-weight": 700, fill: "#C85A32" });
+txt(X - 16, 222, "flex sensor", { "text-anchor": "end", "font-size": 12 });
+const vLab = txt(X - 12, 146, "", { "font-weight": 700, fill: "#C85A32", "text-anchor": "end" });
+txt(X, 292, "กราวด์ / ground", { "text-anchor": "middle", "font-size": 12 });
+
+// ---- numbers ----
+let ideal = 0;
+function update() {
+  const b = +$("bend").value, r = rOf(b), v = vOf(r);
+  ideal = adcOf(v);
+  $("bendOut").textContent = b + "%";
+  $("rOut").textContent = r.toFixed(0) + " kΩ";
+  $("vOut").textContent = v.toFixed(2) + " V";
+  $("aOut").textContent = ideal.toLocaleString("en-US");
+  $("fOut").textContent = `Vout = 3.3 × ${r.toFixed(1)} ÷ (20 + ${r.toFixed(1)}) = ${v.toFixed(2)} V`;
+  $("fOut2").textContent = `ADC = ${v.toFixed(2)} ÷ 3.3 × 4095 ≈ ${ideal.toLocaleString("en-US")}`;
+  rLab.textContent = r.toFixed(0) + " kΩ"; vLab.textContent = "Vout " + v.toFixed(2) + " V";
+  const a = b / 100 * 50; // illustrative bend angle per joint
+  seg.forEach((g, i) => g.setAttribute("transform", `rotate(${(a * [0.9, 1.1, 0.8][i]).toFixed(1)} 0 12)`));
+  $("ptr").style.left = (ideal / 4095 * 100) + "%";
+  $("ptr").textContent = "ADC " + ideal.toLocaleString("en-US");
+}
+$("bend").addEventListener("input", update);
+update();
+
+// ---- noise: read once vs average 20 ----
+let avg = false, hist = [];
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const one = () => Math.max(0, Math.min(4095, Math.round(ideal + NOISE * gauss())));
+const read = () => { if (!avg) return one(); let s = 0; for (let i = 0; i < 20; i++) s += one(); return Math.round(s / 20); };
+const strip = $("strip");
+function drawStrip() {
+  strip.innerHTML = "";
+  const lo = ideal - 150, hi = ideal + 150, y = v => 110 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
+  const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); strip.appendChild(e); return e; };
+  mk("line", { x1: 40, x2: 396, y1: y(ideal), y2: y(ideal), stroke: "#5A6270", "stroke-dasharray": "4 4" });
+  const t = mk("text", { x: 36, y: y(ideal) + 4, "font-size": 12, "text-anchor": "end", fill: "#5A6270" }); t.textContent = ideal;
+  const t2 = mk("text", { x: 36, y: 14, "font-size": 12, "text-anchor": "end", fill: "#5A6270" }); t2.textContent = "+150";
+  const t3 = mk("text", { x: 36, y: 114, "font-size": 12, "text-anchor": "end", fill: "#5A6270" }); t3.textContent = "−150";
+  hist.forEach((v, i) => {
+    const x = 60 + i * 36;
+    mk("line", { x1: x, x2: x, y1: y(ideal), y2: y(v), stroke: "#C85A32", "stroke-width": 3 });
+    mk("circle", { cx: x, cy: y(v), r: 6, fill: "#C85A32" });
+  });
+}
+function tick() {
+  hist.push(read()); if (hist.length > 10) hist.shift();
+  $("liveOut").textContent = hist[hist.length - 1].toLocaleString("en-US");
+  $("swingOut").textContent = hist.length > 1 ? (Math.max(...hist) - Math.min(...hist)) : "–";
+  drawStrip();
+}
+const setMode = m => { avg = m; hist = []; $("mOnce").setAttribute("aria-pressed", !m); $("mAvg").setAttribute("aria-pressed", m); tick(); };
+$("mOnce").onclick = () => setMode(false);
+$("mAvg").onclick = () => setMode(true);
+$("bend").addEventListener("change", () => { hist = []; });
+const slow = matchMedia("(prefers-reduced-motion: reduce)").matches;
+setInterval(tick, slow ? 1500 : 500);
+for (let i = 0; i < 10; i++) tick();
+window.__vd = { rOf, vOf, adcOf, get ideal() { return ideal; }, get hist() { return hist.slice(); } };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoCare kNN playground</title>
+<meta name="claude:search" content="An interactive learning page about nearest-neighbour (kNN, k = 1) gesture matching for a smart glove. Drag a hand point on a two-finger map, see the line to the closest taught example, the distance d and a 450 threshold circle. A second mode lets students calculate the distance step by step and check their answers. Thai and English labels, calm cream and navy look.">
+<style>
+:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 4px}
+h2{font-size:21px;line-height:1.2;margin:28px 0 8px}
+p{margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+.badge{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
+.en{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}
+.small{font-size:13px;color:#4a5268}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.tabs button{font-size:15px}
+button{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,circle:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.plot{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px;touch-action:none}
+svg{display:block;width:100%;height:auto}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.num b{display:block;font-size:30px;line-height:1.1}
+.num span{font-size:13px}
+.card{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:center}
+.card .big{font-size:34px;font-weight:700;line-height:1;flex:none}
+button .small{color:inherit}
+.card.ok{background:var(--pine);color:#fff;border:2px solid var(--pine)}
+.card.q{background:#fff;color:var(--slate);border:2.5px dashed var(--slate)}
+.formula{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.scale{position:relative;height:120px;margin:8px 4px 0}
+.bar{position:absolute;left:0;right:0;top:34px;height:14px;border-radius:7px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.tick{position:absolute;top:26px;width:2px;height:30px;background:var(--ink);transform:translateX(-1px)}
+.tl{position:absolute;top:60px;transform:translateX(-50%);font-size:13px;line-height:1.25;text-align:center;width:80px}
+.dmark{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.dmark::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--acc)}
+.calc table{width:100%;border-collapse:collapse;font-size:15px}
+.calc th{font-size:13px;font-weight:600;text-align:left;padding:4px 3px;vertical-align:bottom}
+.calc td{padding:4px 3px;border-top:1px solid var(--line)}
+.calc input{width:100%;font:inherit;font-size:16px;border:1.5px solid #b9b3a5;border-radius:8px;padding:8px 6px;background:#fff;color:var(--ink);min-height:44px}
+.calc input.fixed{background:var(--soft)}
+.calc input.good{border-color:var(--ink);border-width:2.5px}
+.calc input.bad{border-color:var(--acc);border-width:2.5px;background:#fbefe9}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.step h3{margin:0 0 6px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input{max-width:200px}
+.fb{font-size:15px;min-height:1.4em;margin-top:6px}
+.fb.g{color:var(--ink);font-weight:600}
+.fb.b{color:var(--acc);font-weight:600}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>VoCare · ห้องลองเล่น 1 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>kNN: ท่าไหนใกล้ที่สุด<br><span style="font-size:22px">kNN: which taught gesture is closest?</span></h1>
+
+<div class="tabs" role="group" aria-label="โหมด / Mode">
+<button id="tabDrag" aria-pressed="true">ลากจุด / Drag</button>
+<button id="tabCalc" aria-pressed="false">คิด d เอง / Calculate d</button>
+</div>
+
+<section id="paneDrag">
+<p>ท่ามือจริงมีตัวเลข 5 ค่า นิ้วละ 1 ค่า แต่ละค่าอยู่ระหว่าง 0 ถึง 4095 ภาพนี้วาดแค่ 2 ค่า คือนิ้วที่ 1 (โป้ง) กับนิ้วที่ 2 (ชี้) เพื่อให้มองเห็นบนจอได้ ถุงมือจริงใช้ครบทั้ง 5 นิ้ว ลองลากจุด "มือตอนนี้" ไปที่ต่าง ๆ</p>
+<p class="en">A real hand shape is 5 numbers, one per finger, each from 0 to 4095. This picture shows only 2 of them, finger 1 (thumb) and finger 2 (index), so we can see it on a screen. The glove itself uses all 5. Drag the "hand now" point around.</p>
+
+<div class="plot"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="แผนที่ 2 นิ้ว / Two-finger map"></svg></div>
+<p class="small">จุดตัวอย่างทั้ง 15 จุดเป็นค่าสมมติเพื่อการเรียน (กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยกำมือจริงจาก paper ตาราง 4.2) · Taught examples are illustrative values for learning (the "ปวด" group sits around the real fist average in paper Table 4.2). แกนแสดงช่วง 800 ถึง 3200 จากเต็ม 0 ถึง 4095 · Axes show 800 to 3200 of the full 0 to 4095.</p>
+
+<div class="res">
+<div class="num"><span>คำของตัวอย่างที่ใกล้สุด / Nearest word</span><b id="outWord">–</b></div>
+<div class="num"><span>ระยะห่าง d / Distance d</span><b id="outD">–</b></div>
+</div>
+<div class="formula" id="outF"></div>
+<div id="outCard" class="card" aria-live="polite"></div>
+
+<div class="row" style="margin-top:6px">
+<button id="goTaught">วางใกล้ท่าที่สอนแล้ว / Near a taught shape</button>
+<button id="goUntaught">วางที่ท่าที่ไม่ได้สอน / An untaught shape</button>
+</div>
+
+<h2>ระยะ d อยู่ตรงไหนบนเส้นนี้ / Where is d on this line?</h2>
+<div class="scale" id="scale">
+<div class="bar"><i style="width:45%;background:#cfe3d8"></i><i style="width:55%;background:#dfe1e5"></i></div>
+<div class="tick" style="left:20.7%"></div><div class="tl" style="left:20.7%"><b>207</b><br>สอนแล้ว<br>taught</div>
+<div class="tick" style="left:45%;width:3px;background:var(--acc)"></div><div class="tl" style="left:45%;color:var(--acc)"><b>450</b><br>เกณฑ์<br>threshold</div>
+<div class="tick" style="left:69.3%"></div><div class="tl" style="left:69.3%"><b>693</b><br>ไม่ได้สอน<br>untaught</div>
+<div class="dmark" id="dmark" style="left:30%">d</div>
+</div>
+<p class="small" style="margin-top:6px">เส้นนี้ยาว 0 ถึง 1000 · 207 = ท่าที่สอนแล้วที่ไกลสุด · 693 = ท่าที่ไม่ได้สอนที่ใกล้สุด<br>The line runs from 0 to 1000. 207 = farthest taught gesture. 693 = closest untaught shape.</p>
+<p>ในการทดสอบจริงของเรา (ผู้สวมคนเดียว วันที่ 12/12/2026) ท่าที่สอนแล้วอยู่ห่างตัวอย่างไม่เกิน 207 ส่วนท่าที่ไม่ได้สอนอยู่ห่างอย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าตัวอย่างที่ใกล้สุดยังห่างเกิน 450 ถุงมือจะขึ้น "?" และเงียบไว้</p>
+<p class="en">In our real test (one wearer, 12/12/2026), taught gestures were at most 207 away from an example, and untaught shapes were at least 693 away. So we put the threshold in the middle: (207 + 693) ÷ 2 = 450. If even the nearest example is farther than 450, the glove shows "?" and stays silent.</p>
+<p class="small">ระยะ 207 และ 693 คิดจากครบ 5 นิ้ว ส่วนภาพข้างบนคิดจาก 2 นิ้ว · The 207 and 693 values use all 5 fingers; the picture above uses only 2.</p>
+</section>
+
+<section id="paneCalc" class="calc" hidden>
+<p>ลองคิดระยะ d เองทีละขั้น ใช้สูตร d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] คือพีทาโกรัสที่มี 5 ด้าน ใช้เครื่องคิดเลขได้</p>
+<p class="en">Work out the distance d yourself, step by step. d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²] over 5 fingers. It is Pythagoras with 5 sides. You may use a calculator.</p>
+<div class="presets">
+<button id="p1" aria-pressed="true">ข้อ 1: ท่า A กับ "ปวด"<br><span class="small">Gesture A vs "pain"</span></button>
+<button id="p2" aria-pressed="false">ข้อ 2: ท่า B กับ "สบายดี"<br><span class="small">Gesture B vs "fine"</span></button>
+</div>
+<p class="small" id="pNote" style="margin-top:8px"></p>
+
+<div class="step">
+<h3>ขั้น 1 และ 2: ลบ แล้วยกกำลังสอง / Steps 1 and 2: difference, then square</h3>
+<p class="small">แก้ตัวเลข a และ b ได้ถ้าอยากลองท่าของตัวเอง · You can change a and b to try your own numbers.</p>
+<table>
+<thead><tr><th>นิ้ว<br>Finger</th><th>a (ท่าใหม่)<br>new</th><th>b (ตัวอย่าง)<br>example</th><th>ลบ a − b<br>Difference</th><th>ยกกำลังสอง<br>Square</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="row" style="margin-top:8px"><button id="chk12">ตรวจ / Check</button><button id="ans12">ดูเฉลย / Show answer</button></div>
+<div class="fb" id="fb12" aria-live="polite"></div>
+</div>
+
+<div class="step">
+<h3>ขั้น 3: รวมผลยกกำลังสองทั้ง 5 / Step 3: add the 5 squares</h3>
+<div class="row"><input id="sum" inputmode="numeric" aria-label="ผลรวม / Sum"><button id="chk3">ตรวจ / Check</button><button id="ans3">ดูเฉลย / Show answer</button></div>
+<div class="fb" id="fb3" aria-live="polite"></div>
+</div>
+
+<div class="step">
+<h3>ขั้น 4: ถอดรากที่สอง ปัดเป็นจำนวนเต็ม / Step 4: square root, round to a whole number</h3>
+<div class="row"><input id="root" inputmode="numeric" aria-label="ระยะ d / Distance d"><button id="chk4">ตรวจ / Check</button><button id="ans4">ดูเฉลย / Show answer</button></div>
+<div class="fb" id="fb4" aria-live="polite"></div>
+<div id="calcCard" class="card" hidden aria-live="polite"></div>
+</div>
+</section>
+
+<footer>
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขจริงมาจาก paper และ config.py ของโครงงาน · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. Real numbers come from the project paper and config.py. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+</footer>
+</main>
+
+<script>
+{
+const NS = "http://www.w3.org/2000/svg";
+const MAXD = 450;
+const LO = 800, HI = 3200, X0 = 64, X1 = 392, Y0 = 8, Y1 = 354;
+const sx = v => X0 + (v - LO) / (HI - LO) * (X1 - X0);
+const sy = v => Y1 - (v - LO) / (HI - LO) * (Y1 - Y0);
+const ix = px => LO + (px - X0) / (X1 - X0) * (HI - LO);
+const iy = py => LO + (Y1 - py) / (Y1 - Y0) * (HI - LO);
+
+// Illustrative taught examples: [finger 1, finger 2]. 5 per word, like teaching 5 repeats.
+const WORDS = [
+  { w: "ปวด", en: "pain", col: "#C85A32", shape: "c", pts: [[2080,2630],[2130,2690],[2060,2700],[2150,2620],[2090,2660]], lab: [2240,2840] },
+  { w: "น้ำ", en: "water", col: "#1E2A4A", shape: "s", pts: [[1420,2520],[1480,2590],[1440,2600],[1500,2530],[1460,2560]], lab: [1180,2780] },
+  { w: "ช่วยด้วย", en: "help", col: "#7A5C2E", shape: "t", pts: [[2020,1470],[2090,1540],[2060,1450],[2000,1520],[2080,1510]], lab: [2330,1290] }
+];
+const EX = WORDS.flatMap(g => g.pts.map(p => ({ g, p })));
+let hand = [1850, 2350];
+
+const svg = document.getElementById("plot");
+const el = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
+
+// axes and grid
+for (let v = 1000; v <= 3000; v += 500) {
+  el("line", { x1: sx(v), y1: Y0, x2: sx(v), y2: Y1, stroke: "#ece7dc" });
+  el("line", { x1: X0, y1: sy(v), x2: X1, y2: sy(v), stroke: "#ece7dc" });
+  el("text", { x: sx(v), y: Y1 + 16, "font-size": 12, "text-anchor": "middle", fill: "#4a5268" }).textContent = v;
+  el("text", { x: X0 - 4, y: sy(v) + 4, "font-size": 12, "text-anchor": "end", fill: "#4a5268" }).textContent = v;
+}
+el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: "none", stroke: "#b9b3a5" });
+el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A" }).textContent = "นิ้วที่ 1 โป้ง / Finger 1 (thumb)";
+const yl = el("text", { x: 12, y: (Y0 + Y1) / 2, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A", transform: `rotate(-90 12 ${(Y0 + Y1) / 2})` });
+yl.textContent = "นิ้วที่ 2 ชี้ / Finger 2 (index)";
+
+const circ = el("circle", { r: MAXD / (HI - LO) * (X1 - X0), fill: "rgba(31,110,74,0.07)", stroke: "#1F6E4A", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+const link = el("line", { stroke: "#C85A32", "stroke-width": 2.5 });
+const dlab = el("text", { "font-size": 14, "font-weight": 700, fill: "#C85A32", "paint-order": "stroke", stroke: "#fff", "stroke-width": 4 });
+
+// examples
+for (const g of WORDS) {
+  for (const p of g.pts) {
+    const x = sx(p[0]), y = sy(p[1]);
+    if (g.shape === "c") el("circle", { cx: x, cy: y, r: 5.5, fill: g.col });
+    else if (g.shape === "s") el("rect", { x: x - 5, y: y - 5, width: 10, height: 10, fill: g.col });
+    else el("path", { d: `M${x} ${y - 6.5}L${x + 6.5} ${y + 5}L${x - 6.5} ${y + 5}Z`, fill: g.col });
+  }
+  el("text", { x: sx(g.lab[0]), y: sy(g.lab[1]), "font-size": 15, "font-weight": 700, "text-anchor": "middle", fill: g.col }).textContent = `${g.w} / ${g.en}`;
+}
+el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" }).textContent = "วง = รัศมี 450 / circle = radius 450";
+
+// hand point
+const hg = el("g", { tabindex: 0, role: "slider", "aria-label": "มือตอนนี้ / Hand now", style: "cursor:grab" });
+el("circle", { r: 22, fill: "rgba(200,90,50,0.15)" }, hg);
+const hdot = el("circle", { r: 11, fill: "#fff", stroke: "#C85A32", "stroke-width": 4 }, hg);
+const hlab = el("text", { "font-size": 13, "font-weight": 700, fill: "#1E2A4A", "paint-order": "stroke", stroke: "#fff", "stroke-width": 4 });
+
+const dist = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0));
+const $ = id => document.getElementById(id);
+
+function nearest(h) {
+  let best = null;
+  for (const e of EX) { const d = dist(h, e.p); if (!best || d < best.d) best = { ...e, d }; }
+  return best;
+}
+
+function cardHTML(ok, word, en, d) {
+  return ok
+    ? `<div class="big">${word}</div><div><b>จำได้ / Recognised</b><br>d = ${d} ≤ 450 ถุงมือพูดคำนี้ · the glove speaks this word</div>`
+    : `<div class="big">?</div><div><b>เงียบไว้ ไม่เดาคำ / Stays silent</b><br>d = ${d} &gt; 450 ไม่เหมือนท่าไหนพอ · not close enough to any word</div>`;
+}
+
+function draw() {
+  hand = hand.map(v => Math.max(LO, Math.min(HI, Math.round(v))));
+  const n = nearest(hand), d = Math.round(n.d), ok = n.d <= MAXD;
+  const hx = sx(hand[0]), hy = sy(hand[1]), ex = sx(n.p[0]), ey = sy(n.p[1]);
+  hg.setAttribute("transform", `translate(${hx} ${hy})`);
+  hg.setAttribute("aria-valuetext", `${hand[0]}, ${hand[1]}`);
+  hlab.setAttribute("x", hx + 16); hlab.setAttribute("y", hy - 14);
+  hlab.textContent = "มือตอนนี้ / Hand now";
+  if (hx > 230) { hlab.setAttribute("x", hx - 16); hlab.setAttribute("text-anchor", "end"); } else hlab.setAttribute("text-anchor", "start");
+  circ.setAttribute("cx", ex); circ.setAttribute("cy", ey);
+  circ.setAttribute("stroke", ok ? "#1F6E4A" : "#5A6270");
+  circ.setAttribute("fill", ok ? "rgba(31,110,74,0.07)" : "rgba(90,98,112,0.06)");
+  link.setAttribute("x1", hx); link.setAttribute("y1", hy); link.setAttribute("x2", ex); link.setAttribute("y2", ey);
+  dlab.setAttribute("x", (hx + ex) / 2 + 8); dlab.setAttribute("y", (hy + ey) / 2 - 6);
+  dlab.textContent = `d = ${d}`;
+  $("outWord").textContent = n.g.w + " / " + n.g.en;
+  $("outD").textContent = d;
+  $("outD").dataset.raw = n.d;
+  const dx = hand[0] - n.p[0], dy = hand[1] - n.p[1];
+  $("outF").textContent = `d = √(${dx}² + ${dy}²) = √(${(dx * dx).toLocaleString("en-US")} + ${(dy * dy).toLocaleString("en-US")}) = ${d}`;
+  const c = $("outCard");
+  c.className = "card " + (ok ? "ok" : "q");
+  c.dataset.state = ok ? "recognised" : "unknown";
+  c.innerHTML = cardHTML(ok, n.g.w, n.g.en, d);
+  $("dmark").style.left = Math.min(100, d / 10) + "%";
+  $("dmark").textContent = d > 1000 ? "d > 1000" : "d = " + d;
+}
+
+// dragging
+let dragging = false;
+function toData(ev) {
+  const r = svg.getBoundingClientRect();
+  const px = (ev.clientX - r.left) / r.width * 400, py = (ev.clientY - r.top) / r.height * 400;
+  hand = [ix(px), iy(py)];
+  draw();
+}
+svg.addEventListener("pointerdown", ev => { dragging = true; svg.setPointerCapture(ev.pointerId); toData(ev); ev.preventDefault(); });
+svg.addEventListener("pointermove", ev => { if (dragging) toData(ev); });
+svg.addEventListener("pointerup", () => { dragging = false; });
+svg.addEventListener("pointercancel", () => { dragging = false; });
+hg.addEventListener("keydown", ev => {
+  const step = ev.shiftKey ? 100 : 25, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[ev.key];
+  if (k) { hand = [hand[0] + k[0], hand[1] + k[1]]; draw(); ev.preventDefault(); }
+});
+$("goTaught").onclick = () => { hand = [1530, 2480]; draw(); };
+$("goUntaught").onclick = () => { hand = [1450, 1700]; draw(); };
+window.__knn = { setHand: (a, b) => { hand = [a, b]; draw(); }, nearest, EX };
+draw();
+
+// tabs
+const tabs = [["tabDrag", "paneDrag"], ["tabCalc", "paneCalc"]];
+for (const [t, p] of tabs) $(t).onclick = () => { for (const [t2, p2] of tabs) { $(t2).setAttribute("aria-pressed", t2 === t); $(p2).hidden = t2 !== t; } };
+
+// ---------- calculate d yourself ----------
+// Taught examples are real averages (paper Table 4.2). New gestures A and B are made-up practice numbers (Student Manual 3.6).
+const FING = [["โป้ง", "thumb"], ["ชี้", "index"], ["กลาง", "middle"], ["นาง", "ring"], ["ก้อย", "little"]];
+const PRE = {
+  p1: { a: [2050, 2600, 2180, 2340, 2090], b: [2100, 2656, 2224, 2391, 2135], word: "ปวด", en: "pain",
+        note: 'b = ค่าเฉลี่ยกำมือจริง "ปวด" (paper ตาราง 4.2) · a = ท่า A สมมติ กำมือหลวมลงนิดหน่อย (คู่มือ 3.6) · b is the real fist average; a is made up.' },
+  p2: { a: [2100, 2400, 1300, 1400, 1300], b: [1446, 1670, 1225, 1436, 1318], word: "สบายดี", en: "fine",
+        note: 'b = ค่าเฉลี่ยแบมือจริง "สบายดี" (paper ตาราง 4.2) · a = ท่า B สมมติ ท่า OK ที่ไม่ได้สอน (คู่มือ 3.6) · b is the real open-hand average; a is made up.' }
+};
+let cur = "p1";
+const rows = $("rows");
+rows.innerHTML = FING.map((f, i) => `<tr><td>${f[0]}<br><span class="small">${f[1]}</span></td>
+<td><input id="a${i}" class="fixed" inputmode="numeric" aria-label="a ${f[1]}"></td>
+<td><input id="b${i}" class="fixed" inputmode="numeric" aria-label="b ${f[1]}"></td>
+<td><input id="d${i}" inputmode="numeric" aria-label="difference ${f[1]}"></td>
+<td><input id="s${i}" inputmode="numeric" aria-label="square ${f[1]}"></td></tr>`).join("");
+
+const num = s => Number(String(s).replace(/[,\s]/g, "").replace("−", "-"));
+const A = () => FING.map((_, i) => num($("a" + i).value));
+const B = () => FING.map((_, i) => num($("b" + i).value));
+const diffs = () => A().map((v, i) => v - B()[i]);
+const squares = () => diffs().map(v => v * v);
+const total = () => squares().reduce((s, v) => s + v, 0);
+const fmt = v => v.toLocaleString("en-US");
+
+function resetAnswers() {
+  for (let i = 0; i < 5; i++) for (const k of ["d", "s"]) { $(k + i).value = ""; $(k + i).className = ""; }
+  for (const k of ["sum", "root"]) { $(k).value = ""; $(k).className = ""; }
+  for (const k of ["fb12", "fb3", "fb4"]) { $(k).textContent = ""; $(k).className = "fb"; }
+  $("calcCard").hidden = true;
+}
+function load(p) {
+  cur = p;
+  for (const k of ["p1", "p2"]) $(k).setAttribute("aria-pressed", k === p);
+  PRE[p].a.forEach((v, i) => { $("a" + i).value = v; $("b" + i).value = PRE[p].b[i]; });
+  $("pNote").textContent = PRE[p].note;
+  resetAnswers();
+}
+$("p1").onclick = () => load("p1");
+$("p2").onclick = () => load("p2");
+for (let i = 0; i < 5; i++) for (const k of ["a", "b"]) $(k + i).addEventListener("input", resetAnswers);
+
+function mark(input, good) { input.className = good ? "good" : "bad"; return good; }
+function say(id, good, okText, badText) { const f = $(id); f.className = "fb " + (good ? "g" : "b"); f.textContent = good ? okText : badText; }
+
+$("chk12").onclick = () => {
+  const d = diffs(), s = squares(); let all = true;
+  for (let i = 0; i < 5; i++) {
+    const dv = $("d" + i).value.trim(), sv = $("s" + i).value.trim();
+    all = mark($("d" + i), dv !== "" && Math.abs(num(dv)) === Math.abs(d[i])) && all;
+    all = mark($("s" + i), sv !== "" && num(sv) === s[i]) && all;
+  }
+  say("fb12", all, "✓ ถูกทุกช่อง ไปขั้น 3 ได้ · All correct. Go to step 3.",
+      "ช่องที่ขอบสีส้มยังไม่ถูก ลองใหม่ (ค่าติดลบก็ได้ เพราะยกกำลังสองแล้วเป็นบวกเสมอ) · Orange boxes are not right yet. A negative difference is fine: its square is positive.");
+};
+$("ans12").onclick = () => { const d = diffs(), s = squares(); for (let i = 0; i < 5; i++) { $("d" + i).value = d[i]; $("s" + i).value = s[i]; mark($("d" + i), true); mark($("s" + i), true); } say("fb12", true, "นี่คือเฉลย ลองอีกข้อเองนะ · This is the answer. Try the other one yourself.", ""); };
+$("chk3").onclick = () => { const v = $("sum").value.trim(); const g = mark($("sum"), v !== "" && num(v) === total());
+  say("fb3", g, "✓ ถูก ผลรวม = " + fmt(total()) + " · Correct.", "ยังไม่ถูก ลองบวกผลยกกำลังสองทั้ง 5 ช่องอีกครั้ง · Not yet. Add the 5 squares again."); };
+$("ans3").onclick = () => { $("sum").value = total(); mark($("sum"), true); say("fb3", true, "เฉลย: " + fmt(total()) + " · Answer.", ""); };
+function showVerdict() {
+  const d = Math.round(Math.sqrt(total())), ok = d <= MAXD, c = $("calcCard");
+  c.hidden = false; c.className = "card " + (ok ? "ok" : "q"); c.dataset.state = ok ? "recognised" : "unknown";
+  c.innerHTML = ok ? cardHTML(true, PRE[cur].word, PRE[cur].en, d) : cardHTML(false, "", "", d);
+}
+$("chk4").onclick = () => { const v = $("root").value.trim(), d = Math.sqrt(total());
+  const g = mark($("root"), v !== "" && Math.abs(num(v) - d) <= 1);
+  say("fb4", g, "✓ ถูก d ≈ " + Math.round(d) + " · Correct.", "ยังไม่ถูก ใช้ปุ่ม √ บนเครื่องคิดเลขกับผลรวมจากขั้น 3 · Not yet. Use the √ key on the sum from step 3.");
+  if (g) showVerdict(); };
+$("ans4").onclick = () => { const d = Math.round(Math.sqrt(total())); $("root").value = d; mark($("root"), true); say("fb4", true, "เฉลย: d ≈ " + d + " · Answer.", ""); showVerdict(); };
+window.__calc = { total, load };
+load("p1");
+}
+</script>
+</body>
+</html>

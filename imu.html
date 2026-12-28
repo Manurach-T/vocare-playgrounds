@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoCare IMU playground</title>
+<meta name="claude:search" content="An interactive learning page about measuring hand tilt from gravity. It reads the phone's own motion sensor, draws a gravity arrow and the tilt angle, and compares the current pose with two saved poses, you and me, using a 35 degree limit. Sliders simulate tilt on computers without a sensor. Thai and English labels, cream and navy look.">
+<style>
+:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 4px}
+h2{font-size:21px;line-height:1.2;margin:28px 0 8px}
+p{margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+.badge{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
+.warn{border:2px solid var(--acc);border-radius:12px;padding:8px 12px;margin:12px 0;font-size:15px;background:#fff}
+.en{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}
+.small{font-size:13px;color:#4a5268}
+button{font:inherit;font-size:15px;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;width:100%;font-size:17px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.status{font-size:14px;margin:6px 0 0;min-height:1.4em}
+.pic{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px;margin-top:12px}
+svg{display:block;width:100%;height:auto}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.num b{display:block;font-size:27px;line-height:1.15}
+.num span{font-size:13px;display:block}
+.card{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:center}
+.card .big{font-size:30px;font-weight:700;line-height:1.05;flex:none}
+.card.ok{background:var(--pine);color:#fff;border:2px solid var(--pine)}
+.card.q{background:#fff;color:var(--slate);border:2.5px dashed var(--slate)}
+.save{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sliders{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0}
+.sliders label{display:block;font-weight:600;margin-top:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.yaw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>VoCare · ห้องลองเล่น 2 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>มือเอียงแค่ไหน ดูจากแรงโน้มถ่วง<br><span style="font-size:22px">How tilted is the hand? Ask gravity</span></h1>
+<div class="warn">IMU เพิ่มเข้ามาหลังส่ง paper ยังไม่ได้วัดความแม่นยำของคำที่ใช้การเอียง<br>IMU added after the paper; accuracy of tilt words not yet measured.</div>
+
+<button class="main" id="start">เริ่มใช้เซนเซอร์ของมือถือ / Start the phone's motion sensor</button>
+<p class="status" id="status">ถ้าใช้คอมพิวเตอร์ ใช้สไลเดอร์ด้านล่างแทนได้ · On a computer, use the sliders below.</p>
+<p class="small">เปิดลิงก์นี้ใน Safari หรือ Chrome บนมือถือ แอป Claude อ่านเซนเซอร์ไม่ได้ · Open this link in Safari or Chrome on your phone. The Claude app cannot read the sensor.</p>
+
+<div class="pic"><svg id="pic" viewBox="0 0 400 350" role="img" aria-label="มือถือกับลูกศรแรงโน้มถ่วง / Phone and gravity arrow"></svg></div>
+
+<div class="nums">
+<div class="num"><span>เอียงจากแนวราบ / Tilt from flat</span><b id="tilt">–</b></div>
+<div class="num"><span>ห่างจากท่า "คุณ" / From "you"</span><b id="toYou">–</b></div>
+<div class="num"><span>ห่างจากท่า "ฉัน" / From "me"</span><b id="toMe">–</b></div>
+</div>
+<div id="card" class="card" aria-live="polite"></div>
+<div class="yaw" id="yaw">หมุนรอบตัว / Yaw: –</div>
+
+<h2>บันทึกท่าของเธอเอง / Save your own poses</h2>
+<p>ท่าเริ่มต้นสองท่าเป็นค่าสมมติ ("คุณ" = วางราบ, "ฉัน" = เอียงขึ้น 80°) ลองทำท่าด้วยมือถือแล้วกดบันทึก</p>
+<p class="en">The two starting poses are illustrative ("you" = flat, "me" = tilted up 80°). Make each pose with your phone and press save.</p>
+<div class="save">
+<button id="saveYou">บันทึกท่านี้เป็น "คุณ"<br>Save as "you"</button>
+<button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<br>Save as "me"</button>
+</div>
+<p class="small" id="between" style="margin-top:8px"></p>
+<button id="resetPoses" style="margin-top:4px">กลับไปใช้ท่าตัวอย่าง / Back to example poses</button>
+
+<div class="sliders" id="sliders">
+<b>จำลองการเอียงด้วยสไลเดอร์ / Simulate tilt with sliders</b>
+<label for="sb">เอียงหน้าหลัง / Front-back tilt (beta): <span id="sbv"></span></label>
+<input type="range" id="sb" min="-90" max="90" value="20">
+<label for="sg">เอียงซ้ายขวา / Side tilt (gamma): <span id="sgv"></span></label>
+<input type="range" id="sg" min="-90" max="90" value="0">
+<label for="sa">หมุนรอบตัว / Turn around (yaw, alpha): <span id="sav"></span></label>
+<input type="range" id="sa" min="0" max="359" value="0">
+</div>
+
+<h2>ลองทำ 3 อย่าง / Try 3 things</h2>
+<p>1) วางมือถือบนหลังมือ จอหงายขึ้น ชี้นิ้วไปข้างหน้า มือแบนระดับ นี่คือท่า "คุณ" 2) ชี้นิ้วเข้าหาตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมห่างกันเท่าไร 3) ยืนถือท่าเดิมไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หมุนรอบตัว" เปลี่ยน แต่ค่าเอียงแทบไม่เปลี่ยน</p>
+<p class="en">1) Put the phone on the back of your hand, screen up. Point forward with your hand level. This is "you". 2) Point at yourself. Your hand tilts up. This is "me". See how far apart the angles are. 3) Hold one pose and turn your whole body around. The yaw number changes, but the tilt numbers hardly move.</p>
+
+<h2>ถุงมือใช้หลักเดียวกัน / The glove works the same way</h2>
+<p>ถุงมือมีเซนเซอร์ BNO086 ติดอยู่ที่หลังมือ มันวัดแรงโน้มถ่วงใน 3 แกนของมือ เหมือนที่มือถือวัดอยู่ตอนนี้ แรงโน้มถ่วงชี้ลงพื้นเสมอ ถุงมือจึงรู้ว่ามือเอียงไปทางไหน และใช้แค่ทิศแรงโน้มถ่วง ไม่ได้ใช้ทิศเข็มทิศ ผู้ใช้หันตัวไปทางไหน ค่าเอียงก็เท่าเดิม</p>
+<p class="en">The glove has a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, just like your phone is doing now. Gravity always points down, so the glove knows which way the hand is tilted. It uses only the direction of gravity and not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
+<p>ผลที่เราวัดบนถุงมือ (26/12/2026): ท่า "คุณ" กับ "ฉัน" ห่างกัน 79 ถึง 89° ทำท่าเดิมซ้ำต่างกันไม่เกิน 10° และคำที่สอนไว้จะถูกนำมาเทียบก็ต่อเมื่อมือเอียงต่างจากตอนสอนไม่เกิน 35° หมุนตัว 90° แล้วค่าเอียงยังเท่าเดิม</p>
+<p class="en">What we measured on the glove (26/12/2026): "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10°, and a taught word is only compared when the hand's tilt is within 35° of its teaching tilt. After turning the body 90°, the tilt stayed the same.</p>
+<p class="small">บนถุงมือ การเอียงใช้เลือกว่าจะเทียบกับคำไหน แล้วถุงมือยังเทียบค่า 5 นิ้วด้วย kNN เหมือนเดิม หน้านี้แสดงแค่ส่วนการเอียง · On the glove, tilt picks which taught words to compare, and then the glove still compares the 5 finger values with kNN. This page shows only the tilt part.</p>
+
+<footer>
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจาก config.py และ orientation.py · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. Real numbers come from config.py and orientation.py. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+</footer>
+</main>
+
+<script>
+{
+const LIMIT = 35; // ORIENT_MAX_DEG in config.py
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+
+// gravity (pointing down) in the phone's axes, from beta/gamma. Alpha (yaw) is not used.
+function down(beta, gamma) {
+  const b = rad(beta), g = rad(gamma);
+  return [Math.cos(b) * Math.sin(g), -Math.sin(b), -Math.cos(b) * Math.cos(g)];
+}
+// same as orientation.difference(): angle between two unit vectors
+function angle(a, b) {
+  let dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  dot = Math.max(-1, Math.min(1, dot));
+  return deg(Math.acos(dot));
+}
+const EXAMPLE = { you: down(0, 0), me: down(80, 0) }; // illustrative starting poses
+let poses = { you: EXAMPLE.you.slice(), me: EXAMPLE.me.slice() };
+try { const s = JSON.parse(localStorage.getItem("vocare-imu-poses")); if (s && s.you && s.me) poses = s; } catch (e) {}
+const keep = () => { try { localStorage.setItem("vocare-imu-poses", JSON.stringify(poses)); } catch (e) {} };
+
+let cur = { a: 0, b: 20, g: 0 }, source = "sliders";
+
+// ---- picture ----
+const svg = $("pic");
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+const CX = 200, CY = 160;
+const ring = el("g", {});
+el("circle", { cx: CX, cy: CY, r: 140, fill: "none", stroke: "#d9d4c8", "stroke-width": 2 }, ring);
+[["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([t, a]) => {
+  const x = CX + 128 * Math.sin(rad(a)), y = CY - 128 * Math.cos(rad(a)) + 5;
+  const e = el("text", { x, y, "font-size": 14, "text-anchor": "middle", fill: "#5A6270", "font-weight": 700 }, ring); e.textContent = t;
+});
+el("text", { x: 8, y: 344, "font-size": 12, fill: "#5A6270" }).textContent = "วงนอก = ทิศเข็มทิศ (ไม่ได้ใช้) / outer ring = compass (not used)";
+// phone body
+el("rect", { x: CX - 58, y: CY - 104, width: 116, height: 208, rx: 18, fill: "#1E2A4A" });
+el("rect", { x: CX - 50, y: CY - 92, width: 100, height: 184, rx: 10, fill: "#F8F6F1" });
+el("rect", { x: CX - 14, y: CY - 100, width: 28, height: 4, rx: 2, fill: "#5A6270" });
+el("text", { x: CX, y: CY - 76, "font-size": 11, "text-anchor": "middle", fill: "#5A6270" }).textContent = "ด้านบน / top";
+// gravity arrow
+el("defs", {}).innerHTML = '<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C85A32"/></marker>';
+const arrow = el("line", { x1: CX, y1: CY, x2: CX, y2: CY + 60, stroke: "#C85A32", "stroke-width": 7, "stroke-linecap": "round", "marker-end": "url(#ah)" });
+const into = el("g", {});
+el("circle", { cx: CX, cy: CY, r: 13, fill: "#fff", stroke: "#C85A32", "stroke-width": 3 }, into);
+el("path", { d: `M${CX - 7} ${CY - 7}l14 14M${CX + 7} ${CY - 7}l-14 14`, stroke: "#C85A32", "stroke-width": 3 }, into);
+el("circle", { cx: CX, cy: CY, r: 4, fill: "#1E2A4A" });
+const glab = el("text", { x: CX, y: 322, "font-size": 13, "text-anchor": "middle", fill: "#C85A32", "font-weight": 700 });
+glab.textContent = "ลูกศร = แรงโน้มถ่วง / arrow = gravity";
+
+function render() {
+  const d = down(cur.b, cur.g);
+  const tilt = angle(d, [0, 0, -1]);
+  const toYou = angle(d, poses.you), toMe = angle(d, poses.me);
+  $("tilt").textContent = Math.round(tilt) + "°";
+  $("toYou").textContent = Math.round(toYou) + "°";
+  $("toMe").textContent = Math.round(toMe) + "°";
+  // arrow: gravity seen on the screen plane (screen y grows downward)
+  const sx = d[0], sy = -d[1], len = Math.hypot(sx, sy);
+  arrow.setAttribute("x2", CX + sx * 80); arrow.setAttribute("y2", CY + sy * 80);
+  arrow.style.display = len > 0.08 ? "" : "none";
+  into.style.display = len > 0.08 ? "none" : "";
+  ring.setAttribute("transform", `rotate(${-cur.a} ${CX} ${CY})`);
+  // which saved pose matches?
+  const best = toYou <= toMe ? ["คุณ", "you", toYou] : ["ฉัน", "me", toMe];
+  const c = $("card");
+  if (best[2] <= LIMIT) {
+    c.className = "card ok"; c.dataset.state = "match-" + best[1];
+    c.innerHTML = `<div class="big">${best[0]}<br><span style="font-size:18px">${best[1]}</span></div><div><b>เอียงตรงกับท่า "${best[0]}" / Tilt matches "${best[1]}"</b><br>${Math.round(best[2])}° ≤ ${LIMIT}°</div>`;
+  } else {
+    c.className = "card q"; c.dataset.state = "none";
+    c.innerHTML = `<div class="big">?</div><div><b>เอียงไม่ตรงกับท่าไหน / No pose matches this tilt</b><br>ห่างทั้งสองท่าเกิน ${LIMIT}° · more than ${LIMIT}° from both</div>`;
+  }
+  $("yaw").textContent = `หมุนรอบตัว / Yaw (alpha): ${Math.round(cur.a)}° · ไม่ได้ใช้ในการคิดมุมเอียง / not used for tilt`;
+  $("between").textContent = `ท่า "คุณ" กับ "ฉัน" ที่บันทึกไว้ห่างกัน ${Math.round(angle(poses.you, poses.me))}° (บนถุงมือวัดได้ 79 ถึง 89°) · Your saved "you" and "me" are ${Math.round(angle(poses.you, poses.me))}° apart (79 to 89° on the glove).`;
+}
+
+// ---- sliders ----
+function fromSliders() {
+  if (source !== "sliders") return;
+  cur = { a: +$("sa").value, b: +$("sb").value, g: +$("sg").value };
+  $("sbv").textContent = cur.b + "°"; $("sgv").textContent = cur.g + "°"; $("sav").textContent = cur.a + "°";
+  render();
+}
+for (const id of ["sa", "sb", "sg"]) $(id).addEventListener("input", fromSliders);
+
+// ---- the phone's sensor ----
+let perm = null, permState = null, got = false, listening = false;
+try {
+  const u = window.claude && window.claude.use && window.claude.use("permissions");
+  if (u && u.then) u.then(p => { perm = p; if (p && p.state) return Promise.resolve(p.state("motion")).then(s => { permState = s; }); }).catch(() => {});
+} catch (e) {}
+
+function onOrient(ev) {
+  if (ev.beta == null || ev.gamma == null) return;
+  if (!got) { got = true; source = "sensor"; $("sliders").hidden = true; $("status").textContent = "กำลังใช้เซนเซอร์ของมือถือ · Using the phone's motion sensor."; }
+  cur = { a: ev.alpha || 0, b: ev.beta, g: ev.gamma };
+  render();
+}
+function useSliders(msg) {
+  if (!listening && window.DeviceOrientationEvent) { window.addEventListener("deviceorientation", onOrient); listening = true; } // if data still arrives, switch to it
+  source = "sliders"; $("sliders").hidden = false;
+  $("status").textContent = msg;
+  fromSliders();
+}
+function listen() {
+  if (!listening) { window.addEventListener("deviceorientation", onOrient); listening = true; }
+  if (!got) $("status").textContent = "กำลังรอค่าจากเซนเซอร์ · Waiting for the sensor…";
+  setTimeout(() => { if (!got) useSliders("เครื่องนี้ไม่ส่งค่าเซนเซอร์ ใช้สไลเดอร์แทน · No motion data here. Use the sliders instead."); }, 1500);
+}
+$("start").addEventListener("click", () => {
+  // claude.ai: the page must first be allowed to read motion (allowing reloads the page)
+  if (perm && perm.request && permState && permState !== "granted") {
+    if (permState === "unavailable") { useSliders("ที่นี่อ่านเซนเซอร์ไม่ได้ ลองเปิดใน Safari หรือ Chrome ใช้สไลเดอร์แทนก่อน · Motion is unavailable here. Try Safari or Chrome. Use the sliders for now."); return; }
+    Promise.resolve(perm.request(["motion"])).then(() => listen()).catch(() => useSliders("ไม่ได้รับอนุญาต ใช้สไลเดอร์แทน · Permission was not given. Use the sliders."));
+    return;
+  }
+  // iOS asks here, and only from a button tap
+  const DOE = window.DeviceOrientationEvent;
+  if (DOE && typeof DOE.requestPermission === "function") {
+    DOE.requestPermission().then(r => {
+      const DME = window.DeviceMotionEvent;
+      if (DME && typeof DME.requestPermission === "function") DME.requestPermission().catch(() => {});
+      if (r === "granted") listen(); else useSliders("ไม่ได้รับอนุญาต ใช้สไลเดอร์แทน · Permission was not given. Use the sliders.");
+    }).catch(() => useSliders("ที่นี่อ่านเซนเซอร์ไม่ได้ ใช้สไลเดอร์แทน · Motion is unavailable here. Use the sliders."));
+    return;
+  }
+  if (!DOE) { useSliders("เบราว์เซอร์นี้ไม่มีเซนเซอร์ ใช้สไลเดอร์แทน · This browser has no motion sensor. Use the sliders."); return; }
+  listen();
+});
+
+// ---- save poses ----
+$("saveYou").onclick = () => { poses.you = down(cur.b, cur.g); keep(); render(); };
+$("saveMe").onclick = () => { poses.me = down(cur.b, cur.g); keep(); render(); };
+$("resetPoses").onclick = () => { poses = { you: EXAMPLE.you.slice(), me: EXAMPLE.me.slice() }; keep(); render(); };
+
+window.__imu = { down, angle, get cur() { return cur; }, get poses() { return poses; } };
+fromSliders();
+}
+</script>
+</body>
+</html>
