@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoCare kNN playground</title>
-<meta name="claude:search" content="An interactive learning page about nearest-neighbour (kNN, k = 1) gesture matching for a smart glove. Drag a hand point on a two-finger map, see the line to the closest taught example, the distance d and a 450 threshold circle. A second mode lets students calculate the distance step by step and check their answers. Thai and English labels, calm cream and navy look.">
+<meta name="claude:search" content="An interactive learning page about how a smart glove matches hand gestures by finding the nearest taught example (kNN, k = 1). Drag a hand point on a two-finger chart to see the line to the closest example, the distance d and the 450 threshold circle. A second mode lets students work out d step by step and check their answers. Thai and English text, cream and navy colours.">
 <style>
 :root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -62,34 +62,36 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </head>
 <body>
 <main>
-<div class="top"><span>VoCare · ห้องลองเล่น 1 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
-<h1>kNN: ท่าไหนใกล้ที่สุด<br><span style="font-size:22px">kNN: which taught gesture is closest?</span></h1>
+<div class="top"><span>VoCare · หน้าลองเล่น 1 จาก 3 / Playground 1 of 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>kNN: ท่ามือนี้ใกล้ท่าที่สอนไว้ท่าไหนที่สุด<br><span style="font-size:22px">kNN: which taught gesture is this hand closest to?</span></h1>
+<p>ถุงมือ VoCare มี flex sensor ที่นิ้วทั้ง 5 แต่ละนิ้วให้ตัวเลข 0 ถึง 4095 ยิ่งงอนิ้วมาก ตัวเลขยิ่งสูง เวลาสอนคำใหม่ ผู้ใช้ทำท่ามือของคำนั้น แล้วถุงมือเก็บตัวเลขไว้เป็นตัวอย่าง kNN (k-nearest neighbours) คือวิธีที่ถุงมือใช้ตัดสินว่าท่าตอนนี้คือคำอะไร ถุงมือเทียบท่ามือตอนนี้กับตัวอย่างทุกตัว แล้วเลือกตัวอย่างที่ใกล้ที่สุด ความห่างระหว่างสองท่าเรียกว่าระยะ d ยิ่ง d น้อย สองท่ายิ่งเหมือนกัน</p>
+<p class="en">The VoCare glove has a flex sensor on each of the 5 fingers. Each finger gives a number from 0 to 4095, and the more the finger bends, the higher the number. To teach the glove a word, the user makes the hand shape for it, and the glove stores the numbers as examples. kNN (k-nearest neighbours) is how the glove decides which word a hand shape is: it compares the hand right now with every stored example and picks the closest one. How far apart two hand shapes are is called the distance d. The smaller d is, the more alike they are.</p>
 
 <div class="tabs" role="group" aria-label="โหมด / Mode">
-<button id="tabDrag" aria-pressed="true">ลากจุด / Drag</button>
-<button id="tabCalc" aria-pressed="false">คิด d เอง / Calculate d</button>
+<button id="tabDrag" aria-pressed="true">ลากจุดดู / Drag the point</button>
+<button id="tabCalc" aria-pressed="false">คิด d เอง / Work out d</button>
 </div>
 
 <section id="paneDrag">
-<p>ท่ามือจริงมีตัวเลข 5 ค่า นิ้วละ 1 ค่า แต่ละค่าอยู่ระหว่าง 0 ถึง 4095 ภาพนี้วาดแค่ 2 ค่า คือนิ้วที่ 1 (โป้ง) กับนิ้วที่ 2 (ชี้) เพื่อให้มองเห็นบนจอได้ ถุงมือจริงใช้ครบทั้ง 5 นิ้ว ลองลากจุด "มือตอนนี้" ไปที่ต่าง ๆ</p>
-<p class="en">A real hand shape is 5 numbers, one per finger, each from 0 to 4095. This picture shows only 2 of them, finger 1 (thumb) and finger 2 (index), so we can see it on a screen. The glove itself uses all 5. Drag the "hand now" point around.</p>
+<p>จอแสดงได้แค่ 2 มิติ ภาพด้านล่างจึงวาดแค่ 2 นิ้ว คือนิ้วที่ 1 (โป้ง) เป็นแกนนอน และนิ้วที่ 2 (ชี้) เป็นแกนตั้ง ถุงมือจริงคิดครบทั้ง 5 นิ้ว จุดสีต่าง ๆ คือตัวอย่างที่สอนไว้ คำละ 5 จุด ลองลากจุด "มือตอนนี้" (วงกลมขอบสีส้ม) ไปที่ต่าง ๆ เส้นสีส้มจะลากไปหาตัวอย่างที่ใกล้ที่สุด วงเส้นประรอบตัวอย่างนั้นมีรัศมี 450 ตัวเลข 450 นี้คือเกณฑ์ (threshold) หรือระยะไกลที่สุดที่ถุงมือยังนับว่าเป็นท่าเดียวกัน ถ้า "มือตอนนี้" อยู่ในวง ถุงมือจะพูดคำนั้น</p>
+<p class="en">A screen can only show 2 dimensions, so the chart below uses just 2 fingers: finger 1 (thumb) across and finger 2 (index) up. The real glove uses all 5. The coloured marks are taught examples, 5 for each word. Drag the "hand now" point (the circle with the orange edge) around. The orange line goes to the closest example, and the dashed circle around that example has a radius of 450. This 450 is the threshold: the farthest a hand shape can be and still count as the same gesture. If "hand now" is inside the circle, the glove speaks that word.</p>
 
-<div class="plot"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="แผนที่ 2 นิ้ว / Two-finger map"></svg></div>
-<p class="small">จุดตัวอย่างทั้ง 15 จุดเป็นค่าสมมติเพื่อการเรียน (กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยกำมือจริงจาก paper ตาราง 4.2) · Taught examples are illustrative values for learning (the "ปวด" group sits around the real fist average in paper Table 4.2). แกนแสดงช่วง 800 ถึง 3200 จากเต็ม 0 ถึง 4095 · Axes show 800 to 3200 of the full 0 to 4095.</p>
+<div class="plot"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="กราฟ 2 นิ้ว / Two-finger chart"></svg></div>
+<p class="small">ตัวอย่างทั้ง 15 จุดเป็นตัวเลขสมมติเพื่อการเรียน กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยตอนกำมือที่วัดจากถุงมือจริง (รายงานโครงงาน ตาราง 4.2) แกนทั้งสองแสดงแค่ช่วง 800 ถึง 3200 จากช่วงเต็ม 0 ถึง 4095 · All 15 examples are made-up numbers for learning. The "pain" (ปวด) group is placed around the real glove's average fist reading (project report, Table 4.2). Both axes show only 800 to 3200 of the full 0 to 4095 range.</p>
 
 <div class="res">
-<div class="num"><span>คำของตัวอย่างที่ใกล้สุด / Nearest word</span><b id="outWord">–</b></div>
+<div class="num"><span>คำของตัวอย่างที่ใกล้ที่สุด / Word of the closest example</span><b id="outWord">–</b></div>
 <div class="num"><span>ระยะห่าง d / Distance d</span><b id="outD">–</b></div>
 </div>
 <div class="formula" id="outF"></div>
 <div id="outCard" class="card" aria-live="polite"></div>
 
 <div class="row" style="margin-top:6px">
-<button id="goTaught">วางใกล้ท่าที่สอนแล้ว / Near a taught shape</button>
-<button id="goUntaught">วางที่ท่าที่ไม่ได้สอน / An untaught shape</button>
+<button id="goTaught">ย้ายไปใกล้ท่าที่สอนไว้ / Move near a taught gesture</button>
+<button id="goUntaught">ย้ายไปท่าที่ไม่ได้สอน / Move to an untaught gesture</button>
 </div>
 
-<h2>ระยะ d อยู่ตรงไหนบนเส้นนี้ / Where is d on this line?</h2>
+<h2>ระยะ d ตอนนี้ เทียบกับเกณฑ์ 450 / Your d compared with the 450 threshold</h2>
 <div class="scale" id="scale">
 <div class="bar"><i style="width:45%;background:#cfe3d8"></i><i style="width:55%;background:#dfe1e5"></i></div>
 <div class="tick" style="left:20.7%"></div><div class="tl" style="left:20.7%"><b>207</b><br>สอนแล้ว<br>taught</div>
@@ -97,49 +99,49 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 <div class="tick" style="left:69.3%"></div><div class="tl" style="left:69.3%"><b>693</b><br>ไม่ได้สอน<br>untaught</div>
 <div class="dmark" id="dmark" style="left:30%">d</div>
 </div>
-<p class="small" style="margin-top:6px">เส้นนี้ยาว 0 ถึง 1000 · 207 = ท่าที่สอนแล้วที่ไกลสุด · 693 = ท่าที่ไม่ได้สอนที่ใกล้สุด<br>The line runs from 0 to 1000. 207 = farthest taught gesture. 693 = closest untaught shape.</p>
-<p>ในการทดสอบจริงของเรา (ผู้สวมคนเดียว วันที่ 12/12/2026) ท่าที่สอนแล้วอยู่ห่างตัวอย่างไม่เกิน 207 ส่วนท่าที่ไม่ได้สอนอยู่ห่างอย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าตัวอย่างที่ใกล้สุดยังห่างเกิน 450 ถุงมือจะขึ้น "?" และเงียบไว้</p>
-<p class="en">In our real test (one wearer, 12/12/2026), taught gestures were at most 207 away from an example, and untaught shapes were at least 693 away. So we put the threshold in the middle: (207 + 693) ÷ 2 = 450. If even the nearest example is farther than 450, the glove shows "?" and stays silent.</p>
-<p class="small">ระยะ 207 และ 693 คิดจากครบ 5 นิ้ว ส่วนภาพข้างบนคิดจาก 2 นิ้ว · The 207 and 693 values use all 5 fingers; the picture above uses only 2.</p>
+<p class="small" style="margin-top:6px">เส้นนี้แสดงระยะ 0 ถึง 1000 ลูกศรด้านบนคือระยะ d ของจุด "มือตอนนี้" ส่วนขีด 207 และ 693 มาจากการทดสอบจริงที่อธิบายไว้ด้านล่าง<br>The line shows distances from 0 to 1000. The arrow above it marks the d of the "hand now" point. The 207 and 693 marks come from the real test described below.</p>
+<p>เราทดสอบกับถุงมือจริงเมื่อ 12/12/2026 โดยมีผู้สวมคนเดียว เมื่อทำท่าที่สอนไว้แล้ว ระยะ d ถึงตัวอย่างที่ใกล้ที่สุดไม่เกิน 207 เมื่อทำท่าที่ไม่ได้สอน ระยะ d อย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าแม้แต่ตัวอย่างที่ใกล้ที่สุดยังห่างเกิน 450 ถุงมือจะขึ้นเครื่องหมาย "?" และไม่พูดอะไร</p>
+<p class="en">We tested the real glove on 12/12/2026 with one wearer. When the wearer made a taught gesture, d to the closest example was at most 207. When the wearer made an untaught hand shape, d was at least 693. So we put the threshold halfway between: (207 + 693) ÷ 2 = 450. If even the closest example is farther than 450, the glove shows "?" and says nothing.</p>
+<p class="small">ตัวเลข 207 และ 693 คิดจากนิ้วครบทั้ง 5 นิ้ว ส่วน d ในภาพด้านบนคิดจากแค่ 2 นิ้ว · The 207 and 693 values use all 5 fingers. The d in the chart above uses only 2.</p>
 </section>
 
 <section id="paneCalc" class="calc" hidden>
-<p>ลองคิดระยะ d เองทีละขั้น ใช้สูตร d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] คือพีทาโกรัสที่มี 5 ด้าน ใช้เครื่องคิดเลขได้</p>
-<p class="en">Work out the distance d yourself, step by step. d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²] over 5 fingers. It is Pythagoras with 5 sides. You may use a calculator.</p>
+<p>ลองคิดระยะ d เองทีละขั้น ใช้เครื่องคิดเลขได้ สูตรคือ d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] โดย a คือตัวเลขของท่าใหม่ b คือตัวเลขของตัวอย่างที่สอนไว้ และเลข 1 ถึง 5 ที่ห้อยท้ายคือนิ้วที่ 1 ถึง 5 สูตรนี้คือทฤษฎีบทพีทาโกรัส แต่ใช้ผลต่าง 5 ค่าแทน 2 ค่า</p>
+<p class="en">Work out the distance d yourself, step by step. You can use a calculator. The formula is d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²], where a is the new gesture's number, b is the taught example's number, and the small 1 to 5 stand for fingers 1 to 5. It is Pythagoras' theorem with 5 differences instead of 2.</p>
 <div class="presets">
-<button id="p1" aria-pressed="true">ข้อ 1: ท่า A กับ "ปวด"<br><span class="small">Gesture A vs "pain"</span></button>
-<button id="p2" aria-pressed="false">ข้อ 2: ท่า B กับ "สบายดี"<br><span class="small">Gesture B vs "fine"</span></button>
+<button id="p1" aria-pressed="true">ข้อ 1: ท่า A เทียบกับ "ปวด"<br><span class="small">Question 1: gesture A vs "pain"</span></button>
+<button id="p2" aria-pressed="false">ข้อ 2: ท่า B เทียบกับ "สบายดี"<br><span class="small">Question 2: gesture B vs "fine"</span></button>
 </div>
 <p class="small" id="pNote" style="margin-top:8px"></p>
 
 <div class="step">
-<h3>ขั้น 1 และ 2: ลบ แล้วยกกำลังสอง / Steps 1 and 2: difference, then square</h3>
-<p class="small">แก้ตัวเลข a และ b ได้ถ้าอยากลองท่าของตัวเอง · You can change a and b to try your own numbers.</p>
+<h3>ขั้น 1 และ 2: หาผลต่าง a − b แล้วยกกำลังสอง / Steps 1 and 2: find a − b, then square it</h3>
+<p class="small">ช่อง a และ b เติมไว้ให้แล้ว ให้เติมคำตอบในช่องผลต่างและช่องยกกำลังสอง ถ้าอยากลองตัวเลขของตัวเอง แก้ช่อง a และ b ได้ · The a and b boxes are filled in for you. Write your answers in the Difference and Squared boxes. To try your own numbers, change a and b.</p>
 <table>
-<thead><tr><th>นิ้ว<br>Finger</th><th>a (ท่าใหม่)<br>new</th><th>b (ตัวอย่าง)<br>example</th><th>ลบ a − b<br>Difference</th><th>ยกกำลังสอง<br>Square</th></tr></thead>
+<thead><tr><th>นิ้ว<br>Finger</th><th>a (ท่าใหม่)<br>a (new)</th><th>b (ตัวอย่าง)<br>b (example)</th><th>ผลต่าง a − b<br>Difference</th><th>ยกกำลังสอง<br>Squared</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<div class="row" style="margin-top:8px"><button id="chk12">ตรวจ / Check</button><button id="ans12">ดูเฉลย / Show answer</button></div>
+<div class="row" style="margin-top:8px"><button id="chk12">ตรวจคำตอบ / Check</button><button id="ans12">ดูเฉลย / Show answer</button></div>
 <div class="fb" id="fb12" aria-live="polite"></div>
 </div>
 
 <div class="step">
-<h3>ขั้น 3: รวมผลยกกำลังสองทั้ง 5 / Step 3: add the 5 squares</h3>
-<div class="row"><input id="sum" inputmode="numeric" aria-label="ผลรวม / Sum"><button id="chk3">ตรวจ / Check</button><button id="ans3">ดูเฉลย / Show answer</button></div>
+<h3>ขั้น 3: บวกผลยกกำลังสองทั้ง 5 ค่า / Step 3: add up the 5 squared numbers</h3>
+<div class="row"><input id="sum" inputmode="numeric" aria-label="ผลรวม / Sum"><button id="chk3">ตรวจคำตอบ / Check</button><button id="ans3">ดูเฉลย / Show answer</button></div>
 <div class="fb" id="fb3" aria-live="polite"></div>
 </div>
 
 <div class="step">
-<h3>ขั้น 4: ถอดรากที่สอง ปัดเป็นจำนวนเต็ม / Step 4: square root, round to a whole number</h3>
-<div class="row"><input id="root" inputmode="numeric" aria-label="ระยะ d / Distance d"><button id="chk4">ตรวจ / Check</button><button id="ans4">ดูเฉลย / Show answer</button></div>
+<h3>ขั้น 4: ถอดรากที่สองของผลรวม แล้วปัดเป็นจำนวนเต็ม ได้เป็น d / Step 4: take the square root of the sum and round it to a whole number. That is d.</h3>
+<div class="row"><input id="root" inputmode="numeric" aria-label="ระยะ d / Distance d"><button id="chk4">ตรวจคำตอบ / Check</button><button id="ans4">ดูเฉลย / Show answer</button></div>
 <div class="fb" id="fb4" aria-live="polite"></div>
 <div id="calcCard" class="card" hidden aria-live="polite"></div>
 </div>
 </section>
 
 <footer>
-หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขจริงมาจาก paper และ config.py ของโครงงาน · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
-This page is a simulation for learning. Real numbers come from the project paper and config.py. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขที่บอกว่าเป็นค่าจริงมาจากรายงานโครงงาน (paper) และไฟล์ตั้งค่าในโค้ดของถุงมือ (config.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. The numbers marked as real come from the project report (paper) and the glove's settings file (config.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
 </footer>
 </main>
 
@@ -173,9 +175,9 @@ for (let v = 1000; v <= 3000; v += 500) {
   el("text", { x: X0 - 4, y: sy(v) + 4, "font-size": 12, "text-anchor": "end", fill: "#4a5268" }).textContent = v;
 }
 el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: "none", stroke: "#b9b3a5" });
-el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A" }).textContent = "นิ้วที่ 1 โป้ง / Finger 1 (thumb)";
+el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A" }).textContent = "นิ้วที่ 1 (โป้ง) / Finger 1 (thumb)";
 const yl = el("text", { x: 12, y: (Y0 + Y1) / 2, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A", transform: `rotate(-90 12 ${(Y0 + Y1) / 2})` });
-yl.textContent = "นิ้วที่ 2 ชี้ / Finger 2 (index)";
+yl.textContent = "นิ้วที่ 2 (ชี้) / Finger 2 (index)";
 
 const circ = el("circle", { r: MAXD / (HI - LO) * (X1 - X0), fill: "rgba(31,110,74,0.07)", stroke: "#1F6E4A", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
 const link = el("line", { stroke: "#C85A32", "stroke-width": 2.5 });
@@ -191,7 +193,7 @@ for (const g of WORDS) {
   }
   el("text", { x: sx(g.lab[0]), y: sy(g.lab[1]), "font-size": 15, "font-weight": 700, "text-anchor": "middle", fill: g.col }).textContent = `${g.w} / ${g.en}`;
 }
-el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" }).textContent = "วง = รัศมี 450 / circle = radius 450";
+el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" }).textContent = "วง = เกณฑ์ 450 / circle = 450 limit";
 
 // hand point
 const hg = el("g", { tabindex: 0, role: "slider", "aria-label": "มือตอนนี้ / Hand now", style: "cursor:grab" });
@@ -210,8 +212,8 @@ function nearest(h) {
 
 function cardHTML(ok, word, en, d) {
   return ok
-    ? `<div class="big">${word}</div><div><b>จำได้ / Recognised</b><br>d = ${d} ≤ 450 ถุงมือพูดคำนี้ · the glove speaks this word</div>`
-    : `<div class="big">?</div><div><b>เงียบไว้ ไม่เดาคำ / Stays silent</b><br>d = ${d} &gt; 450 ไม่เหมือนท่าไหนพอ · not close enough to any word</div>`;
+    ? `<div class="big">${word}</div><div><b>จำท่าได้ / Recognised</b><br>d = ${d} ≤ 450 ถุงมือจะพูดคำนี้ · The glove speaks this word.</div>`
+    : `<div class="big">?</div><div><b>ไม่พูด ไม่เดา / Stays silent</b><br>d = ${d} &gt; 450 ท่านี้ไม่ใกล้ท่าที่สอนไว้ท่าไหนเลย ถุงมือจึงไม่เดาคำ · Not close enough to any taught gesture, so the glove does not guess.</div>`;
 }
 
 function draw() {
@@ -272,9 +274,9 @@ for (const [t, p] of tabs) $(t).onclick = () => { for (const [t2, p2] of tabs) {
 const FING = [["โป้ง", "thumb"], ["ชี้", "index"], ["กลาง", "middle"], ["นาง", "ring"], ["ก้อย", "little"]];
 const PRE = {
   p1: { a: [2050, 2600, 2180, 2340, 2090], b: [2100, 2656, 2224, 2391, 2135], word: "ปวด", en: "pain",
-        note: 'b = ค่าเฉลี่ยกำมือจริง "ปวด" (paper ตาราง 4.2) · a = ท่า A สมมติ กำมือหลวมลงนิดหน่อย (คู่มือ 3.6) · b is the real fist average; a is made up.' },
+        note: 'b คือค่าเฉลี่ยจริงตอนกำมือของคำ "ปวด" (รายงานโครงงาน ตาราง 4.2) · a คือท่า A ที่สมมติขึ้น เป็นการกำมือที่หลวมกว่านิดหน่อย (คู่มือนักเรียน ข้อ 3.6) · b is the real average for the fist gesture "pain" (project report, Table 4.2). a is gesture A, made up for practice: a slightly looser fist (Student Manual 3.6).' },
   p2: { a: [2100, 2400, 1300, 1400, 1300], b: [1446, 1670, 1225, 1436, 1318], word: "สบายดี", en: "fine",
-        note: 'b = ค่าเฉลี่ยแบมือจริง "สบายดี" (paper ตาราง 4.2) · a = ท่า B สมมติ ท่า OK ที่ไม่ได้สอน (คู่มือ 3.6) · b is the real open-hand average; a is made up.' }
+        note: 'b คือค่าเฉลี่ยจริงตอนแบมือของคำ "สบายดี" (รายงานโครงงาน ตาราง 4.2) · a คือท่า B ที่สมมติขึ้น เป็นท่า OK ที่ไม่ได้สอนไว้ (คู่มือนักเรียน ข้อ 3.6) · b is the real average for the open-hand gesture "fine" (project report, Table 4.2). a is gesture B, made up for practice: an OK sign that was never taught (Student Manual 3.6).' }
 };
 let cur = "p1";
 const rows = $("rows");
@@ -319,13 +321,13 @@ $("chk12").onclick = () => {
     all = mark($("d" + i), dv !== "" && Math.abs(num(dv)) === Math.abs(d[i])) && all;
     all = mark($("s" + i), sv !== "" && num(sv) === s[i]) && all;
   }
-  say("fb12", all, "✓ ถูกทุกช่อง ไปขั้น 3 ได้ · All correct. Go to step 3.",
-      "ช่องที่ขอบสีส้มยังไม่ถูก ลองใหม่ (ค่าติดลบก็ได้ เพราะยกกำลังสองแล้วเป็นบวกเสมอ) · Orange boxes are not right yet. A negative difference is fine: its square is positive.");
+  say("fb12", all, "✓ ถูกทุกช่อง ไปต่อขั้น 3 ได้เลย · All correct. Go on to step 3.",
+      "ช่องที่มีขอบสีส้มยังไม่ถูก ลองอีกครั้งนะ ผลต่างจะใส่เป็นบวกหรือลบก็นับว่าถูก เพราะยกกำลังสองแล้วได้ค่าเดียวกัน · The boxes with an orange border are not right yet. Try again. A difference can be positive or negative; both count, because squaring gives the same number.");
 };
-$("ans12").onclick = () => { const d = diffs(), s = squares(); for (let i = 0; i < 5; i++) { $("d" + i).value = d[i]; $("s" + i).value = s[i]; mark($("d" + i), true); mark($("s" + i), true); } say("fb12", true, "นี่คือเฉลย ลองอีกข้อเองนะ · This is the answer. Try the other one yourself.", ""); };
+$("ans12").onclick = () => { const d = diffs(), s = squares(); for (let i = 0; i < 5; i++) { $("d" + i).value = d[i]; $("s" + i).value = s[i]; mark($("d" + i), true); mark($("s" + i), true); } say("fb12", true, "นี่คือเฉลยของขั้น 1 และ 2 ลองทำอีกข้อด้วยตัวเองดูนะ · These are the answers for steps 1 and 2. Try the other question on your own.", ""); };
 $("chk3").onclick = () => { const v = $("sum").value.trim(); const g = mark($("sum"), v !== "" && num(v) === total());
-  say("fb3", g, "✓ ถูก ผลรวม = " + fmt(total()) + " · Correct.", "ยังไม่ถูก ลองบวกผลยกกำลังสองทั้ง 5 ช่องอีกครั้ง · Not yet. Add the 5 squares again."); };
-$("ans3").onclick = () => { $("sum").value = total(); mark($("sum"), true); say("fb3", true, "เฉลย: " + fmt(total()) + " · Answer.", ""); };
+  say("fb3", g, "✓ ถูกต้อง ผลรวมคือ " + fmt(total()) + " · Correct. The sum is " + fmt(total()) + ".", "ยังไม่ถูก ลองบวกตัวเลขในช่องยกกำลังสองทั้ง 5 ช่องใหม่อีกครั้ง · Not yet. Add the 5 numbers in the Squared column again."); };
+$("ans3").onclick = () => { $("sum").value = total(); mark($("sum"), true); say("fb3", true, "เฉลย: ผลรวมคือ " + fmt(total()) + " · Answer: the sum is " + fmt(total()) + ".", ""); };
 function showVerdict() {
   const d = Math.round(Math.sqrt(total())), ok = d <= MAXD, c = $("calcCard");
   c.hidden = false; c.className = "card " + (ok ? "ok" : "q"); c.dataset.state = ok ? "recognised" : "unknown";
@@ -333,9 +335,9 @@ function showVerdict() {
 }
 $("chk4").onclick = () => { const v = $("root").value.trim(), d = Math.sqrt(total());
   const g = mark($("root"), v !== "" && Math.abs(num(v) - d) <= 1);
-  say("fb4", g, "✓ ถูก d ≈ " + Math.round(d) + " · Correct.", "ยังไม่ถูก ใช้ปุ่ม √ บนเครื่องคิดเลขกับผลรวมจากขั้น 3 · Not yet. Use the √ key on the sum from step 3.");
+  say("fb4", g, "✓ ถูกต้อง d ≈ " + Math.round(d) + " · Correct: d ≈ " + Math.round(d) + ".", "ยังไม่ถูก ใส่ผลรวมจากขั้น 3 ลงเครื่องคิดเลข แล้วกดปุ่ม √ · Not yet. Enter the sum from step 3 on a calculator and press the √ key.");
   if (g) showVerdict(); };
-$("ans4").onclick = () => { const d = Math.round(Math.sqrt(total())); $("root").value = d; mark($("root"), true); say("fb4", true, "เฉลย: d ≈ " + d + " · Answer.", ""); showVerdict(); };
+$("ans4").onclick = () => { const d = Math.round(Math.sqrt(total())); $("root").value = d; mark($("root"), true); say("fb4", true, "เฉลย: d ≈ " + d + " · Answer: d ≈ " + d + ".", ""); showVerdict(); };
 window.__calc = { total, load };
 load("p1");
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoCare IMU playground</title>
-<meta name="claude:search" content="An interactive learning page about measuring hand tilt from gravity. It reads the phone's own motion sensor, draws a gravity arrow and the tilt angle, and compares the current pose with two saved poses, you and me, using a 35 degree limit. Sliders simulate tilt on computers without a sensor. Thai and English labels, cream and navy look.">
+<meta name="claude:search" content="An interactive learning page about measuring hand tilt from gravity. It reads the phone's motion sensor, draws an arrow for the pull of gravity, shows the tilt angle, and compares the current pose with two saved poses, &quot;you&quot; and &quot;me&quot;, using a 35 degree limit. On computers without a sensor, sliders stand in for it. Thai and English text, cream and navy colours.">
 <style>
 :root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -44,58 +44,61 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </head>
 <body>
 <main>
-<div class="top"><span>VoCare · ห้องลองเล่น 2 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
-<h1>มือเอียงแค่ไหน ดูจากแรงโน้มถ่วง<br><span style="font-size:22px">How tilted is the hand? Ask gravity</span></h1>
-<div class="warn">IMU เพิ่มเข้ามาหลังส่ง paper ยังไม่ได้วัดความแม่นยำของคำที่ใช้การเอียง<br>IMU added after the paper; accuracy of tilt words not yet measured.</div>
+<div class="top"><span>VoCare · หน้าลองเล่น 2 จาก 3 / Playground 2 of 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>มือเอียงแค่ไหน ดูได้จากแรงโน้มถ่วง<br><span style="font-size:22px">How tilted is the hand? Gravity tells us</span></h1>
+<p>IMU คือเซนเซอร์ที่วัดการเอียงและการหมุน ถุงมือ VoCare มี IMU ติดอยู่ที่หลังมือ และมือถือก็มีเซนเซอร์แบบเดียวกันอยู่ข้างใน หน้านี้ใช้เซนเซอร์ของมือถือให้ลองดูว่าการวัดมุมเอียงทำงานอย่างไร หน้านี้มีท่าตัวอย่าง 2 ท่า คือ "คุณ" (มือแบนขนานพื้น ชี้ไปข้างหน้า) กับ "ฉัน" (ชี้เข้าหาตัว มือจึงเอียงขึ้น) ถ้ามุมเอียงตอนนี้ห่างจากท่าไหนไม่เกิน 35° หน้านี้จะบอกว่าตรงกับท่านั้น</p>
+<p class="en">An IMU (inertial measurement unit) is a sensor that measures tilt and turning. The VoCare glove has one on the back of the hand, and your phone has the same kind of sensor inside. This page uses your phone's sensor to show how tilt is measured. There are two example poses: "you" (คุณ: hand level, pointing forward) and "me" (ฉัน: pointing at yourself, so the hand tilts up). If the current tilt is within 35° of a pose, the page shows that pose as a match.</p>
+<div class="warn">เราเพิ่ม IMU ให้ถุงมือหลังจากส่งรายงานโครงงาน (paper) ไปแล้ว จึงยังไม่ได้วัดว่าถุงมือจำคำที่ต้องใช้มุมเอียงได้แม่นยำแค่ไหน<br>We added the IMU to the glove after submitting the project report (paper), so we have not yet measured how accurately the glove recognises words that depend on tilt.</div>
 
-<button class="main" id="start">เริ่มใช้เซนเซอร์ของมือถือ / Start the phone's motion sensor</button>
-<p class="status" id="status">ถ้าใช้คอมพิวเตอร์ ใช้สไลเดอร์ด้านล่างแทนได้ · On a computer, use the sliders below.</p>
-<p class="small">เปิดลิงก์นี้ใน Safari หรือ Chrome บนมือถือ แอป Claude อ่านเซนเซอร์ไม่ได้ · Open this link in Safari or Chrome on your phone. The Claude app cannot read the sensor.</p>
+<button class="main" id="start">กดเพื่อใช้เซนเซอร์ของมือถือ / Use my phone's motion sensor</button>
+<p class="status" id="status">ถ้าเปิดบนคอมพิวเตอร์ ให้ใช้แถบเลื่อนด้านล่างแทน · On a computer, use the sliders further down instead.</p>
+<p class="small">บนมือถือ ให้เปิดหน้านี้ใน Safari หรือ Chrome ถ้าเปิดในแอป Claude หน้าเว็บจะอ่านเซนเซอร์ไม่ได้ · On a phone, open this page in Safari or Chrome. Inside the Claude app, the page cannot read the sensor.</p>
 
 <div class="pic"><svg id="pic" viewBox="0 0 400 350" role="img" aria-label="มือถือกับลูกศรแรงโน้มถ่วง / Phone and gravity arrow"></svg></div>
+<p class="small" style="margin-top:6px">ภาพคือมือถือมองจากด้านบน ลูกศรสีส้มชี้ไปทางที่แรงโน้มถ่วงดึง เมื่อมองบนหน้าจอ ถ้ามือถือวางราบ แรงโน้มถ่วงจะดึงทะลุจอลงไปตรง ๆ จึงเห็นเป็นวงกลมมีกากบาทแทนลูกศร วงนอกที่มีตัวอักษร N E S W คือทิศเข็มทิศ ซึ่งไม่ได้ใช้คิดมุมเอียง · The picture shows the phone from above. The orange arrow points the way gravity pulls, as seen on the screen. When the phone lies flat, gravity pulls straight through the screen, so you see a circle with a cross instead of an arrow. The outer ring with N, E, S and W is the compass direction, which is not used to work out tilt.</p>
 
 <div class="nums">
-<div class="num"><span>เอียงจากแนวราบ / Tilt from flat</span><b id="tilt">–</b></div>
-<div class="num"><span>ห่างจากท่า "คุณ" / From "you"</span><b id="toYou">–</b></div>
-<div class="num"><span>ห่างจากท่า "ฉัน" / From "me"</span><b id="toMe">–</b></div>
+<div class="num"><span>มุมเอียงจากแนวราบ / Tilt from flat</span><b id="tilt">–</b></div>
+<div class="num"><span>มุมห่างจากท่า "คุณ" / Angle to "you"</span><b id="toYou">–</b></div>
+<div class="num"><span>มุมห่างจากท่า "ฉัน" / Angle to "me"</span><b id="toMe">–</b></div>
 </div>
 <div id="card" class="card" aria-live="polite"></div>
-<div class="yaw" id="yaw">หมุนรอบตัว / Yaw: –</div>
+<div class="yaw" id="yaw">หันซ้ายขวา (yaw): – · Turning left or right (yaw): –</div>
 
 <h2>บันทึกท่าของเธอเอง / Save your own poses</h2>
-<p>ท่าเริ่มต้นสองท่าเป็นค่าสมมติ ("คุณ" = วางราบ, "ฉัน" = เอียงขึ้น 80°) ลองทำท่าด้วยมือถือแล้วกดบันทึก</p>
-<p class="en">The two starting poses are illustrative ("you" = flat, "me" = tilted up 80°). Make each pose with your phone and press save.</p>
+<p>ตอนเริ่ม ท่า "คุณ" และ "ฉัน" เป็นค่าสมมติ "คุณ" คือมือถือวางราบ ส่วน "ฉัน" คือเอียงขึ้น 80° ลองถือมือถือทำทีละท่า แล้วกดปุ่มบันทึกของท่านั้น หน้านี้จะจำท่าของเธอไว้ในเครื่องนี้</p>
+<p class="en">At the start, "you" and "me" are made-up poses: "you" is the phone lying flat, and "me" is tilted up 80°. Hold your phone in each pose and press that pose's save button. The page remembers your poses on this device.</p>
 <div class="save">
-<button id="saveYou">บันทึกท่านี้เป็น "คุณ"<br>Save as "you"</button>
-<button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<br>Save as "me"</button>
+<button id="saveYou">บันทึกท่านี้เป็น "คุณ"<br>Save this pose as "you"</button>
+<button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<br>Save this pose as "me"</button>
 </div>
 <p class="small" id="between" style="margin-top:8px"></p>
-<button id="resetPoses" style="margin-top:4px">กลับไปใช้ท่าตัวอย่าง / Back to example poses</button>
+<button id="resetPoses" style="margin-top:4px">กลับไปใช้ท่าสมมติตอนเริ่ม / Go back to the starting poses</button>
 
 <div class="sliders" id="sliders">
-<b>จำลองการเอียงด้วยสไลเดอร์ / Simulate tilt with sliders</b>
-<label for="sb">เอียงหน้าหลัง / Front-back tilt (beta): <span id="sbv"></span></label>
+<b>ใช้แถบเลื่อนแทนเซนเซอร์ / Use sliders instead of the sensor</b>
+<label for="sb">เอียงไปหน้าหรือหลัง / Tilt forward or back (beta): <span id="sbv"></span></label>
 <input type="range" id="sb" min="-90" max="90" value="20">
-<label for="sg">เอียงซ้ายขวา / Side tilt (gamma): <span id="sgv"></span></label>
+<label for="sg">เอียงไปซ้ายหรือขวา / Tilt left or right (gamma): <span id="sgv"></span></label>
 <input type="range" id="sg" min="-90" max="90" value="0">
-<label for="sa">หมุนรอบตัว / Turn around (yaw, alpha): <span id="sav"></span></label>
+<label for="sa">หันซ้ายขวา / Turn left or right (yaw, alpha): <span id="sav"></span></label>
 <input type="range" id="sa" min="0" max="359" value="0">
 </div>
 
 <h2>ลองทำ 3 อย่าง / Try 3 things</h2>
-<p>1) วางมือถือบนหลังมือ จอหงายขึ้น ชี้นิ้วไปข้างหน้า มือแบนระดับ นี่คือท่า "คุณ" 2) ชี้นิ้วเข้าหาตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมห่างกันเท่าไร 3) ยืนถือท่าเดิมไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หมุนรอบตัว" เปลี่ยน แต่ค่าเอียงแทบไม่เปลี่ยน</p>
-<p class="en">1) Put the phone on the back of your hand, screen up. Point forward with your hand level. This is "you". 2) Point at yourself. Your hand tilts up. This is "me". See how far apart the angles are. 3) Hold one pose and turn your whole body around. The yaw number changes, but the tilt numbers hardly move.</p>
+<p>1) วางมือถือบนหลังมือ ให้จอหงายขึ้น มือแบนขนานพื้น แล้วชี้นิ้วไปข้างหน้า นี่คือท่า "คุณ"<br>2) หันนิ้วกลับมาชี้ที่ตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมของสองท่าห่างกันกี่องศา<br>3) ถือท่าใดท่าหนึ่งค้างไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หันซ้ายขวา" จะเปลี่ยน แต่มุมเอียงแทบไม่เปลี่ยน</p>
+<p class="en">1) Put the phone on the back of your hand, screen up, with your hand level. Point forward. This is "you".<br>2) Turn your finger to point at yourself. Your hand tilts up. This is "me". Check how many degrees apart the two poses are.<br>3) Hold one pose and turn your whole body around. The yaw (turning) number changes, but the tilt numbers hardly move.</p>
 
 <h2>ถุงมือใช้หลักเดียวกัน / The glove works the same way</h2>
-<p>ถุงมือมีเซนเซอร์ BNO086 ติดอยู่ที่หลังมือ มันวัดแรงโน้มถ่วงใน 3 แกนของมือ เหมือนที่มือถือวัดอยู่ตอนนี้ แรงโน้มถ่วงชี้ลงพื้นเสมอ ถุงมือจึงรู้ว่ามือเอียงไปทางไหน และใช้แค่ทิศแรงโน้มถ่วง ไม่ได้ใช้ทิศเข็มทิศ ผู้ใช้หันตัวไปทางไหน ค่าเอียงก็เท่าเดิม</p>
-<p class="en">The glove has a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, just like your phone is doing now. Gravity always points down, so the glove knows which way the hand is tilted. It uses only the direction of gravity and not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
-<p>ผลที่เราวัดบนถุงมือ (26/12/2026): ท่า "คุณ" กับ "ฉัน" ห่างกัน 79 ถึง 89° ทำท่าเดิมซ้ำต่างกันไม่เกิน 10° และคำที่สอนไว้จะถูกนำมาเทียบก็ต่อเมื่อมือเอียงต่างจากตอนสอนไม่เกิน 35° หมุนตัว 90° แล้วค่าเอียงยังเท่าเดิม</p>
-<p class="en">What we measured on the glove (26/12/2026): "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10°, and a taught word is only compared when the hand's tilt is within 35° of its teaching tilt. After turning the body 90°, the tilt stayed the same.</p>
-<p class="small">บนถุงมือ การเอียงใช้เลือกว่าจะเทียบกับคำไหน แล้วถุงมือยังเทียบค่า 5 นิ้วด้วย kNN เหมือนเดิม หน้านี้แสดงแค่ส่วนการเอียง · On the glove, tilt picks which taught words to compare, and then the glove still compares the 5 finger values with kNN. This page shows only the tilt part.</p>
+<p>IMU ของถุงมือคือเซนเซอร์ BNO086 ที่ติดอยู่ที่หลังมือ เซนเซอร์นี้วัดแรงโน้มถ่วงตามแกนทั้ง 3 ของมือ แบบเดียวกับที่มือถือกำลังวัดอยู่ตอนนี้ แรงโน้มถ่วงดึงลงพื้นเสมอ เมื่อรู้ว่าแรงนี้ดึงไปทางไหนเทียบกับมือ ถุงมือก็รู้ว่ามือเอียงอยู่อย่างไร ถุงมือใช้แค่ทิศของแรงโน้มถ่วง ไม่ใช้ทิศเข็มทิศ ผู้ใช้จะหันไปทางไหน มุมเอียงก็ยังเท่าเดิม</p>
+<p class="en">The glove's IMU is a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, the same way your phone is doing now. Gravity always pulls toward the ground, so the direction of that pull, compared with the hand, tells the glove how the hand is tilted. The glove uses only the direction of gravity, not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
+<p>ผลที่เราวัดบนถุงมือจริงเมื่อ 26/12/2026: ท่า "คุณ" กับ "ฉัน" ห่างกัน 79 ถึง 89° ทำท่าเดิมซ้ำแต่ละครั้งต่างกันไม่เกิน 10° และเมื่อผู้สวมหมุนตัวไป 90° มุมเอียงยังเท่าเดิม ถุงมือตั้งค่าไว้ว่าจะนำคำที่สอนไว้มาเทียบ ก็ต่อเมื่อมือเอียงต่างจากตอนสอนคำนั้นไม่เกิน 35°</p>
+<p class="en">What we measured on the real glove on 26/12/2026: "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10° of each other, and when the wearer turned 90° the tilt stayed the same. The glove is set to compare a taught word only when the hand's tilt is within 35° of the tilt it had when that word was taught.</p>
+<p class="small">บนถุงมือ มุมเอียงใช้คัดก่อนว่าจะเทียบกับคำไหนบ้าง จากนั้นถุงมือจึงเทียบตัวเลขของ 5 นิ้วด้วย kNN (หาตัวอย่างที่ใกล้ที่สุด ดูหน้าลองเล่นที่ 1) หน้านี้แสดงเฉพาะส่วนมุมเอียง · On the glove, tilt first narrows down which taught words to compare. Then the glove compares the 5 finger numbers with kNN (finding the closest taught example; see playground 1). This page shows only the tilt part.</p>
 
 <footer>
-หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจาก config.py และ orientation.py · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
-This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. Real numbers come from config.py and orientation.py. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจากไฟล์โค้ดของถุงมือ (config.py และ orientation.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. The real numbers come from the glove's code files (config.py and orientation.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
 </footer>
 </main>
 
@@ -148,7 +151,7 @@ el("circle", { cx: CX, cy: CY, r: 13, fill: "#fff", stroke: "#C85A32", "stroke-w
 el("path", { d: `M${CX - 7} ${CY - 7}l14 14M${CX + 7} ${CY - 7}l-14 14`, stroke: "#C85A32", "stroke-width": 3 }, into);
 el("circle", { cx: CX, cy: CY, r: 4, fill: "#1E2A4A" });
 const glab = el("text", { x: CX, y: 322, "font-size": 13, "text-anchor": "middle", fill: "#C85A32", "font-weight": 700 });
-glab.textContent = "ลูกศร = แรงโน้มถ่วง / arrow = gravity";
+glab.textContent = "ลูกศร = ทิศแรงโน้มถ่วง / arrow = pull of gravity";
 
 function render() {
   const d = down(cur.b, cur.g);
@@ -168,13 +171,13 @@ function render() {
   const c = $("card");
   if (best[2] <= LIMIT) {
     c.className = "card ok"; c.dataset.state = "match-" + best[1];
-    c.innerHTML = `<div class="big">${best[0]}<br><span style="font-size:18px">${best[1]}</span></div><div><b>เอียงตรงกับท่า "${best[0]}" / Tilt matches "${best[1]}"</b><br>${Math.round(best[2])}° ≤ ${LIMIT}°</div>`;
+    c.innerHTML = `<div class="big">${best[0]}<br><span style="font-size:18px">${best[1]}</span></div><div><b>มุมเอียงตรงกับท่า "${best[0]}" / Tilt matches "${best[1]}"</b><br>${Math.round(best[2])}° ≤ ${LIMIT}°</div>`;
   } else {
     c.className = "card q"; c.dataset.state = "none";
-    c.innerHTML = `<div class="big">?</div><div><b>เอียงไม่ตรงกับท่าไหน / No pose matches this tilt</b><br>ห่างทั้งสองท่าเกิน ${LIMIT}° · more than ${LIMIT}° from both</div>`;
+    c.innerHTML = `<div class="big">?</div><div><b>มุมเอียงไม่ตรงกับท่าไหน / No pose matches this tilt</b><br>ห่างจากทั้งสองท่าเกิน ${LIMIT}° · More than ${LIMIT}° away from both poses</div>`;
   }
-  $("yaw").textContent = `หมุนรอบตัว / Yaw (alpha): ${Math.round(cur.a)}° · ไม่ได้ใช้ในการคิดมุมเอียง / not used for tilt`;
-  $("between").textContent = `ท่า "คุณ" กับ "ฉัน" ที่บันทึกไว้ห่างกัน ${Math.round(angle(poses.you, poses.me))}° (บนถุงมือวัดได้ 79 ถึง 89°) · Your saved "you" and "me" are ${Math.round(angle(poses.you, poses.me))}° apart (79 to 89° on the glove).`;
+  $("yaw").textContent = `หันซ้ายขวา (yaw): ${Math.round(cur.a)}° ไม่ใช้คิดมุมเอียง · Turning left or right (yaw, alpha): ${Math.round(cur.a)}°, not used for tilt`;
+  $("between").textContent = `ตอนนี้ท่า "คุณ" กับ "ฉัน" ที่บันทึกไว้ห่างกัน ${Math.round(angle(poses.you, poses.me))}° (บนถุงมือจริงวัดได้ 79 ถึง 89°) · Your saved "you" and "me" poses are ${Math.round(angle(poses.you, poses.me))}° apart. On the real glove they were 79 to 89° apart.`;
 }
 
 // ---- sliders ----
@@ -195,7 +198,7 @@ try {
 
 function onOrient(ev) {
   if (ev.beta == null || ev.gamma == null) return;
-  if (!got) { got = true; source = "sensor"; $("sliders").hidden = true; $("status").textContent = "กำลังใช้เซนเซอร์ของมือถือ · Using the phone's motion sensor."; }
+  if (!got) { got = true; source = "sensor"; $("sliders").hidden = true; $("status").textContent = "กำลังอ่านค่าจากเซนเซอร์ของมือถือ ลองเอียงมือถือดู · Reading your phone's motion sensor. Try tilting the phone."; }
   cur = { a: ev.alpha || 0, b: ev.beta, g: ev.gamma };
   render();
 }
@@ -207,14 +210,14 @@ function useSliders(msg) {
 }
 function listen() {
   if (!listening) { window.addEventListener("deviceorientation", onOrient); listening = true; }
-  if (!got) $("status").textContent = "กำลังรอค่าจากเซนเซอร์ · Waiting for the sensor…";
-  setTimeout(() => { if (!got) useSliders("เครื่องนี้ไม่ส่งค่าเซนเซอร์ ใช้สไลเดอร์แทน · No motion data here. Use the sliders instead."); }, 1500);
+  if (!got) $("status").textContent = "กำลังรอค่าจากเซนเซอร์… · Waiting for the sensor…";
+  setTimeout(() => { if (!got) useSliders("เครื่องนี้ไม่ส่งค่าจากเซนเซอร์มา ใช้แถบเลื่อนด้านล่างแทนนะ · This device is not sending any motion data. Use the sliders below instead."); }, 1500);
 }
 $("start").addEventListener("click", () => {
   // claude.ai: the page must first be allowed to read motion (allowing reloads the page)
   if (perm && perm.request && permState && permState !== "granted") {
-    if (permState === "unavailable") { useSliders("ที่นี่อ่านเซนเซอร์ไม่ได้ ลองเปิดใน Safari หรือ Chrome ใช้สไลเดอร์แทนก่อน · Motion is unavailable here. Try Safari or Chrome. Use the sliders for now."); return; }
-    Promise.resolve(perm.request(["motion"])).then(() => listen()).catch(() => useSliders("ไม่ได้รับอนุญาต ใช้สไลเดอร์แทน · Permission was not given. Use the sliders."));
+    if (permState === "unavailable") { useSliders("อ่านเซนเซอร์ที่นี่ไม่ได้ ลองเปิดหน้านี้ใน Safari หรือ Chrome ระหว่างนี้ใช้แถบเลื่อนด้านล่างไปก่อน · The sensor cannot be read here. Try opening the page in Safari or Chrome. Until then, use the sliders below."); return; }
+    Promise.resolve(perm.request(["motion"])).then(() => listen()).catch(() => useSliders("ไม่ได้รับอนุญาตให้อ่านเซนเซอร์ ใช้แถบเลื่อนด้านล่างแทน · Permission to read the sensor was not given. Use the sliders below instead."));
     return;
   }
   // iOS asks here, and only from a button tap
@@ -223,11 +226,11 @@ $("start").addEventListener("click", () => {
     DOE.requestPermission().then(r => {
       const DME = window.DeviceMotionEvent;
       if (DME && typeof DME.requestPermission === "function") DME.requestPermission().catch(() => {});
-      if (r === "granted") listen(); else useSliders("ไม่ได้รับอนุญาต ใช้สไลเดอร์แทน · Permission was not given. Use the sliders.");
-    }).catch(() => useSliders("ที่นี่อ่านเซนเซอร์ไม่ได้ ใช้สไลเดอร์แทน · Motion is unavailable here. Use the sliders."));
+      if (r === "granted") listen(); else useSliders("ไม่ได้รับอนุญาตให้อ่านเซนเซอร์ ใช้แถบเลื่อนด้านล่างแทน · Permission to read the sensor was not given. Use the sliders below instead.");
+    }).catch(() => useSliders("อ่านเซนเซอร์ที่นี่ไม่ได้ ใช้แถบเลื่อนด้านล่างแทน · The sensor cannot be read here. Use the sliders below instead."));
     return;
   }
-  if (!DOE) { useSliders("เบราว์เซอร์นี้ไม่มีเซนเซอร์ ใช้สไลเดอร์แทน · This browser has no motion sensor. Use the sliders."); return; }
+  if (!DOE) { useSliders("เบราว์เซอร์นี้อ่านเซนเซอร์การเคลื่อนไหวไม่ได้ ใช้แถบเลื่อนด้านล่างแทน · This browser cannot read a motion sensor. Use the sliders below instead."); return; }
   listen();
 });
 

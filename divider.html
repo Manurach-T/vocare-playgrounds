@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoCare voltage divider playground</title>
-<meta name="claude:search" content="An interactive learning page about a flex sensor in a voltage divider. Move a slider to bend a finger, watch the sensor resistance, the output voltage and the 12-bit ADC number (0 to 4095) change, and compare reading once with averaging 20 noisy readings. Thai and English labels, cream and navy circuit drawing.">
+<meta name="claude:search" content="An interactive learning page about a flex sensor in a voltage divider. Move a slider to bend a finger and watch the sensor's resistance, the output voltage and the 12-bit ADC number (0 to 4095) change. A second part compares reading once with averaging 20 noisy readings. Thai and English text, cream and navy circuit drawing.">
 <style>
 :root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -46,19 +46,21 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </head>
 <body>
 <main>
-<div class="top"><span>VoCare · ห้องลองเล่น 3 จาก 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
-<h1>งอนิ้ว แล้วตัวเลขเปลี่ยนอย่างไร<br><span style="font-size:22px">Bend a finger: how does the number change?</span></h1>
+<div class="top"><span>VoCare · หน้าลองเล่น 3 จาก 3 / Playground 3 of 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<h1>งอนิ้วแล้ว ตัวเลขเปลี่ยนอย่างไร<br><span style="font-size:22px">Bend a finger: how does the number change?</span></h1>
+<p>ถุงมือ VoCare รู้ว่านิ้วงอแค่ไหนจาก flex sensor ซึ่งเป็นแถบบาง ๆ ที่ติดไปตามนิ้ว เมื่อนิ้วงอ ความต้านทานไฟฟ้าของแถบนี้จะสูงขึ้น บอร์ดของถุงมือมี ADC (analog-to-digital converter) ซึ่งแปลงแรงดันไฟฟ้าเป็นตัวเลข 0 ถึง 4095 หน้านี้ให้ลองดูว่าการงอนิ้วกลายเป็นตัวเลขได้อย่างไร</p>
+<p class="en">The VoCare glove senses how much each finger bends with a flex sensor, a thin strip that runs along the finger. When the finger bends, the strip's electrical resistance goes up. The glove's board has an ADC (analog-to-digital converter), which turns a voltage into a number from 0 to 4095. This page shows how a finger bend becomes that number.</p>
 
 <div class="pic"><svg id="pic" viewBox="0 0 400 300" role="img" aria-label="นิ้วกับวงจรแบ่งแรงดัน / Finger and voltage divider"></svg></div>
 
-<label class="sl" for="bend">งอนิ้ว / Finger bend: <span id="bendOut">10%</span></label>
+<label class="sl" for="bend">เลื่อนเพื่องอนิ้ว / Slide to bend the finger: <span id="bendOut">10%</span></label>
 <input type="range" id="bend" min="0" max="100" value="10" step="1">
 <div class="ends"><span>เหยียดตรง / Straight</span><span>งอสุด / Fully bent</span></div>
 
 <div class="nums">
-<div class="num"><span>ความต้านทาน flex / Flex resistance</span><b id="rOut">–</b></div>
-<div class="num"><span>แรงดันกลาง / Vout</span><b id="vOut">–</b></div>
-<div class="num"><span>ตัวเลข ADC / ADC number</span><b id="aOut">–</b></div>
+<div class="num"><span>ความต้านทานของ flex sensor / Flex sensor resistance</span><b id="rOut">–</b></div>
+<div class="num"><span>แรงดันที่จุดกลาง / Middle voltage (Vout)</span><b id="vOut">–</b></div>
+<div class="num"><span>ตัวเลขจาก ADC / ADC number</span><b id="aOut">–</b></div>
 </div>
 <div class="formula" id="fOut"></div>
 <div class="formula" id="fOut2" style="margin-top:6px"></div>
@@ -67,34 +69,34 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 <div class="track"></div>
 <div class="band" style="left:29.9%;width:10.9%;background:#c9d3e6"></div>
 <div class="band" style="left:51.3%;width:13.6%;background:#f0cdbd"></div>
-<div class="blab" style="left:35.3%">แบมือจริง<br>open hand</div>
-<div class="blab" style="left:58.1%">กำมือจริง<br>fist</div>
+<div class="blab" style="left:35.3%">แบมือจริง<br>real open hand</div>
+<div class="blab" style="left:58.1%">กำมือจริง<br>real fist</div>
 <div class="ptr" id="ptr">ADC</div>
 </div>
 <div class="ends"><span>0</span><span>4095</span></div>
-<p class="small" style="margin-top:6px">แถบสีคือช่วงค่าเฉลี่ยของถุงมือจริงทั้ง 5 นิ้ว: แบมือ 1,225 ถึง 1,670 และกำมือ 2,100 ถึง 2,656 (paper ตาราง 4.2) · The coloured bands are real glove averages over the 5 fingers: open hand 1,225 to 1,670, fist 2,100 to 2,656 (paper Table 4.2).</p>
+<p class="small" style="margin-top:6px">แถบสีมาจากถุงมือจริง ค่าเฉลี่ยของแต่ละนิ้วตอนแบมืออยู่ระหว่าง 1,225 ถึง 1,670 และตอนกำมืออยู่ระหว่าง 2,100 ถึง 2,656 (รายงานโครงงาน ตาราง 4.2) · The coloured bands come from the real glove. Each finger's average was between 1,225 and 1,670 with the hand open, and between 2,100 and 2,656 in a fist (project report, Table 4.2).</p>
 
-<p>บอร์ดวัดความต้านทานตรง ๆ ไม่ได้ วัดได้แค่แรงดัน เราจึงต่อ flex sensor กับตัวต้านทาน 20 kΩ เป็นวงจรแบ่งแรงดัน ตัวต้านทานต่อขึ้นไฟ 3.3 V ส่วน flex sensor ต่อลงกราวด์ แล้ววัดแรงดันที่จุดกลาง ยิ่งงอนิ้ว flex sensor ยิ่งต้านไฟมาก แรงดันจุดกลางจึงสูงขึ้น ADC แปลงแรงดันนี้เป็นตัวเลข 0 ถึง 4095 (12 บิต)</p>
-<p class="en">The board cannot measure resistance. It can only measure voltage. So each flex sensor is joined to a 20 kΩ resistor as a voltage divider. The resistor goes up to 3.3 V, the flex sensor goes down to ground, and the board measures the voltage at the middle point. The more the finger bends, the higher the flex resistance, so the middle voltage rises. The ADC turns this voltage into a number from 0 to 4095 (12-bit).</p>
-<p class="small">ค่าจริงจากแหล่งข้อมูล: flex sensor เหยียดตรงราว 10 kΩ และงอ 60 ถึง 110 kΩ (paper ตาราง 3.1) · ในหน้านี้ สไลเดอร์เปลี่ยนความต้านทานแบบเส้นตรงจาก 10 kΩ ถึง 110 kΩ ซึ่งเป็นค่าสมมติเพื่อการเรียน เซนเซอร์จริงไม่ได้เปลี่ยนแบบเส้นตรง และกำมือจริงก็งอไม่สุด<br>From the sources: the flex sensor is about 10 kΩ straight and 60 to 110 kΩ bent (paper Table 3.1). On this page the slider changes the resistance in a straight line from 10 kΩ to 110 kΩ. That mapping is illustrative. A real sensor is not linear, and a real fist does not bend it fully.</p>
+<p>บอร์ดของถุงมือวัดความต้านทานโดยตรงไม่ได้ วัดได้แค่แรงดันไฟฟ้า เราจึงต่อ flex sensor แต่ละตัวกับตัวต้านทานค่าคงที่ 20 kΩ เป็นวงจรแบ่งแรงดัน (voltage divider) ปลายด้านตัวต้านทานต่อกับไฟ 3.3 V ปลายด้าน flex sensor ต่อลงกราวด์ แล้วบอร์ดวัดแรงดันที่จุดกลางระหว่างสองตัวนี้ ยิ่งงอนิ้ว ความต้านทานของ flex sensor ยิ่งสูง แรงดันที่จุดกลางจึงสูงขึ้นตาม จากนั้น ADC แปลงแรงดันนี้เป็นตัวเลข 0 ถึง 4095 ที่ได้ 4096 ระดับเพราะเป็น ADC แบบ 12 บิต (2¹² = 4096)</p>
+<p class="en">The glove's board cannot measure resistance directly. It can only measure voltage. So each flex sensor is wired to a fixed 20 kΩ resistor to make a voltage divider. The resistor's other end connects to 3.3 V, the flex sensor's other end connects to ground, and the board measures the voltage at the point between them. The more the finger bends, the higher the flex sensor's resistance, so the middle voltage goes up. The ADC then turns this voltage into a number from 0 to 4095. There are 4096 steps because it is a 12-bit ADC (2¹² = 4096).</p>
+<p class="small">ค่าจริง: flex sensor ที่เหยียดตรงมีความต้านทานราว 10 kΩ และเมื่องอจะอยู่ที่ 60 ถึง 110 kΩ (รายงานโครงงาน ตาราง 3.1) ส่วนในหน้านี้ แถบเลื่อนเปลี่ยนความต้านทานแบบเส้นตรงจาก 10 kΩ ถึง 110 kΩ ซึ่งเป็นการสมมติเพื่อการเรียน เซนเซอร์จริงไม่ได้เปลี่ยนแบบเส้นตรง และตอนกำมือจริง นิ้วก็ไม่ได้งอเซนเซอร์จนสุด<br>Real values: a straight flex sensor is about 10 kΩ, and a bent one is 60 to 110 kΩ (project report, Table 3.1). On this page, the slider changes the resistance in a straight line from 10 kΩ to 110 kΩ. This straight-line change is made up for learning. A real sensor does not change in a straight line, and a real fist does not bend it all the way.</p>
 
-<h2>อ่านครั้งเดียว หรือเฉลี่ย 20 ครั้ง / Read once or average 20</h2>
-<p>ตัวเลขที่อ่านแต่ละครั้งแกว่งไปมานิดหน่อยเพราะสัญญาณรบกวน ถุงมือจึงอ่านแต่ละนิ้ว 20 ครั้งแล้วหาค่าเฉลี่ย ลองกดสลับดูว่าตัวเลขนิ่งขึ้นแค่ไหน</p>
-<p class="en">Each single reading wobbles a little because of noise. So the glove reads each finger 20 times and takes the average. Switch between the two buttons and see how much steadier the number gets.</p>
+<h2>อ่านครั้งเดียว หรืออ่าน 20 ครั้งแล้วเฉลี่ย / Read once, or read 20 times and average</h2>
+<p>ถึงนิ้วจะอยู่นิ่ง ตัวเลขที่อ่านได้แต่ละครั้งก็ยังแกว่งขึ้นลงนิดหน่อย เพราะมีสัญญาณรบกวน (noise) ถุงมือจึงอ่านแต่ละนิ้ว 20 ครั้งแล้วหาค่าเฉลี่ย ลองกดสลับสองปุ่มด้านล่าง แล้วดูว่าตัวเลขนิ่งขึ้นแค่ไหน</p>
+<p class="en">Even when the finger stays still, each reading wobbles up and down a little because of noise. So the glove reads each finger 20 times and takes the average. Switch between the two buttons below and see how much steadier the number gets.</p>
 <div class="toggle" role="group" aria-label="วิธีอ่าน / Reading mode">
 <button id="mOnce" aria-pressed="true">อ่านครั้งเดียว<br>Read once</button>
-<button id="mAvg" aria-pressed="false">เฉลี่ย 20 ครั้ง<br>Average 20</button>
+<button id="mAvg" aria-pressed="false">อ่าน 20 ครั้งแล้วเฉลี่ย<br>Average of 20</button>
 </div>
 <div class="live">
-<div class="num"><span>ค่าที่อ่านได้ตอนนี้ / Reading now</span><b id="liveOut">–</b></div>
-<div class="num"><span>แกว่ง (มากสุด ลบ น้อยสุด ของ 10 ค่าล่าสุด) / Swing of last 10</span><b id="swingOut">–</b></div>
+<div class="num"><span>ค่าล่าสุดที่อ่านได้ / Latest reading</span><b id="liveOut">–</b></div>
+<div class="num"><span>การแกว่ง: ค่ามากสุด ลบ ค่าน้อยสุด ใน 10 ค่าล่าสุด / Swing: highest minus lowest of the last 10</span><b id="swingOut">–</b></div>
 </div>
 <div class="strip"><svg id="strip" viewBox="0 0 400 120" role="img" aria-label="10 ค่าล่าสุด / Last 10 readings"></svg></div>
-<p class="small" style="margin-top:6px">ขนาดสัญญาณรบกวนในหน้านี้เป็นค่าสมมติเพื่อการเรียน ส่วนผลจริงจากการจำลองวงจรใน paper คือ เฉลี่ย 20 ครั้งแล้วการแกว่งลดจาก 158 เหลือ 16 (ลดลง 89.9%) และอ่านครบ 5 นิ้วใช้เวลาราว 6.2 มิลลิวินาที · The noise size on this page is illustrative. In the paper's circuit simulation, averaging 20 readings cut the swing from 158 to 16 steps (89.9% less), and reading all 5 fingers takes about 6.2 ms.</p>
+<p class="small" style="margin-top:6px">ในกราฟ เส้นประคือค่าที่ควรอ่านได้ถ้าไม่มีสัญญาณรบกวน จุดสีส้มคือ 10 ค่าล่าสุดที่อ่านได้ ขนาดของสัญญาณรบกวนในหน้านี้เป็นค่าสมมติ ส่วนผลจริงมาจากการจำลองวงจรในรายงานโครงงาน: เมื่ออ่าน 20 ครั้งแล้วเฉลี่ย การแกว่งลดจาก 158 เหลือ 16 ระดับ (ลดลง 89.9%) และการอ่านครบ 5 นิ้วใช้เวลาราว 6.2 มิลลิวินาที · In the chart, the dashed line is the number you would get with no noise, and the orange dots are the last 10 readings. The amount of noise on this page is made up. The real result comes from the circuit simulation in the project report: averaging 20 readings cut the swing from 158 to 16 steps (89.9% less), and reading all 5 fingers takes about 6.2 ms.</p>
 
 <footer>
-หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขจริงมาจาก paper ของโครงงาน · VoCare จำท่ามือที่ผู้ใช้สอนเอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการ และไม่ใช่อุปกรณ์การแพทย์<br>
-This page is a simulation for learning. Real numbers come from the project paper. VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขที่บอกว่าเป็นค่าจริงมาจากรายงานโครงงาน (paper) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
+This page is a simulation for learning. The numbers marked as real come from the project report (paper). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
 </footer>
 </main>
 
