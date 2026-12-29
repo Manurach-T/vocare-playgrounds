@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VoCare การ์ดซ้อมตอบ / Practice cards</title>
 <meta name="description" content="การ์ดซ้อมตอบคำถามกรรมการ VoCare TIESF 2027 / Practice cards for the VoCare judge Q&A">
@@ -336,7 +337,7 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
     </div>
     <h1 class="sr">ชุดการ์ด / Decks</h1>
     <div class="decks" id="deckList"></div>
-    <div class="homefoot"><button type="button" id="helpLink">วิธีใช้ / How to use</button><a href="index.html">หน้าลองเล่น / Playgrounds</a></div>
+    <div class="homefoot"><button type="button" id="helpLink">วิธีใช้ / How to use</button><a href="index.html">ศูนย์ซ้อม / Practice hub</a></div>
   </section>
 
   <section id="v-setup" class="wrap" hidden>
@@ -921,6 +922,9 @@ document.addEventListener('keydown', (e) => {
 });
 if (player) loadSettings();
 route();
+// The hub (index.html) shares the player key. If the page comes back from the back/forward cache
+// and the hub changed the player meanwhile, reload so both pages show the same person.
+window.addEventListener('pageshow', (e) => { if (e.persisted && (ls.get(V2 + 'player', null) || null) !== player) location.reload(); });
 
 // offline cache: the worker only covers the cards files (scope "./cards"), never the other pages
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -2,7 +2,8 @@
 // Registered from cards.html with scope "./cards", so it never controls the other playground pages.
 // Strategy: answer from the cache at once, then refresh the cache from the network in the background.
 // v2: player picker and per-player progress, brand webfonts in fonts/.
-const CACHE = 'vocare-cards-v2';
+// v3: footer links to the new hub (index.html); stays in step with the hub's player choice.
+const CACHE = 'vocare-cards-v3';
 const FILES = [
   'cards.html', 'cards-data.js', 'cards-manifest.json',
   'cards-icon.svg', 'cards-icon-180.png', 'cards-icon-192.png', 'cards-icon-512.png',

@@ -1,21 +1,853 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VoCare: หน้าลองเล่น 3 หน้า / 3 playgrounds</title>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ศูนย์ซ้อม VoCare / VoCare practice hub</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="cards-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="cards-icon-180.png">
+<link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body{margin:0;background:#F8F6F1;color:#1E2A4A;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-main{max-width:560px;margin:0 auto;padding:28px 20px}
-h1{font-size:26px;margin:0 0 4px}.sub{color:#5A6270;margin:0 0 20px}
-a.card{display:block;background:#fff;border-radius:16px;padding:16px 18px;margin:0 0 14px;text-decoration:none;color:#1E2A4A;border:1px solid #E6E2D8}
-a.card b{font-size:19px;display:block}a.card span{color:#5A6270;font-size:15px}
-.note{font-size:14px;color:#5A6270;margin-top:20px}
-.bar{display:inline-block;width:6px;border-radius:3px;background:#1E2A4A;margin-right:3px;vertical-align:middle}
-</style></head><body><main>
-<p><span class="bar" style="height:14px"></span><span class="bar" style="height:22px"></span><span class="bar" style="height:26px"></span><span class="bar" style="height:18px;background:#C85A32"></span><span class="bar" style="height:11px"></span> <b>VoCare</b></p>
-<h1>ถุงมือ VoCare ทำงานอย่างไร<br><span style="font-size:19px">How does the VoCare glove work?</span></h1>
-<p class="sub">VoCare เป็นถุงมือที่จำท่ามือซึ่งผู้ใช้สอนไว้ แล้วพูดคำของท่านั้นออกมา แต่ละหน้าอธิบายการทำงานหนึ่งส่วน และให้ลองลาก ลองเลื่อน หรือเอียงมือถือดูได้<br>VoCare is a glove that learns hand shapes its user teaches it, then speaks the word for each one. Each page below explains one part of how it works, and you can drag, slide or tilt your phone to try it.</p>
-<a class="card" href="knn.html"><b>kNN · ท่าไหนใกล้ที่สุด</b><span>ถุงมือเลือกคำอย่างไร ลากจุดท่ามือแล้วดูระยะ d ถึงท่าที่สอนไว้ ถ้า d เกินเกณฑ์ 450 ถุงมือจะไม่พูด / How the glove picks a word. Drag a hand point and watch its distance d to the taught gestures. If d is over the 450 threshold, the glove stays silent.</span></a>
-<a class="card" href="imu.html"><b>IMU · มือเอียงแค่ไหน</b><span>IMU คือเซนเซอร์วัดการเอียงและการหมุน หน้านี้ใช้เซนเซอร์ในมือถือของเธอ แสดงทิศของแรงโน้มถ่วงและมุมเอียง / An IMU is a sensor that measures tilt and turning. This page uses your phone's sensor to show the pull of gravity and the tilt angle.</span></a>
-<a class="card" href="divider.html"><b>วงจรแบ่งแรงดัน · งอนิ้วแล้วได้ตัวเลข</b><span>เลื่อนแถบเพื่องอนิ้ว แล้วดูแรงดันไฟฟ้าและตัวเลข 0 ถึง 4095 ที่บอร์ดอ่านได้ / Voltage divider: bend a finger with a slider and see the voltage and the number from 0 to 4095 that the board reads.</span></a>
-<a class="card" href="cards.html"><b>การ์ดซ้อมตอบ / Practice cards</b><span>การ์ดพลิกสำหรับซ้อมตอบกรรมการ มีคำถามกรรมการ 40 ข้อ การ์ดอธิบายกลับ และตัวเลขที่ต้องจำ ใช้บนมือถือได้แม้ไม่มีเน็ต / Flashcards for the judge Q&amp;A: 40 judge questions, explain-back cards and the numbers to remember. Works on a phone, even offline.</span></a>
-<p class="note">หน้าลองเล่นทั้ง 3 หน้าเป็นการจำลองเพื่อการเรียนรู้ ไม่ใช่ถุงมือจริง · VoCare ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>The three playgrounds are simulations for learning. VoCare does not translate Thai Sign Language or any official sign language, and it is not a medical device.</p>
-</main></body></html>
+/* Same self-hosted brand fonts and Five-Bar Voice tokens as cards.html, so the site reads as one product. */
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;font-display:swap;src:url("fonts/plus-jakarta-sans-400-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:light;
+  --bg:#F8F6F1;--surface:#FFFFFF;--mist:#F2F0EB;--stone:#E6E2D8;--ink:#181A1F;--head:#1E2A4A;--slate:#5A6270;
+  --pine:#1F6E4A;--acc:#C85A32;--acc-deep:#A8492A;--link:#A8492A;
+  --solid:#1E2A4A;--on-solid:#FFFFFF;--on-solid-2:#C9CFDC;
+  --line:#E6E2D8;
+  --shadow:0 1px 2px rgba(16,23,43,.06),0 12px 32px -12px rgba(16,23,43,.18);
+  --av-oshi:#A8492A;--av-oshi-fg:#FFFFFF;--av-kin:#1E2A4A;--av-kin-fg:#FFFFFF;--av-idea:#E6E2D8;--av-idea-fg:#1E2A4A;
+  --head-font:"Plus Jakarta Sans","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body-font:"IBM Plex Sans Thai","Plus Jakarta Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r-s:10px;--r-m:18px;--r-l:28px;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#10172B;--surface:#1E2A4A;--mist:#27355A;--stone:#33426B;--ink:#F8F6F1;--head:#F8F6F1;--slate:#C9CFDC;
+  --pine:#3E9B6E;--link:#F0A07F;
+  --solid:#F8F6F1;--on-solid:#10172B;--on-solid-2:#3A4560;
+  --line:#2C3A60;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -14px rgba(0,0,0,.6);
+  --av-oshi:#F0A07F;--av-oshi-fg:#10172B;--av-kin:#C9CFDC;--av-kin-fg:#10172B;--av-idea:#3A4A78;--av-idea-fg:#F8F6F1;
+}}
+
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:var(--stone) var(--bg);scrollbar-width:thin;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body-font);overflow-x:clip;caret-color:var(--acc)}
+::selection{background:var(--head);color:var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px;border:2px solid var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--head);text-underline-offset:3px;text-decoration-thickness:1px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.en{display:block;font-size:.84em;line-height:1.4;color:var(--slate);font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header (same as cards.html) ---------- */
+header.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 0;min-height:48px;color:var(--head);text-decoration:none;border-radius:var(--r-s)}
+.brand .mark{width:30px;height:27px;flex:none}
+.brand h1{margin:0;font-weight:600;font-size:16px;line-height:1.2;color:var(--head)}
+.brand h1 .en{font-size:12px;font-family:var(--head-font)}
+.pchip{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px 4px 4px;font-size:15px;font-weight:600;line-height:1.1;color:var(--head)}
+.pchip:hover{border-color:var(--slate)}
+.pchip svg.i{width:18px;height:18px;color:var(--slate)}
+.av{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;font:800 17px/1 var(--head-font);letter-spacing:-.02em;background:var(--av-kin);color:var(--av-kin-fg)}
+.av[data-p=oshi]{background:var(--av-oshi);color:var(--av-oshi-fg)}
+.av[data-p=idea]{background:var(--av-idea);color:var(--av-idea-fg)}
+.av.lg{width:48px;height:48px;font-size:21px}
+.av.sm{width:34px;height:34px;font-size:15px}
+
+/* ---------- shared type ---------- */
+section{padding-top:8px}
+h2{font:700 24px/1.25 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:36px 0 14px;text-wrap:balance}
+h2 .en{font-size:15px;letter-spacing:0;font-weight:500;margin-top:2px;font-family:var(--head-font)}
+h3{font-size:18px;line-height:1.35;font-weight:600;color:var(--head);margin:28px 0 10px}
+h3 .en{display:inline;font-size:14px;margin-left:6px;font-family:var(--head-font);font-weight:500}
+p{margin:0 0 10px}
+.hint{font-size:14px;line-height:1.5;color:var(--slate);margin:8px 0 0}
+.hint .en{font-size:13px}
+
+.countdown{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:var(--slate);margin:20px 0 0}
+.countdown svg.i{width:20px;height:20px;margin-top:2px}
+.countdown b{color:var(--ink);font-weight:600}
+.countdown .en{font-size:13px}
+
+.jump{display:flex;flex-wrap:wrap;gap:6px 6px;margin:14px 0 0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--mist);color:var(--head);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
+.jump a:hover{background:var(--stone)}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);overflow:hidden}
+.panel+.panel{margin-top:12px}
+.pad{padding:18px 16px}
+
+/* greeting / player choice */
+.greet{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.greet .hi{font-size:20px;font-weight:600;line-height:1.3;color:var(--head)}
+.greet .hi .en{font-size:14px;font-family:var(--head-font);font-weight:500}
+.greet .part{grid-column:1/-1;font-size:15px;line-height:1.5;margin:10px 0 0}
+.greet .part b{font-weight:600;color:var(--head)}
+.greet .part .en{font-size:13px}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;color:var(--head);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.pickq{font-size:18px;font-weight:600;color:var(--head);line-height:1.35;margin:0 0 12px}
+.pickq .en{font-size:14px;font-family:var(--head-font);font-weight:500}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-m);padding:10px 12px;min-height:64px;color:var(--ink)}
+.prow:hover{border-color:var(--slate)}
+.prow .pname{display:block;font-size:18px;font-weight:600;line-height:1.25;color:var(--head)}
+.prow .pname .en{display:inline;font-size:14px;font-family:var(--head-font);font-weight:500;margin-left:6px}
+.prow .ppart{display:block;font-size:14px;line-height:1.4;color:var(--slate);margin-top:2px}
+.prow>svg.i{color:var(--slate)}
+.prow[aria-current=true]{border-color:var(--head)}
+.prow[aria-current=true]>svg.i{color:var(--head)}
+
+/* day card */
+.dayhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:18px 16px 4px}
+.dbadge{display:grid;place-items:center;width:58px;height:62px;border-radius:var(--r-s);background:var(--solid);color:var(--on-solid);text-align:center;line-height:1}
+.dbadge span{font:700 11px/1 var(--head-font);letter-spacing:.08em;color:var(--on-solid-2);margin-bottom:-8px}
+.dbadge b{font:800 26px/1 var(--head-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dstate{font-size:14px;color:var(--slate);line-height:1.4}
+.dtitle{font-size:20px;font-weight:600;line-height:1.3;color:var(--head)}
+.dtitle .en{font-size:14px;font-family:var(--head-font);font-weight:500}
+.prenote{margin:12px 16px 0;font-size:15px;line-height:1.55;background:var(--mist);border-radius:var(--r-s);padding:10px 12px}
+.prenote .en{font-size:13px}
+.tasks{list-style:none;margin:8px 0 0;padding:0 16px}
+.task{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.task input{appearance:none;-webkit-appearance:none;margin:1px 0 0;width:28px;height:28px;border:2px solid var(--slate);border-radius:8px;background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.task input:checked{background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.2'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--pine)}
+.task label{font-size:16px;line-height:1.55;cursor:pointer}
+.task label .en{font-size:14px;margin-top:2px}
+.task input:checked+label{color:var(--slate)}
+.task .links{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.task.plain{grid-template-columns:1fr}
+.task.plain .links{grid-column:1}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px 5px 10px;color:var(--head);text-decoration:none;font-size:15px;font-weight:600;line-height:1.15}
+.lk:hover{border-color:var(--slate)}
+.lk svg.i{width:20px;height:20px;color:var(--slate)}
+.lk small{display:block;font-size:12px;font-weight:400;color:var(--slate);margin-top:1px}
+.send{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:6px 16px 16px;background:var(--mist);border-radius:var(--r-s);padding:12px 14px;font-size:15px;line-height:1.5}
+.send svg.i{color:var(--head);margin-top:1px}
+.send b{display:block;font-weight:600;color:var(--head)}
+.send ul{margin:4px 0 0;padding-left:18px}
+.send li{margin:2px 0}
+.send .en{font-size:13px}
+
+/* numbered path, list rows */
+.rows{list-style:none;margin:0;padding:0}
+.rows>li+li{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:16px}
+.step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--mist);color:var(--head);font:700 15px/1 var(--head-font);font-variant-numeric:tabular-nums;margin-top:1px}
+.step .t{font-size:17px;font-weight:600;line-height:1.4;color:var(--head)}
+.step .t .en{font-size:14px;font-family:var(--head-font);font-weight:500}
+.step .why{font-size:15px;line-height:1.55;margin-top:6px}
+.step .why .en{font-size:13px}
+.step .when{font-size:14px;color:var(--slate);margin-top:6px;font-variant-numeric:tabular-nums}
+.step .links{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.aside{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:12px;font-size:15px;line-height:1.55;background:var(--mist);border-radius:var(--r-s);padding:12px 14px}
+.aside .en{font-size:13px}
+.aside svg.i{color:var(--head)}
+
+/* whole plan */
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pday{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;background:var(--surface);border:2px solid transparent;border-radius:var(--r-m);padding:14px 14px 14px 12px;box-shadow:var(--shadow)}
+.pday .pd{text-align:center;color:var(--head);line-height:1.15}
+.pday .pd b{display:block;font:800 22px/1.1 var(--head-font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pday .pd span{display:block;font-size:13px;color:var(--slate)}
+.pday .pd .tag{display:inline-block;margin-top:6px;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
+.pday .pd .done{display:inline-flex;margin-top:6px;color:var(--pine)}
+.pday .pt{font-size:17px;font-weight:600;line-height:1.35;color:var(--head)}
+.pday .pt .en{font-size:13px;font-family:var(--head-font);font-weight:500}
+.pday ul{margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
+.pday li{margin:3px 0}
+.pday li .en{font-size:13px}
+.pday .ps{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.pday .ps svg.i{width:18px;height:18px;color:var(--head);margin-top:2px}
+.pday .ps .en{font-size:13px}
+.pday[aria-current=date]{border-color:var(--head)}
+
+/* file rows */
+.frow{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:start;padding:14px 14px 14px 16px;color:var(--ink);text-decoration:none;min-height:64px}
+.frow:hover{background:color-mix(in srgb,var(--mist) 60%,transparent)}
+.frow:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+.frow .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--head)}
+.frow .ic svg.i{width:20px;height:20px}
+.frow .fn{font-size:17px;font-weight:600;line-height:1.35;color:var(--head)}
+.frow .fn .en{display:inline;font-size:14px;font-family:var(--head-font);font-weight:500;margin-left:4px}
+.frow .fn .mine{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.frow dl{margin:6px 0 0;font-size:15px;line-height:1.5}
+.frow dt{font-size:13px;font-weight:600;color:var(--slate);margin-top:6px}
+.frow dt:first-child{margin-top:0}
+.frow dd{margin:0}
+.frow dd .en{font-size:13px}
+.frow .src{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:13px;color:var(--link);font-weight:600}
+.frow .src svg.i{width:16px;height:16px}
+.frow>svg.i{color:var(--slate);margin-top:10px}
+.gnote{font-size:15px;line-height:1.55;margin:0 0 10px}
+.gnote .en{font-size:13px}
+.warn{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--mist);border:1.5px solid var(--stone);border-radius:var(--r-s);padding:12px 14px;margin:0 0 10px;font-size:15px;line-height:1.5}
+.warn b{font-weight:600}
+.warn .en{font-size:13px}
+.warn svg.i{color:var(--head)}
+.more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 16px;cursor:pointer;font-size:15px;font-weight:600;color:var(--head);border-top:1px solid var(--line)}
+.more summary::-webkit-details-marker{display:none}
+.more summary .en{display:inline;font-size:13px;margin-left:4px}
+.more summary svg.i{transition:transform .3s var(--ease);color:var(--slate)}
+.more[open] summary svg.i{transform:rotate(180deg)}
+.more .rows{border-top:1px solid var(--line)}
+.lineonly{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 16px;font-size:15px;line-height:1.5}
+.lineonly .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--head)}
+.lineonly b{display:block;font-size:16px;font-weight:600;color:var(--head)}
+.lineonly .en{font-size:13px}
+
+/* send rows */
+.srow{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:16px}
+.srow .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--head)}
+.srow .st{font-size:17px;font-weight:600;line-height:1.35;color:var(--head)}
+.srow .st .en{font-size:13px;font-family:var(--head-font);font-weight:500}
+.srow p{font-size:15px;line-height:1.55;margin:6px 0 0}
+.srow p .en{font-size:13px}
+.srow .links{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tbd{display:inline-flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:14px;line-height:1.45;color:var(--ink);background:var(--mist);border-radius:var(--r-s);padding:6px 10px}
+.tbd svg.i{width:18px;height:18px;color:var(--head);margin-top:1px}
+.tbd .en{font-size:12px}
+
+/* competition day */
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:12px 16px;font-size:16px;line-height:1.45}
+.sched li+li{border-top:1px solid var(--line)}
+.sched time{font:700 15px/1.45 var(--head-font);color:var(--head);font-variant-numeric:tabular-nums}
+.sched .en{font-size:13px}
+.where{display:flex;align-items:flex-start;gap:8px;padding:14px 16px 0;font-size:15px;color:var(--ink)}
+.where svg.i{width:20px;height:20px;color:var(--head)}
+.where .en{font-size:13px}
+.tbdlist{list-style:none;margin:0;padding:0}
+.tbdlist li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 16px;font-size:15px;line-height:1.5}
+.tbdlist li+li{border-top:1px solid var(--line)}
+.tbdlist b{display:block;font-weight:600;color:var(--head)}
+.tbdlist .en{font-size:13px}
+.tbdlist svg.i{color:var(--head);margin-top:1px}
+.quote{margin:12px 0 0;padding:16px;background:var(--solid);color:var(--on-solid);border-radius:var(--r-m);font:700 19px/1.4 var(--head-font);letter-spacing:-.01em}
+.quote span{display:block;font:400 15px/1.55 var(--body-font);letter-spacing:0;color:var(--on-solid-2);margin-top:8px}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--line);background:none;color:var(--head);border-radius:999px;padding:6px 18px;font-size:15px;line-height:1.2;margin-top:12px}
+.ghost .en{display:inline;font-size:13px;margin-left:4px}
+
+.thanks{padding:22px 18px}
+.thanks p{font-size:17px;line-height:1.6}
+.thanks .big{font:700 22px/1.3 var(--head-font);color:var(--head);letter-spacing:-.02em;margin-bottom:10px}
+
+footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:44px;padding:18px 0 calc(22px + env(safe-area-inset-bottom))}
+footer p{margin:0 0 8px}
+footer .en{font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--head);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Authored icon set: 24 px grid, 2 px round stroke. The mark is the Five-Bar Voice symbol. -->
+  <symbol id="mark" viewBox="0 0 90 80"><rect x="10" y="29" width="10" height="22" rx="5" fill="currentColor"/><rect x="25" y="18" width="10" height="44" rx="5" fill="currentColor"/><rect x="40" y="10" width="10" height="60" rx="5" fill="currentColor"/><rect x="55" y="18" width="10" height="44" rx="5" fill="#C85A32"/><rect x="70" y="30" width="10" height="20" rx="5" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8.5h5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.8"/><path d="M10.8 12.2l7.7-7.7M15.5 7.5l2.5 2.5M13.5 9.5l1.8 1.8"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v8.3A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="4" y="14" width="4" height="6" rx="1.6"/><rect x="16" y="14" width="4" height="6" rx="1.6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7.5" y="4" width="12" height="15" rx="2.5"/><path d="M4.5 7.5v10A2.5 2.5 0 0 0 7 20h8.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.3v5.4l4.6-2.7z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M13.5 5.5h5v5M18.5 5.5l-8 8"/><path d="M16.5 14v3.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5V9.5A1.5 1.5 0 0 1 7 8h3.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4L3.8 10.6l6.4 2.6 2.6 6.4z"/><path d="M20 4l-9.8 9.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M10.5 6.5h9M10.5 12h9M10.5 17.5h9"/><path d="M4 6.5l1.4 1.4L8 5.3M4 12l1.4 1.4L8 10.8"/><circle cx="5.8" cy="17.5" r="1.6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.8-4.8L6 19.5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7z" transform="translate(-1.5 0)"/><path d="M16.8 3.8a4.2 4.2 0 0 0-3.6 5.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.5s-6.5-5.6-6.5-10.8a6.5 6.5 0 0 1 13 0c0 5.2-6.5 10.8-6.5 10.8z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6h6.3a3.3 3.3 0 0 1 0 6.6h-5a3.3 3.3 0 0 0 0 6.6h6.3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3L9 18H6v-3z"/><path d="M13.5 7.5l3 3"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h1>ศูนย์ซ้อม VoCare<span class="en">VoCare practice hub</span></h1></a>
+  <button class="pchip" id="playerChip" type="button" hidden></button>
+</div></header>
+
+<main class="wrap" id="top">
+  <p class="countdown" id="countdown" hidden></p>
+
+  <section id="today" aria-labelledby="todayH">
+    <h2 id="todayH" style="margin-top:22px">วันนี้ต้องทำ<span class="en">Today</span></h2>
+    <div class="panel pad" id="who"></div>
+    <div id="todayBody"></div>
+  </section>
+
+  <ul class="jump" style="margin-top:24px" aria-label="ไปที่ / Jump to">
+    <li><a href="#today">วันนี้</a></li>
+    <li><a href="#path">ลำดับเรียน</a></li>
+    <li><a href="#plan">แผน 30/12–04/01</a></li>
+    <li><a href="#files">ไฟล์ทั้งหมด</a></li>
+    <li><a href="#send">ส่งครู</a></li>
+    <li><a href="#day">วันแข่ง</a></li>
+    <li><a href="#help">ติดปัญหา</a></li>
+  </ul>
+  <section id="path" aria-labelledby="pathH">
+    <h2 id="pathH">เรียนอะไรก่อนหลัง<span class="en">What to study first, and in what order</span></h2>
+    <p class="gnote">ทำตามลำดับนี้ แต่ละขั้นปูพื้นให้ขั้นถัดไป วันที่ในวงเล็บมาจากแผนในไฟล์ 01<span class="en">Go in this order. Each step sets up the next one. The dates come from the plan in file 01.</span></p>
+    <div class="panel"><ol class="rows" id="pathList"></ol></div>
+    <div class="aside"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg><div>ใช้ได้ทุกเมื่อ: ไม่แน่ใจว่าจะกรอกแบบฟอร์มยังไง เปิดไฟล์ 12 ตัวอย่างที่กรอกแล้ว ทำแบบฝึกท้ายบทเสร็จแล้วค่อยเปิดไฟล์ 02 เฉลยแบบฝึก<span class="en">Any time: not sure how to fill a form? Open file 12, the filled examples. Finished a lesson's exercises? Then open the lesson answer key.</span><div class="links" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px" id="pathAside"></div></div></div>
+  </section>
+
+  <section id="plan" aria-labelledby="planH">
+    <h2 id="planH">แผนทั้งหมด 30/12 ถึง 04/01<span class="en">The whole plan, 30/12 to 04/01</span></h2>
+    <ol class="plan" id="planList"></ol>
+  </section>
+
+  <section id="files" aria-labelledby="filesH">
+    <h2 id="filesH">ไฟล์ทั้งหมด<span class="en">Every file and tool</span></h2>
+    <p class="gnote">ไฟล์อยู่ใน Google Drive ของครู เปิดดูได้อย่างเดียว ไฟล์ที่ขึ้นว่า "เปิดใน Drive" จะเปิดแอปหรือหน้าเว็บ Drive<span class="en">The files are in the teacher's Google Drive, view only. Rows marked "opens Drive" open the Drive app or website.</span></p>
+    <div id="fileGroups"></div>
+  </section>
+
+  <section id="send" aria-labelledby="sendH">
+    <h2 id="sendH">ส่งอะไรให้ครู<span class="en">What to send the teacher</span></h2>
+    <p class="gnote">ส่งทุกอย่างในกลุ่ม LINE<span class="en">Send everything in the LINE group.</span></p>
+    <div class="panel"><ul class="rows" id="sendList"></ul></div>
+  </section>
+
+  <section id="day" aria-labelledby="dayH">
+    <h2 id="dayH">วันแข่ง จันทร์ 04/01/2027<span class="en">Competition day, Monday 04/01/2027</span></h2>
+    <div class="panel">
+      <p class="where"><svg class="i" aria-hidden="true" style="margin-top:2px"><use href="#i-pin"/></svg><span>TIESF 2027 · รังสิต ปทุมธานี<span class="en">Rangsit, Pathum Thani</span></span></p>
+      <ul class="sched">
+        <li><time>08:00–09:00</time><span>ติดตั้งบูธ<span class="en">Booth set-up</span></span></li>
+        <li><time>09:00–10:00</time><span>พิธีเปิด<span class="en">Opening</span></span></li>
+        <li><time>10:00–16:30</time><span>กรรมการตัดสิน นำเสนอ 7 นาที ตอบคำถาม 8 นาที เป็นภาษาอังกฤษ<span class="en">Judging: a 7-minute talk and 8 minutes of questions, in English</span></span></li>
+        <li><time>พุธ 06/01</time><span>ประกาศผล<span class="en">Awards, Wednesday 06/01/2027</span></span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <ul class="tbdlist">
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>เวลาและจุดนัดเจอ</b>ครูจะแจ้งในกลุ่ม LINE<span class="en">Meeting time and place: the teacher will post this in LINE</span></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>ใครเก็บถุงมือและเอาไปวันแข่ง</b>ครูจะแจ้งในกลุ่ม LINE<span class="en">Who keeps the glove and brings it: the teacher will post this in LINE</span></span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>แต่งกายยังไง</b>ครูจะแจ้งในกลุ่ม LINE<span class="en">What to wear: the teacher will post this in LINE</span></span></li>
+      </ul>
+    </div>
+    <h3>ของที่ต้องเอาไป<span class="en">Pack the night before</span></h3>
+    <div class="panel"><ul class="tasks" id="packList"></ul></div>
+    <h3>10 นาทีก่อนกรรมการมา<span class="en">Before the judges arrive</span></h3>
+    <p class="gnote">จากเช็กลิสต์ "Before the judges arrive" ในบทพูด 7 นาที<span class="en">From the "Before the judges arrive" checklist in the 7-minute script.</span></p>
+    <div class="panel"><ul class="tasks" id="setupList"></ul></div>
+    <button class="ghost" type="button" id="clearTicks">ล้างเครื่องหมายถูก<span class="en">Clear the ticks</span></button>
+    <h3>ตอนตอบกรรมการ<span class="en">When judges ask</span></h3>
+    <p>ตอบตามจริง ถ้าเป็นเรื่องที่ยังไม่ได้วัด ให้พูดว่า "We did not measure that yet."<span class="en">Answer honestly. If we haven't measured it, say "We did not measure that yet."</span></p>
+    <p class="quote" lang="en">VoCare lets patients use their own words. And when it is not sure, it stays quiet.<span lang="th">ประโยคปิดท้ายของเรา: VoCare ให้ผู้ป่วยใช้คำของตัวเองได้ และเมื่อถุงมือไม่แน่ใจ ก็จะเงียบไว้</span></p>
+  </section>
+
+  <section id="help" aria-labelledby="helpH">
+    <h2 id="helpH">ติดปัญหา<span class="en">Stuck?</span></h2>
+    <div class="panel"><ul class="rows" id="helpList"></ul></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>VoCare เป็นต้นแบบของนักเรียน ไม่ใช่อุปกรณ์การแพทย์ และไม่ได้แปลภาษามือไทย ผู้ใช้กำหนดความหมายของท่าเอง<span class="en">VoCare is a student prototype, not a medical device. It does not translate Thai Sign Language; users choose what each gesture means.</span></p>
+  <nav aria-label="หน้าอื่นในเว็บนี้ / Other pages">
+    <a href="cards.html">การ์ดซ้อมตอบ / Practice cards</a>
+    <a href="knn.html">kNN</a>
+    <a href="imu.html">IMU</a>
+    <a href="divider.html">วงจรแบ่งแรงดัน / Voltage divider</a>
+  </nav>
+</div></footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+// ---------- links ----------
+const D = (id) => `https://drive.google.com/file/d/${id}/view`;
+const F = {
+  folder:     { url: 'https://drive.google.com/drive/folders/1ICuQa2uPg3_HRW6RvYTDRnHQP0soLA7W', icon: 'folder', th: 'โฟลเดอร์รวม', en: 'The whole pack', lk: 'โฟลเดอร์รวม',
+    for: ['ทุกไฟล์ในชุดเรียนเองอยู่ในโฟลเดอร์นี้', 'Every file in the self-study pack'], when: ['หาไฟล์ไม่เจอ หรืออยากดาวน์โหลดเก็บไว้ในเครื่อง', "When you can't find a file, or want to download it"] },
+  keysFolder: { url: 'https://drive.google.com/drive/folders/1IWs5My2oP8BFLrzaDO-JnpdG3rJPFbHB', icon: 'folder', th: '99 เฉลยและไฟล์ครู', en: 'Keys and teacher files', lk: 'โฟลเดอร์ 99',
+    for: ['โฟลเดอร์ย่อยที่เก็บเฉลยและไฟล์ของครู', 'The subfolder with the answer keys and the teacher files'], when: ['หลังทำแบบฝึกหรือ quiz เองเสร็จแล้ว', "After you've done the exercise or quiz yourself"] },
+  start:      { url: D('11sgEcyfHvZ_XwSh1v5MrvRxTH8jBnzBB'), icon: 'doc', th: '01 เริ่มที่นี่', en: 'Start here', lk: '01 เริ่มที่นี่',
+    for: ['ภาพรวมโครงงานในหน้าเดียว ตัวเลขหลัก กฎที่ห้ามลืม และตารางทั้งหมด', 'The project on one page, the key numbers, the rules and the whole plan'], when: ['อ่านก่อนไฟล์อื่น แล้วเปิดดูแผนของแต่ละวัน', 'Read it before anything else, then check each day\'s plan'] },
+  lessons:    { url: D('1tml4Kit7qouoK16HeDGInz3Ztdll6eRC'), icon: 'doc', th: '02 บทเรียน', en: 'Lessons', lk: '02 บทเรียน',
+    for: ['บทเรียน 7 บท บทละ 15–20 นาที แบ่งเป็น 5 ขั้น มีแบบฝึกท้ายบท', '7 lessons of 15 to 20 minutes, 5 steps each, with exercises'], when: ['28/12 บทที่ 1–4 และ 6 · 30/12 บทที่ 5 และ 7 · ทบทวนได้ทุกวัน', '28/12 Lessons 1–4 and 6 · 30/12 Lessons 5 and 7 · review any day'] },
+  roles:      { url: D('1iHMDwncz7PH91e64ATaS0L4HNxnkMHuf'), icon: 'doc', th: '03 การ์ดบทบาท', en: 'Role cards', lk: '03 การ์ดบทบาท',
+    for: ['การ์ดของแต่ละคน: สไลด์ที่ต้องพูด จุดเช็กเวลา ตัวเลขที่ต้องจำ และคำถามที่น่าจะโดนถาม', 'One card each: your slides, time checks, numbers to remember and likely questions'], when: ['ทุกครั้งที่ซ้อมพูด เริ่ม 31/12', 'Every rehearsal, from 31/12'] },
+  audioFolder:{ url: 'https://drive.google.com/drive/folders/12tnXEdtsP9DaYnoUtLuolecGZ_JDIRnZ', icon: 'folder', th: '04 ไฟล์เสียงต้นแบบ', en: 'Practice audio', lk: 'โฟลเดอร์เสียง',
+    for: ['MP3 ภาษาอังกฤษของส่วนที่แต่ละคนพูด แบบช้า 100 คำต่อนาที และแบบความเร็วจริง 125', 'English MP3s of each part, slow (100 words a minute) and real speed (125)'], when: ['ทุกวัน', 'Every day'] },
+  questions:  { url: D('1pBj0-vroTfvw8DTbUzx3JcA7Ejl6ZBwq'), icon: 'doc', th: '05 การ์ดคำถาม', en: 'Question cards', lk: '05 การ์ดคำถาม',
+    for: ['คำถามกรรมการ 40 ใบ วิธีซ้อมกันเอง 3 คน และคำถามส่วนตัว P1/P2', '40 judge questions, how to practise in threes, and the personal questions P1 and P2'], when: ['31/12 ถึง 02/01', '31/12 to 02/01'] },
+  scoring:    { url: D('1ofRYrvLJ8wUTMOFyR_956yXCoo4fr2Sf'), icon: 'doc', th: '06 แบบให้คะแนน', en: 'Peer scoring', lk: '06 ให้คะแนน',
+    for: ['ให้คะแนนกันเองตอนซ้อม พร้อมจุดเช็กเวลา', 'Score each other during a run, with the time checks'], when: ['ทุกครั้งที่ซ้อมเต็มรอบ: 31/12 และ 02/01', 'Every full run: 31/12 and 02/01'] },
+  trouble:    { url: D('1ymPWIS4v7VfDD9cbzrPx7EH74Gt4sbG1'), icon: 'wrench', th: '07 แก้ปัญหา', en: 'Troubleshooting', lk: '07 แก้ปัญหา',
+    for: ['วิธีแก้แบบ "ถ้า… ให้…" ทั้งถุงมือและเดโม พร้อมประโยคสำรองตอนเดโมขัดข้อง', '"If this, do that" fixes for the glove and the demo, with backup lines'], when: ['01/01 ซ้อมแก้เดโม และวันแข่ง หรือเมื่อไรก็ได้ที่ถุงมือมีปัญหา', '01/01 demo practice, competition day, or whenever the glove acts up'] },
+  quiz:       { url: D('1UXicJXJPldP1U5_50-_mKL9JxpO2i_bZ'), icon: 'quiz', th: '08 Quiz A และ B', en: 'Quiz A and B', lk: '08 Quiz',
+    for: ['ชุดละ 10 ข้อ ตอบด้วยการชูนิ้ว เช็กว่าเข้าใจจริง ผ่านคือ 8/10', '10 questions each, answered with fingers. Pass mark 8/10'], when: ['Quiz A 29/12 · Quiz B อาทิตย์ 03/01', 'Quiz A 29/12 · Quiz B Sunday 03/01'] },
+  exp:        { url: D('10TK10Cw-c6PUe5Ghf88lqpl0OoDyIzBy'), icon: 'doc', th: '09 ทดลองกับผู้สวมคนเพิ่ม', en: 'Experiment protocol', lk: '09 ทดลองเพิ่ม',
+    for: ['ทางเลือก: ขั้นตอนทดสอบถุงมือกับผู้สวมคนใหม่ แล้วส่งไฟล์ผล', 'Optional: steps for testing the glove on a new wearer, then sending the results'], when: ['เฉพาะเมื่อครูบอกให้ทำ', 'Only if the teacher says so'] },
+  explain:    { url: D('1XFTdrv9ZqfHo02aQyhVWkm6F6IIadiGI'), icon: 'video', th: '11 อธิบายกลับ', en: 'Explain-back', lk: '11 อธิบายกลับ',
+    for: ['การ์ด 10 ใบ ใบละ 1 เรื่อง มีตัวอย่างคำอธิบาย 30 วินาที ใช้อัดคลิป', '10 cards, one idea each, with a 30-second model answer, for your clips'], when: ['30/12 ถึง 02/01 วันละ 2 ใบ', '30/12 to 02/01, 2 cards a day'] },
+  examples:   { url: D('1ibGLmSKZgYN253Rkw39zXSWrmEe9Xhnl'), icon: 'pen', th: '12 ตัวอย่างที่กรอกแล้ว', en: 'Filled examples', lk: '12 ตัวอย่าง',
+    for: ['ตัวอย่างที่กรอกครบของทุกแบบฟอร์มในชุด เช่น ใบงานสถานี แบบให้คะแนน ใบบันทึก', 'A filled-in copy of every form in the pack: station sheets, scoring sheet, record sheet'], when: ['ก่อนกรอกแบบฟอร์มครั้งแรก หรือเมื่อไม่แน่ใจ', 'Before you fill a form the first time, or when unsure'] },
+  lessonsKey: { url: D('1rtxs6gLpWElrW0C_-0QYX5BgLJSlnoE6'), icon: 'key', th: '02 เฉลยแบบฝึก', en: 'Lesson answers', lk: 'เฉลยแบบฝึก',
+    for: ['เฉลยแบบฝึกท้ายบทของทั้ง 7 บท', 'Answers to the exercises in all 7 lessons'], when: ['หลังทำแบบฝึกของบทนั้นเสร็จ', "After you finish that lesson's exercises"] },
+  quizKey:    { url: D('1k21Dc5dR1uPXJ7HjV5kYajaZpFQ66CIr'), icon: 'key', th: '08 เฉลย Quiz', en: 'Quiz answers', lk: 'เฉลย Quiz',
+    for: ['เฉลย Quiz A อยู่หน้า 2 เฉลย Quiz B อยู่หน้า 3 แต่ละข้อบอกบทที่ต้องอ่านซ้ำ', 'Quiz A key on page 2, Quiz B key on page 3. Each answer names the lesson to reread'], when: ['หลังส่งคำตอบในกลุ่มแล้ว · Quiz A ตั้งแต่ 29/12 · Quiz B วันที่ 03/01 เท่านั้น', 'After you post your answers · Quiz A from 29/12 · Quiz B on 03/01 only'] },
+  runsheet:   { url: D('1rERXPFQVd7wO9oKDlSg21cvcxNC9OUP_'), icon: 'doc', th: '00 แผนคาบของครู', en: 'Teacher run sheet', lk: '00 แผนคาบ',
+    for: ['แผนคาบ 2 ชั่วโมงวันที่ 29/12 พร้อมใบงาน 4 สถานี', 'The 2-hour class plan from 29/12, with the 4 station worksheets'], when: ['อยากทบทวนสิ่งที่ทำในคาบ หรือดูใบงานสถานีอีกรอบ', 'To go over the class or see the station worksheets again'] },
+  linemsg:    { url: D('1qVJTy5oxyV6t6agAN0wQxO51gJWjjm7R'), icon: 'chat', th: '10 ข้อความ LINE ของครู', en: "Teacher's LINE messages", lk: '10 ข้อความ LINE',
+    for: ['ข้อความการบ้านและแผน 5 วันที่ครูส่งในกลุ่ม เป็นไฟล์ข้อความ ช่อง [ ] ครูเติมตอนส่งจริง', 'The homework and 5-day plan messages, as text. The teacher fills the [ ] blanks when posting'], when: ['หาข้อความเดิมในกลุ่มไม่เจอ', "When you can't find the message in the group"] },
+  // on this site
+  cards:   { url: 'cards.html', site: true, icon: 'cards', th: 'แอปการ์ดซ้อมตอบ', en: 'Practice cards app', lk: 'แอปการ์ด',
+    for: ['การ์ดพลิก 3 ชุด: คำถามกรรมการ อธิบายกลับ และตัวเลขที่ต้องจำ ใช้ได้แม้ไม่มีเน็ต', 'Flashcards in 3 decks: judge questions, explain-back and the numbers. Works offline'], when: ['ทุกวัน และแคปหน้าแรกส่งครูทุกคืน', 'Every day, plus a screenshot of its home page each night'] },
+  cardsJ:  { url: 'cards.html#judge', site: true, icon: 'cards', lk: 'การ์ด · คำถามกรรมการ' },
+  cardsE:  { url: 'cards.html#explain', site: true, icon: 'cards', lk: 'การ์ด · อธิบายกลับ' },
+  cardsN:  { url: 'cards.html#numbers', site: true, icon: 'cards', lk: 'การ์ด · ตัวเลข' },
+  divider: { url: 'divider.html', site: true, icon: 'play', th: 'หน้าลองเล่น วงจรแบ่งแรงดัน', en: 'Voltage divider playground', lk: 'ลองเล่น วงจรแบ่งแรงดัน',
+    for: ['เลื่อนการงอนิ้ว ดูแรงดันและตัวเลข 0–4095 ที่บอร์ดอ่านได้ กับตัวต้านทาน 20 kΩ', 'Slide a finger bend; see the voltage and the 0 to 4095 number, with 20 kΩ'], when: ['คู่กับบทที่ 2 ขั้น "ลองเล่นเอง"', 'With Lesson 2, at the "Try it" step'] },
+  knn:     { url: 'knn.html', site: true, icon: 'play', th: 'หน้าลองเล่น kNN', en: 'kNN playground', lk: 'ลองเล่น kNN',
+    for: ['ลากจุดท่ามือ ดูระยะ d ถึงตัวอย่างที่สอนไว้ วงเกณฑ์ 450 และ "?"', 'Drag a hand point; see its distance d to the taught examples, the 450 circle and "?"'], when: ['คู่กับบทที่ 3 และ 4', 'With Lessons 3 and 4'] },
+  imu:     { url: 'imu.html', site: true, icon: 'play', th: 'หน้าลองเล่น IMU', en: 'IMU playground', lk: 'ลองเล่น IMU',
+    for: ['ใช้เซนเซอร์เอียงในมือถือ ดูลูกศรแรงโน้มถ่วงและมุมเอียง (iPhone ต้องแตะขออนุญาตก่อน)', "Uses your phone's tilt sensor to show gravity and the tilt angle (iPhone: tap to allow)"], when: ['คู่กับบทที่ 6', 'With Lesson 6'] },
+  checklist: { url: '#day', site: true, icon: 'check', lk: 'เช็กลิสต์วันแข่ง' },
+};
+const AUDIO = {
+  full: 'https://drive.google.com/file/d/17Ubf-ItroVQqbtA9x8NOmGwVfxbgTl2S/view',
+  oshi: { 100: 'https://drive.google.com/file/d/1Ux5HJ1B4FulW4qgpdrUZAZQY3FSWd7kq/view', 125: 'https://drive.google.com/file/d/1gzU27NAcWFLnwGXeZIZl6USrPHmksHIs/view' },
+  kin:  { 100: 'https://drive.google.com/file/d/1628zJjRKRhZ7oBUyOOWzOJQbQtxYSV_J/view', 125: 'https://drive.google.com/file/d/19T-SBYwXryYC6UgH6cfwFkoeODlMml9K/view' },
+  idea: { 100: 'https://drive.google.com/file/d/1AV2QZtvEtiDt2boHz4Stnhe0rsYuQ7q6/view', 125: 'https://drive.google.com/file/d/1T8PFMFsFarlDbvOhW3ilf7vwHB0LqYPS/view' },
+};
+
+// ---------- players: same ids and storage as cards.html ----------
+const PLAYERS = [
+  { id: 'oshi', th: 'โอชิ', en: 'Oshi', partTh: 'เปิดเรื่องและปัญหา', partEn: 'opening and the problem', time: '0:00–1:45', deepTh: 'บทที่ 1 ปัญหาและที่มา', deepEn: 'Lesson 1, the problem' },
+  { id: 'kin', th: 'คิน', en: 'Kin', partTh: 'ถุงมือทำงานอย่างไร และผลการทดลอง', partEn: 'how it works and the results', time: '1:45–3:38', deepTh: 'บทที่ 2–4 ถุงมือและ kNN และบทที่ 7 ผลการทดลอง', deepEn: 'Lessons 2 to 4, the glove and kNN, and Lesson 7, the results' },
+  { id: 'idea', th: 'ไอเดีย', en: 'Idea', partTh: 'สาธิต เซนเซอร์การเคลื่อนไหว และข้อจำกัด', partEn: 'the demo, the motion sensor and the limits', time: '3:38–6:38', deepTh: 'บทที่ 4–7 การสอนคำ "?" IMU และก้าวต่อไป', deepEn: 'Lessons 4 to 7: teaching, "?", the IMU and next steps' },
+];
+const byId = (id) => PLAYERS.find((p) => p.id === id) || null;
+const V1 = 'vocare-cards:v1:', V2 = 'vocare-cards:v2:', KEY = V2 + 'player';
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const readPlayer = () => (byId(ls.get(KEY, null)) || {}).id || null;
+let player = readPlayer();
+// When nobody was picked yet, cards.html hands older single-player progress to the first person picked.
+// The hub does the same, so picking here first loses nothing.
+function migrateTo(p) {
+  if (ls.get(V2 + 'migrated', null)) return;
+  const found = {};
+  for (const d of ['judge', 'explain', 'numbers']) {
+    const v = ls.get(V1 + 'progress:' + d, null);
+    if (v && v.box && Object.keys(v.box).length) found[d] = v;
+  }
+  if (!Object.keys(found).length) { ls.set(V2 + 'migrated', { to: null }); return; }
+  for (const [d, v] of Object.entries(found)) {
+    const k = `${V2}p:${p}:progress:${d}`;
+    const mine = Object.assign({ box: {}, round: 1 }, ls.get(k, {}));
+    for (const [id, b] of Object.entries(v.box)) mine.box[id] = Math.max(mine.box[id] || 0, b);
+    mine.round = Math.max(mine.round || 1, v.round || 1);
+    ls.set(k, mine);
+  }
+  const old = ls.get(V1 + 'settings', null), sk = `${V2}p:${p}:settings`;
+  if (old && !ls.get(sk, null)) ls.set(sk, { shuffle: !!old.shuffle, timer: !!old.timer, filters: {} });
+  ls.set(V2 + 'migrated', { to: p, at: new Date().toISOString() });
+  ls.set(V2 + 'notice', p);
+}
+function setPlayer(id) {
+  if (!readPlayer()) migrateTo(id);
+  player = id; ls.set(KEY, id);
+}
+
+// ---------- the plan (01_start_here.pdf and LINE message (b)) ----------
+const SHOT = { th: 'ก่อนนอน แคปหน้าแรกของแอปการ์ด (หน้าที่เห็น "จำได้ X/N") แล้วส่งในกลุ่ม', en: 'Before bed, screenshot the cards-app home (the page with "Got it X/N") and post it in the group.', links: ['cards'], s: ['แคปแอปการ์ดก่อนนอน', 'cards-app screenshot at night'] };
+const DAYS = [
+  { key: 20261230, dd: '30', mon: 'DEC', wTh: 'พุธ', wEn: 'Wed', th: 'เติมส่วนที่ยังไม่เข้าใจ', en: 'Fill the gaps',
+    tasks: [
+      { th: 'อ่านบทที่ 5 และ 7 ในไฟล์ 02 แล้วทำแบบฝึกท้ายบท', en: 'Read Lessons 5 and 7 in file 02 and do the exercises.', links: ['lessons', 'lessonsKey'], s: ['บทที่ 5 และ 7', 'Lessons 5 and 7'] },
+      { th: 'อ่านซ้ำบทที่ตอบผิดใน Quiz A เฉลยแต่ละข้อบอกเลขบทไว้', en: 'Reread the lessons you got wrong in Quiz A. The key gives the lesson for each question.', links: ['quizKey', 'lessons'], s: ['อ่านซ้ำบทที่ผิดใน Quiz A', 'reread what Quiz A missed'] },
+      { th: 'พูดตามไฟล์เสียงส่วนของตัวเอง 2 รอบ ไฟล์ช้า 100 ก่อน แล้วไฟล์ความเร็วจริง 125', en: 'Speak along with your own part twice: the slow 100 file first, then 125.', links: ['audioMine'], s: ['พูดตามไฟล์เสียง 2 รอบ', 'speak along twice'] },
+      { th: 'อัดคลิปอธิบายกลับ 2 ใบจากไฟล์ 11 เริ่มจากหัวข้อของตัวเอง คลิปละไม่เกิน 30 วินาที พูดอังกฤษโดยไม่อ่าน', en: 'Record 2 explain-back cards from file 11, your own topics first. Up to 30 seconds each, in English, without reading.', links: ['explain', 'cardsE'], s: ['อัดคลิปอธิบายกลับ 2 ใบ', '2 explain-back clips'] },
+      { th: 'ทางเลือก: ถ้าครูบอกให้ทดลองกับผู้สวมคนเพิ่ม ทำตามไฟล์ 09 แล้วส่งไฟล์ CSV กับรูปใบบันทึก', en: 'Optional: if the teacher asks you to test an extra wearer, follow file 09, then send the CSV file and a photo of the record sheet.', links: ['exp'], s: ['ทางเลือก: ทดลองเพิ่ม ถ้าครูบอก', 'optional extra test, if asked'] },
+      SHOT,
+    ],
+    send: [['คลิปอธิบายกลับคนละ 2 คลิป', '2 explain-back clips each'], ['แคปแอปการ์ด', 'the cards-app screenshot']] },
+  { key: 20261231, dd: '31', mon: 'DEC', wTh: 'พฤหัสบดี', wEn: 'Thu', th: 'ซ้อมเต็มรอบแรก', en: 'First full rehearsals',
+    tasks: [
+      { th: 'ซ้อมพูดเต็ม 7 นาทีพร้อมเดโม 2 รอบ คนที่ไม่ได้พูดจับเวลาและให้คะแนนด้วยไฟล์ 06', en: 'Two full 7-minute runs with the demo. Whoever is not speaking keeps time and scores with file 06.', links: ['scoring'], s: ['ซ้อมเต็ม 7 นาที 2 รอบ ให้คะแนนด้วย 06', 'two full 7-minute runs, scored with 06'] },
+      { th: 'ใช้การ์ดบทบาท (03) เช็กเวลา: 1:45 คินเริ่ม · 3:38 ไอเดียเริ่ม · ราว 5:35 เดโมจบ ไปสไลด์ 11 · 6:38 จบ', en: 'Time checks on your role card (03): 1:45 Kin starts, 3:38 Idea starts, about 5:35 the demo ends and slide 11 comes up, 6:38 end.', links: ['roles'], s: ['เช็กเวลาด้วยการ์ดบทบาท 03', 'time checks with role card 03'] },
+      { th: 'ซ้อมการ์ดคำถาม (05) 15 นาที', en: 'Practise the question cards (05) for 15 minutes.', links: ['questions', 'cardsJ'], s: ['การ์ดคำถาม 15 นาที', 'question cards, 15 minutes'] },
+      { th: 'อัดคลิปอธิบายกลับอีก 2 ใบ', en: 'Record 2 more explain-back cards.', links: ['explain'], s: ['อัดคลิปอธิบายกลับ 2 ใบ', '2 explain-back clips'] },
+      SHOT,
+    ],
+    send: [['คลิปซ้อมเต็ม 7 นาที 1 คลิป (ทั้งทีม) และรูปแบบให้คะแนน', '1 full 7-minute rehearsal clip (whole team) and a photo of the scoring sheet'], ['คลิปอธิบายกลับคนละ 2 คลิป', '2 explain-back clips each'], ['แคปแอปการ์ด', 'the cards-app screenshot']],
+    due: true },
+  { key: 20270101, dd: '01', mon: 'JAN', wTh: 'ศุกร์', wEn: 'Fri', th: 'ซ้อมตอบกรรมการ', en: 'Judge questions',
+    tasks: [
+      { th: 'ซ้อมการ์ดคำถาม (05) แบบ 3 คน: คนหนึ่งเป็นกรรมการ คนหนึ่งตอบ อีกคนจับเวลาและตรวจคำตอบ ซ้อม 30 นาที รอบละ 15 ใบ แล้วสลับบทบาท', en: 'Question cards (05) in threes: one judge, one answers, one keeps time and checks. 30 minutes, 15 cards a round, then swap roles.', links: ['questions', 'cardsJ'], s: ['การ์ดคำถามแบบ 3 คน 30 นาที', 'question cards in threes, 30 minutes'] },
+      { th: 'ประโยคแรกต้องเป็นคำตอบ ตอบไม่เกิน 30 วินาที ตัวเลขต้องตรงกับในบทเรียน', en: 'Make the first sentence the answer. Keep it under 30 seconds, with numbers exactly as in the lessons.', links: ['cardsN'], s: ['ประโยคแรกคือคำตอบ ไม่เกิน 30 วินาที', 'answer first, under 30 seconds'] },
+      { th: 'ซ้อมแก้ปัญหาเดโมด้วยไฟล์ 07 คนที่เก็บถุงมือซ้อมกับถุงมือจริง คนอื่นซ้อมประโยคสำรองตอนเดโมขัดข้อง', en: 'Practise fixing demo problems with file 07. Whoever has the glove practises on it; the others practise the backup lines.', links: ['trouble'], s: ['ซ้อมแก้เดโมด้วย 07', 'demo fixes with 07'] },
+      { th: 'อัดคลิปอธิบายกลับอีก 2 ใบ', en: 'Record 2 more explain-back cards.', links: ['explain'], s: ['อัดคลิปอธิบายกลับ 2 ใบ', '2 explain-back clips'] },
+      SHOT,
+    ],
+    send: [['คลิปอธิบายกลับคนละ 2 คลิป', '2 explain-back clips each'], ['แคปแอปการ์ด', 'the cards-app screenshot']] },
+  { key: 20270102, dd: '02', mon: 'JAN', wTh: 'เสาร์', wEn: 'Sat', th: 'ซ้อมเหมือนวันจริง', en: 'Dress rehearsal',
+    tasks: [
+      { th: 'ซ้อมเต็ม 7 นาทีพร้อมเดโม แล้วต่อด้วยถามตอบ 8 นาที ให้คนในบ้านหรือเพื่อนเป็นกรรมการได้', en: 'A full 7-minute run with the demo, then 8 minutes of questions. Family or friends can play the judges.', links: ['roles', 'questions'], s: ['ซ้อมเต็มรอบ + ถามตอบ 8 นาที', 'full run + 8 minutes of Q&A'] },
+      { th: 'ให้คะแนนด้วยไฟล์ 06 เลือกจุดที่ยังไม่ผ่านมาแก้ 1 เรื่อง แล้วซ้อมอีกรอบ', en: 'Score with file 06, pick one weak point to fix, then run it again.', links: ['scoring'], s: ['แก้จุดอ่อน 1 เรื่อง แล้วซ้อมอีกรอบ', 'fix one weak point, run again'] },
+      { th: 'อัดคลิปอธิบายกลับ 2 ใบสุดท้าย ถึงวันนี้ควรมีครบ 8 ใบขึ้นไป', en: 'Record your last 2 explain-back cards. By today you should have 8 or more.', links: ['explain'], s: ['อัดคลิปอธิบายกลับ 2 ใบสุดท้าย', 'last 2 explain-back clips'] },
+      SHOT,
+    ],
+    send: [['คลิปซ้อมเต็มรอบพร้อมถามตอบ 1 คลิป', '1 full rehearsal clip with the Q&A'], ['คลิปอธิบายกลับคนละ 2 คลิป', '2 explain-back clips each'], ['แคปแอปการ์ด', 'the cards-app screenshot']],
+    due: true },
+  { key: 20270103, dd: '03', mon: 'JAN', wTh: 'อาทิตย์', wEn: 'Sun', th: 'วันก่อนแข่ง', en: 'The day before',
+    tasks: [
+      { th: 'ทำ Quiz B ในไฟล์ 08 ส่งคำตอบในกลุ่มแบบ 1-3, 2-1, … แล้วค่อยเปิดเฉลยหน้า 3 ผ่านคือ 8/10 ข้อไหนผิด อ่านซ้ำบทที่เฉลยบอก', en: 'Do Quiz B in file 08 and post your answers in the group, like 1-3, 2-1, … Then open the key on page 3. The pass mark is 8/10. Reread the lesson for each wrong answer.', links: ['quiz', 'quizKey'], s: ['Quiz B แล้วเปิดเฉลย', 'Quiz B, then the key'] },
+      { th: 'ทบทวนตัวเลขหลักในหน้า 1 ของไฟล์ 01 แล้วซ้อมเต็ม 1 รอบแบบสบาย ๆ', en: 'Review the key numbers on page 1 of file 01, then do one relaxed full run.', links: ['start', 'cardsN'], s: ['ทบทวนตัวเลข ซ้อม 1 รอบสบาย ๆ', 'review numbers, one relaxed run'] },
+      { th: 'เตรียมของตามเช็กลิสต์วันแข่ง: ชาร์จแบตถุงมือให้เต็ม power bank สาย USB มือถือ 2 เครื่อง และวิดีโอเดโมสำรองที่เปิดได้โดยไม่ใช้เน็ต', en: 'Pack from the competition-day checklist: charge the glove fully, a power bank, a USB cable, two phones, and the backup demo video that plays offline.', links: ['checklist'], s: ['เตรียมของ ชาร์จถุงมือ', 'pack, charge the glove'] },
+      { th: 'นอนเร็ว', en: 'Go to bed early.', links: [], s: ['นอนเร็ว', 'sleep early'] },
+      SHOT,
+    ],
+    send: [['คำตอบ Quiz B และคะแนนของแต่ละคน', 'your Quiz B answers and each person\'s score'], ['แคปแอปการ์ด', 'the cards-app screenshot']] },
+  { key: 20270104, dd: '04', mon: 'JAN', wTh: 'จันทร์', wEn: 'Mon', th: 'วันแข่ง', en: 'Competition day', comp: true,
+    tasks: [
+      { th: 'ทำตามเช็กลิสต์วันแข่ง 10 นาทีก่อนกรรมการมา', en: 'Follow the competition-day checklist 10 minutes before the judges come.', links: ['checklist'], s: ['ทำตามเช็กลิสต์ 10 นาทีก่อนกรรมการมา', 'the checklist, 10 minutes before the judges'] },
+      { th: 'ตอบตามจริง ถ้ายังไม่ได้วัด ให้พูดว่า "We did not measure that yet."', en: 'Answer honestly. "We did not measure that yet."', links: [], s: ['ตอบตามจริง', 'answer honestly'] },
+    ],
+    send: [['ไม่ต้องส่งอะไร', 'nothing to send']] },
+];
+const FIRST = DAYS[0].key, COMP = 20270104, AWARDS = 20270106;
+
+// ---------- competition-day checklist ("Before the judges arrive", VoCare_Script_7min.md) ----------
+const PACK = [
+  ['p1', 'ถุงมือ ชาร์จแบตเต็มตั้งแต่คืนก่อน', 'The glove, battery charged fully the night before'],
+  ['p2', 'power bank และสาย USB สำรอง', 'A power bank and a spare USB cable'],
+  ['p3', 'มือถือ 2 เครื่อง: iPhone 1 เครื่อง และ Android 1 เครื่อง', 'Two phones: one iPhone and one Android'],
+  ['p4', 'โน้ตบุ๊กที่มีสไลด์', 'The laptop with the slides'],
+  ['p5', 'วิดีโอเดโมสำรอง demo_2026-12-12_crop.mp4 (24 วินาที) เก็บไว้ในโน้ตบุ๊กหรือมือถือ เปิดได้โดยไม่ใช้เน็ต', 'The backup demo video, demo_2026-12-12_crop.mp4 (24 seconds), saved on the laptop or a phone so it plays offline'],
+  ['p6', 'โปสเตอร์ที่พิมพ์แล้ว', 'The printed poster'],
+];
+const SETUP = [
+  ['b1', 'ไฟ LED เล็กบนบอร์ดกะพริบ แปลว่าโปรแกรมทำงานอยู่ บอร์ดยังอ่านระดับแบตไม่ได้ ให้คอยดูเวลาเอง', 'The small LED on the board blinks: the program is running. The board cannot read its battery level yet, so watch the time.'],
+  ['b2', 'เปิดสไลด์ในโน้ตบุ๊กไว้ที่สไลด์ 1 คนที่ไม่ได้พูดเป็นคนกดสไลด์ให้', 'Slides open on the laptop at slide 1. Whoever is not speaking clicks for the speaker.'],
+  ['b3', 'คินใส่ถุงมือก่อน แล้วสอนคำเดโมใหม่ในวันนั้น: "ปวด" (กำมือ) "ฉัน" (นิ้วชี้ชี้ที่ตัวเอง) "คุณ" (นิ้วชี้ชี้ไปข้างหน้า ทางกรรมการ)', 'Kin puts the glove on first and teaches the demo words again, since there is no per-wearer calibration yet: "ปวด" (fist), "ฉัน" (index finger pointing at yourself), "คุณ" (index finger pointing forward, at the judges).'],
+  ['b4', 'ลบคำ "ช่วยด้วย" ออกจากคลังคำถ้ามีอยู่ การสอนสดจะได้เป็นของจริง', 'Delete "ช่วยด้วย" from the library if it is there, so the live teaching is real.'],
+  ['b5', 'ดูบรรทัด "ระยะถึงตัวอย่างใกล้สุด" ท่าที่สอนแล้วต้องต่ำกว่า 450 มาก ท่า rock (ชูนิ้วชี้กับนิ้วก้อย) ต้องสูงกว่า 450 มาก ถ้าไม่ใช่ ให้สอนคำนั้นใหม่', 'Check the distance line ("ระยะถึงตัวอย่างใกล้สุด"). Taught gestures should be well below 450; the rock shape (index and little finger up) well above 450. If not, teach the word again.'],
+  ['b6', 'มือถือ A (ไอเดีย) และมือถือ B (โอชิ) ต่อ WiFi "SmartGlove" ทั้งคู่ เปิด http://192.168.4.1 หรือไอคอน VoCare แล้วแตะ "เริ่มใช้งาน" ทั้ง 2 เครื่อง ตั้งเสียงเครื่อง B เบา ๆ จะได้ไม่ได้ยินเสียงซ้อน', 'Phone A (Idea) and Phone B (Oshi) both join WiFi "SmartGlove". Open http://192.168.4.1 or the VoCare icon and tap "เริ่มใช้งาน" on both. Phone B on low volume so you do not hear two voices.'],
+  ['b7', 'จุดมุมขวาบนเป็นสีเขียวและขึ้นว่า "ต่อถุงมือแล้ว" ถ้า iPhone เปิดหน้าไม่ขึ้น ให้ปิดเน็ตมือถือ', 'The dot at the top right is green and says "ต่อถุงมือแล้ว". If an iPhone does not open the page, turn off its mobile data.'],
+  ['b8', 'ตำแหน่งยืน: คินอยู่ตรงกลาง (ใส่ถุงมือ) ไอเดียอยู่ข้างคิน (มือถือ A) โอชิอยู่อีกฝั่งใกล้โปสเตอร์ (มือถือ B)', 'Positions: Kin in the middle (wears the glove). Idea next to Kin (Phone A). Oshi on the other side, near the poster (Phone B).'],
+];
+const TICKS = 'vocare-hub:v1:ticks';
+
+// ---------- DOM helpers ----------
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function icon(name) {
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
+}
+const en = (text) => h('span', { class: 'en', text });
+const avatar = (p, size) => h('span', { class: 'av' + (size ? ' ' + size : ''), 'data-p': p.id, 'aria-hidden': 'true', text: p.en[0] });
+const ext = (f) => f.site ? {} : { target: '_blank', rel: 'noopener' };
+
+// a pill link; Drive pills say so
+function pill(key) {
+  if (key === 'audioMine') {
+    const p = byId(player);
+    if (!p) return [pillOf({ url: F.audioFolder.url, icon: 'audio', lk: 'ไฟล์เสียงของตัวเอง' })];
+    return [pillOf({ url: AUDIO[p.id][100], icon: 'audio', lk: `${p.th} · ช้า 100` }), pillOf({ url: AUDIO[p.id][125], icon: 'audio', lk: `${p.th} · 125` })];
+  }
+  return [pillOf(F[key])];
+}
+function pillOf(f) {
+  return h('a', Object.assign({ class: 'lk', href: f.url }, ext(f)), icon(f.icon),
+    h('span', {}, f.lk, f.site ? null : h('small', { text: 'เปิดใน Drive · opens Drive' })));
+}
+const pills = (keys) => keys.length ? h('div', { class: 'links' }, keys.flatMap(pill)) : null;
+
+// ---------- dates ----------
+function todayKey() { const t = new Date(); return t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate(); }
+function daysTo(y, m, d) {
+  const t = new Date();
+  return Math.round((Date.UTC(y, m, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
+}
+
+// ---------- header chip + countdown ----------
+function renderChip() {
+  const p = byId(player), chip = $('playerChip');
+  chip.hidden = !p;
+  if (!p) return;
+  chip.replaceChildren(avatar(p, 'sm'), h('span', { text: p.th }), icon('down'));
+  chip.setAttribute('aria-label', `ผู้ซ้อม: ${p.th} แตะเพื่อเปลี่ยน / Player: ${p.en}, tap to switch`);
+}
+function renderCountdown() {
+  const n = daysTo(2027, 0, 4), cd = $('countdown');
+  cd.hidden = n < 0;
+  if (n > 0) cd.replaceChildren(icon('cal'), h('span', {}, 'อีก ', h('b', { class: 'num', text: String(n) }), ' วันถึงวันแข่ง · จันทร์ 04/01/2027', h('span', { class: 'en', text: `${n} day${n === 1 ? '' : 's'} to TIESF` })));
+  else if (n === 0) cd.replaceChildren(icon('cal'), h('span', {}, h('b', { text: 'วันนี้วันแข่ง TIESF' }), h('span', { class: 'en', text: 'Competition day' })));
+}
+
+// ---------- today: who ----------
+let picking = false;
+function renderWho() {
+  const box = $('who'), p = byId(player);
+  if (p && !picking) {
+    box.replaceChildren(h('div', { class: 'greet' },
+      avatar(p, 'lg'),
+      h('div', {}, h('div', { class: 'hi' }, `สวัสดี ${p.th}`, en(`Hi, ${p.en}`)),
+        h('button', { class: 'linkbtn', type: 'button', onclick: () => { picking = true; renderWho(); box.querySelector('.prow')?.focus(); } }, 'ไม่ใช่ ' + p.th + '? เปลี่ยนคน / Switch')),
+      h('p', { class: 'part' }, 'ส่วนที่เธอพูด: ', h('b', { text: p.partTh }), ` (${p.time})`, en(`Your part: ${p.partEn} (${p.time}).`)),
+      h('p', { class: 'part', style: 'margin-top:0' }, 'เรื่องที่ต้องรู้ลึก: ', h('b', { text: p.deepTh }), en(`Know in depth: ${p.deepEn}. Everyone still needs the basics of every lesson.`))));
+    return;
+  }
+  box.replaceChildren(
+    h('p', { class: 'pickq' }, 'ใครใช้มือถือเครื่องนี้?', en("Who's using this phone?")),
+    h('div', { class: 'plist' }, PLAYERS.map((q) => h('button', { class: 'prow', type: 'button', 'data-player': q.id, 'aria-current': q.id === player ? 'true' : null,
+      onclick: () => { setPlayer(q.id); picking = false; renderAll(); $('who').scrollIntoView({ block: 'nearest' }); } },
+      avatar(q), h('span', {}, h('span', { class: 'pname' }, q.th, h('span', { class: 'en', text: q.en })), h('span', { class: 'ppart', text: q.partTh })),
+      icon(q.id === player ? 'check' : 'chev')))),
+    h('p', { class: 'hint' }, 'เลือกครั้งเดียว แอปการ์ดในเครื่องนี้จะจำคนเดียวกัน', en('Pick once. The cards app on this phone remembers the same person.')),
+    ...(p ? [h('button', { class: 'linkbtn', type: 'button', onclick: () => { picking = false; renderWho(); } }, 'ยกเลิก / Cancel')] : []));
+}
+
+// ---------- today: the day ----------
+function taskList(day, tickable) {
+  const ticks = ls.get(TICKS, {});
+  return h('ul', { class: 'tasks' }, day.tasks.map((t, i) => {
+    const id = `t${day.key}-${i}`;
+    if (!tickable) return h('li', { class: 'task plain' }, h('span', {}, t.th, en(t.en)), pills(t.links));
+    const cb = h('input', { type: 'checkbox', id, 'data-tick': id });
+    cb.checked = !!ticks[id];
+    return h('li', { class: 'task' }, cb, h('label', { for: id }, t.th, en(t.en)), pills(t.links));
+  }));
+}
+function sendBox(day) {
+  return h('div', { class: 'send' }, icon('send'), h('div', {},
+    h('b', {}, 'ส่งครูวันนี้', h('span', { class: 'en', text: 'Send the teacher' })),
+    h('ul', {}, day.send.map(([t, e]) => h('li', {}, t, en(e)))),
+    day.due ? h('span', { class: 'tbd' }, icon('chat'), h('span', {}, 'ส่งคลิปซ้อมภายในกี่โมง: ครูจะแจ้งในกลุ่ม LINE', en('The clip deadline: the teacher will post this in LINE'))) : null));
+}
+function dayHead(day, stateTh, stateEn) {
+  return h('div', { class: 'dayhead' },
+    h('div', { class: 'dbadge', 'aria-hidden': 'true' }, h('span', { text: day.mon }), h('b', { text: day.dd })),
+    h('div', {}, h('div', { class: 'dstate' }, `${stateTh} · ${day.wTh} ${day.dd}/${day.key > 20270000 ? '01' : '12'}`, h('span', { class: 'en', style: 'display:inline;margin-left:4px', text: stateEn })),
+      h('div', { class: 'dtitle' }, day.th, en(day.en))));
+}
+function renderToday() {
+  const k = todayKey(), body = $('todayBody'), compSec = $('day');
+  body.replaceChildren();
+  // the competition-day section lives in Today on 04/01, and in its own place the rest of the time
+  const home = $('help');
+  if (k === COMP) { body.append(compSec); compSec.querySelector('h2').hidden = true; }
+  else if (compSec.parentNode !== home.parentNode || compSec.nextElementSibling !== home) { home.before(compSec); compSec.querySelector('h2').hidden = false; }
+  if (k === COMP) {
+    body.prepend(h('div', { class: 'panel' }, dayHead(DAYS[5], 'วันนี้', 'Today'),
+      h('p', { class: 'prenote' }, 'วันนี้วันแข่ง ทำตามเช็กลิสต์ข้างล่างทีละข้อ แตะเพื่อติ๊ก', en('Competition day. Go through the checklist below one item at a time; tap to tick.')), h('div', { style: 'height:16px' })));
+    return;
+  }
+  if (k > COMP) {
+    body.append(h('div', { class: 'panel thanks' },
+      h('p', { class: 'big' }, 'ขอบคุณที่ซ้อมกันมาตลอดนะ', en('Thank you for all the practice.')),
+      k <= AWARDS ? h('p', {}, 'ประกาศผลวันพุธที่ 06/01/2027', en('The awards are on Wednesday 06/01/2027.')) : null,
+      h('p', { class: 'hint' }, 'ไฟล์ทั้งหมดยังอยู่ข้างล่าง เปิดดูได้ตลอด', en('All the files are still below.'))));
+    return;
+  }
+  let day, stTh, stEn, pre = null;
+  if (k < FIRST) {
+    day = DAYS[0]; stTh = k === 20261229 ? 'พรุ่งนี้' : 'แผนแรก'; stEn = k === 20261229 ? 'Next: tomorrow' : 'Next: the plan starts';
+    pre = k === 20261229
+      ? h('div', { class: 'prenote' }, 'วันนี้มีคาบกับครูแล้ว คืนนี้ถ้ายังไม่ได้เขียนคำตอบ P1/P2 ของตัวเอง (คำถามส่วนตัวในไฟล์ 05) ให้เขียนแล้วส่งในกลุ่ม พรุ่งนี้เริ่มซ้อมเองตามนี้', en('Class was today. Tonight, if you have not written your P1 and P2 answers yet (the personal questions in file 05), write them and post them in the group. Tomorrow you start on your own with this plan.'), pills(['questions']))
+      : h('p', { class: 'prenote' }, 'ยังไม่ถึงวันเริ่มแผน ดูลำดับเรียนข้างล่างแล้วเริ่มจากไฟล์ 01', en('The plan has not started yet. See the study order below and begin with file 01.'));
+  } else {
+    day = DAYS.find((d) => d.key === k); stTh = 'วันนี้'; stEn = 'Today';
+  }
+  body.append(h('div', { class: 'panel' }, dayHead(day, stTh, stEn), pre, taskList(day, k >= FIRST), sendBox(day)));
+}
+
+// ---------- study path ----------
+const PATH = [
+  { th: '01 เริ่มที่นี่', en: 'Start here', why: ['เห็นภาพรวม ตัวเลขหลัก และกฎที่ห้ามลืมก่อน แล้วบทเรียนจะอ่านง่ายขึ้น', 'You see the whole project, the key numbers and the rules first, so the lessons make sense.'], when: '28/12', links: ['start'] },
+  { th: '02 บทเรียน บทที่ 1–4 และ 6 คู่กับหน้าลองเล่น', en: 'Lessons 1 to 4 and 6, with the playgrounds', why: ['พื้นฐานที่กรรมการถามบ่อย เปิดหน้าลองเล่นตอนถึงขั้น "ลองเล่นเอง" ของบทนั้น: วงจรแบ่งแรงดันกับบทที่ 2 · kNN กับบทที่ 3–4 · IMU กับบทที่ 6', 'The basics judges ask about most. Open each playground at the lesson\'s "Try it" step: the divider with Lesson 2, kNN with 3 and 4, IMU with 6.'], when: '28/12', links: ['lessons', 'divider', 'knn', 'imu'] },
+  { th: 'ไฟล์เสียงส่วนของตัวเอง', en: 'Your own practice audio', why: ['ได้ยินจังหวะและการออกเสียงที่ถูกก่อนซ้อมเอง พูดตามไฟล์ช้า 100 จนคล่อง แล้วค่อยไปไฟล์ 125 ซึ่งเป็นความเร็วตอนแข่ง', 'You hear the right pace and pronunciation before you rehearse. Speak along with the slow 100 file, then move to 125, the competition speed.'], when: 'เริ่ม 28/12 แล้วทุกวัน · from 28/12, then daily', links: ['audioMine'] },
+  { th: 'Quiz A แล้วเปิดเฉลย', en: 'Quiz A, then its key', why: ['บอกว่าบทไหนยังไม่เข้าใจ เฉลยแต่ละข้อบอกบทที่ต้องอ่านซ้ำ', "It shows which lessons you haven't got yet. The key names the lesson to reread."], when: '29/12 · อ่านซ้ำ 30/12 · reread on 30/12', links: ['quiz', 'quizKey'] },
+  { th: '02 บทเรียน บทที่ 5 และ 7', en: 'Lessons 5 and 7', why: ['บทที่ 5 สอนคำใหม่ WiFi ของถุงมือ และเสียงพูด · บทที่ 7 ผลการทดลอง ข้อจำกัด และก้าวต่อไป ต่อยอดจากพื้นฐานบทก่อน ๆ', 'Lesson 5 is teaching new words, the glove\'s WiFi and the voice. Lesson 7 is the results, the limits and next steps. Both build on the earlier lessons.'], when: '30/12', links: ['lessons'] },
+  { th: '11 อธิบายกลับ อัดคลิป', en: 'Explain-back clips', why: ['ถ้าอธิบายเป็นภาษาอังกฤษด้วยคำของตัวเองได้ แปลว่าเข้าใจจริง และจะตอบคำถามที่ไม่เคยซ้อมได้ เริ่มจากหัวข้อที่ตัวเองรู้ลึก', 'If you can explain it in English in your own words, you understand it, and you can handle questions you never practised. Start with your own topics.'], when: '30/12 ถึง 02/01 วันละ 2 ใบ · 2 a day', links: ['explain', 'cardsE'] },
+  { th: '03 การ์ดบทบาท', en: 'Your role card', why: ['รู้ว่าตัวเองพูดสไลด์ไหน ตัวเลขไหนต้องจำ และต้องพูดถึงไหนตอนนาทีที่เท่าไร', 'You know your slides, your numbers, and where you must be at each time check.'], when: 'เริ่ม 31/12 · from 31/12', links: ['roles'] },
+  { th: 'ซ้อมเต็มรอบ ให้คะแนนด้วย 06', en: 'Full rehearsals, scored with 06', why: ['ซ้อมทั้งทีมพร้อมเดโม คนที่ไม่ได้พูดจับเวลาและให้คะแนน จะเห็นว่าต้องแก้ตรงไหน', 'The whole team runs the talk with the demo. Whoever is not speaking times and scores, so you see what to fix.'], when: '31/12 และ 02/01', links: ['scoring', 'roles'] },
+  { th: 'ซ้อมตอบกรรมการ 05 และแอปการ์ด', en: 'Judge Q&A: file 05 and the cards app', why: ['กรรมการถามใครก็ได้ ประโยคแรกต้องเป็นคำตอบ ตอบไม่เกิน 30 วินาที ตัวเลขตรงกับบทเรียน', 'Judges can ask anyone. Make the first sentence the answer, stay under 30 seconds, use the lesson numbers.'], when: '31/12 ถึง 02/01 · เต็มที่วันที่ 01/01', links: ['questions', 'cardsJ'] },
+  { th: '07 แก้ปัญหาเดโม', en: 'Troubleshooting the demo', why: ['ถ้าเดโมขัดข้องวันแข่ง จะรู้ว่าต้องทำอะไร และพูดอะไรแทนระหว่างแก้', 'If the demo fails on the day, you know what to do and what to say while you fix it.'], when: '01/01 และวันแข่ง', links: ['trouble'] },
+  { th: 'Quiz B แล้วเปิดเฉลย', en: 'Quiz B, then its key', why: ['เช็กครั้งสุดท้ายก่อนแข่ง ผ่านคือ 8/10 ข้อที่ผิดให้อ่านซ้ำบทที่เฉลยบอก', 'A last check before the competition. Pass mark 8/10; reread the lesson for each wrong answer.'], when: 'อาทิตย์ 03/01', links: ['quiz', 'quizKey'] },
+  { th: 'เช็กลิสต์วันแข่ง', en: 'The competition-day checklist', why: ['เตรียมของคืนก่อนแข่ง แล้วไล่เช็กอีกครั้ง 10 นาทีก่อนกรรมการมา', 'Pack the night before, then go through it again 10 minutes before the judges come.'], when: '03/01 และ 04/01', links: ['checklist'] },
+];
+function renderPath() {
+  $('pathList').replaceChildren(...PATH.map((s, i) => h('li', { class: 'step' },
+    h('span', { class: 'n', 'aria-hidden': 'true', text: String(i + 1) }),
+    h('div', {}, h('div', { class: 't' }, h('span', { class: 'sr', text: `ขั้นที่ ${i + 1}: ` }), s.th, en(s.en)),
+      h('p', { class: 'why' }, s.why[0], en(s.why[1])),
+      h('div', { class: 'when' }, 'ใช้เมื่อไร / When: ' + s.when)),
+    pills(s.links))));
+  $('pathAside').replaceChildren(...pill('examples'), ...pill('lessonsKey'));
+}
+
+// ---------- whole plan ----------
+function renderPlan() {
+  const k = todayKey();
+  $('planList').replaceChildren(...DAYS.map((d) => {
+    const isToday = d.key === k, past = k > d.key;
+    return h('li', { class: 'pday', 'aria-current': isToday ? 'date' : null },
+      h('div', { class: 'pd' }, h('b', { text: `${d.dd}/${d.mon === 'DEC' ? '12' : '01'}` }), h('span', { text: d.wTh }),
+        isToday ? h('span', { class: 'tag', text: 'วันนี้' }) : past ? h('span', { class: 'done', title: 'ผ่านแล้ว / Done' }, icon('check'), h('span', { class: 'sr', text: 'ผ่านแล้ว / Done' })) : null),
+      h('div', {},
+        h('div', { class: 'pt' }, d.th, en(d.en)),
+        h('ul', {}, d.tasks.map((t) => h('li', {}, t.s[0], h('span', { class: 'en', text: t.s[1] })))),
+        h('div', { class: 'ps' }, icon('send'), h('span', {}, 'ส่งครู: ' + d.send.map((x) => x[0]).join(' · '), en('Send: ' + d.send.map((x) => x[1]).join(' · '))))));
+  }));
+}
+
+// ---------- files ----------
+function frow(f, opts = {}) {
+  return h('li', {}, h('a', Object.assign({ class: 'frow', href: f.url }, ext(f)),
+    h('span', { class: 'ic' }, icon(f.icon)),
+    h('span', {},
+      h('span', { class: 'fn' }, f.th, h('span', { class: 'en', text: f.en }), opts.mine ? h('span', { class: 'mine', text: 'ของเธอ / yours' }) : null),
+      h('dl', {},
+        h('dt', { text: 'ใช้ทำอะไร / What it\'s for' }), h('dd', {}, f.for[0], en(f.for[1])),
+        h('dt', { text: 'ใช้เมื่อไร / When' }), h('dd', {}, f.when[0], en(f.when[1]))),
+      f.site ? null : h('span', { class: 'src' }, icon('ext'), 'เปิดใน Drive · opens Drive')),
+    icon('chev')));
+}
+function audioRows() {
+  const p = byId(player);
+  const mk = (q, sp, mine) => ({ url: AUDIO[q.id][sp], icon: 'audio', th: `${q.th} · ${sp === 100 ? 'ช้า 100' : 'ความเร็วจริง 125'}`, en: `${q.en}, ${sp === 100 ? 'slow' : 'real speed'}`,
+    for: sp === 100 ? ['พูดตามไปพร้อมเสียง อย่างน้อย 2 รอบ', 'Speak along with it, at least twice'] : ['ความเร็วที่ใช้ตอนแข่ง', 'The speed you use on the day'],
+    when: sp === 100 ? ['เริ่มจากไฟล์นี้ ทุกวัน', 'Start with this one, every day'] : ['หลังพูดตามไฟล์ช้าได้คล่องแล้ว', 'Once the slow file feels easy'], _mine: mine });
+  const full = { url: AUDIO.full, icon: 'audio', th: 'ทั้งเรื่อง 3 คน · 125', en: 'Full talk, all three', for: ['ได้ยินว่าเพื่อนพูดอะไรก่อนและหลังส่วนของเรา', 'Hear what comes before and after your part'], when: ['ฟังอย่างน้อย 1 รอบ', 'At least once'] };
+  if (!p) return { top: [full, ...PLAYERS.flatMap((q) => [mk(q, 100), mk(q, 125)])], rest: [] };
+  return { top: [mk(p, 100, true), mk(p, 125, true), full], rest: PLAYERS.filter((q) => q.id !== p.id).flatMap((q) => [mk(q, 100), mk(q, 125)]) };
+}
+function group(th, e, intro, items) {
+  return [h('h3', {}, th, h('span', { class: 'en', text: e })), ...(intro || []), h('div', { class: 'panel' }, ...items)];
+}
+const rows = (list) => h('ul', { class: 'rows' }, list.map((f) => frow(f, { mine: f._mine })));
+function renderFiles() {
+  const a = audioRows();
+  const audioPanelKids = [rows([F.roles, F.audioFolder, ...a.top, F.scoring])];
+  if (a.rest.length) audioPanelKids.push(h('details', { class: 'more' }, h('summary', {}, h('span', {}, 'ไฟล์เสียงของเพื่อน', h('span', { class: 'en', text: "Teammates' audio" })), icon('down')), rows(a.rest)));
+  audioPanelKids.push(h('ul', { class: 'rows', style: 'border-top:1px solid var(--line)' }, h('li', { class: 'lineonly' }, h('span', { class: 'ic' }, icon('chat')),
+    h('span', {}, h('b', { text: 'สไลด์และบทพูด' }), 'ครูส่งในกลุ่ม LINE', en('Slides and script: the teacher posts them in LINE')))));
+  $('fileGroups').replaceChildren(
+    ...group('เริ่มและเรียน', 'Start and learn', null, [rows([F.start, F.lessons, F.divider, F.knn, F.imu])]),
+    ...group('ซ้อมพูด', 'Practise the talk', null, audioPanelKids),
+    ...group('ซ้อมตอบกรรมการ', 'Judge questions', null, [rows([F.questions, F.cards, F.explain])]),
+    ...group('เช็กตัวเอง', 'Check yourself', null, [rows([F.quiz])]),
+    ...group('เฉลย', 'Answer keys', [
+      h('p', { class: 'gnote' }, 'ทำแบบฝึกหรือ quiz เองก่อน แล้วค่อยเปิดเฉลย', en('Try it yourself first, then open the key.')),
+      h('p', { class: 'warn' }, icon('lock'), h('span', {}, h('b', { text: 'อย่าเปิดเฉลย Quiz B ก่อนวันที่ 03/01' }), en("Don't open the Quiz B key before 03/01.")))],
+      [rows([F.lessonsKey, F.quizKey])]),
+    ...group('เดโมและแบบฟอร์ม', 'Demo and forms', null, [rows([F.trouble, F.examples, F.exp])]),
+    ...group('ไฟล์ครู', 'Teacher files', null, [rows([F.runsheet, F.linemsg])]),
+    ...group('โฟลเดอร์', 'Folders', null, [rows([F.folder, F.keysFolder])]),
+  );
+}
+
+// ---------- what to send ----------
+function renderSend() {
+  const item = (ic, th, e, body, links, tbd) => h('li', { class: 'srow' }, h('span', { class: 'ic' }, icon(ic)),
+    h('div', {}, h('div', { class: 'st' }, th, en(e)), ...body.map(([t, x]) => h('p', {}, t, en(x))),
+      tbd ? h('span', { class: 'tbd' }, icon('chat'), h('span', {}, tbd[0], en(tbd[1]))) : null),
+    links ? pills(links) : null);
+  $('sendList').replaceChildren(
+    item('video', 'คลิปซ้อมเต็มรอบ', 'Rehearsal clips', [
+      ['พฤหัส 31/12: ซ้อม 7 นาทีพร้อมเดโม 1 คลิป (ทั้งทีม) และรูปแบบให้คะแนน', 'Thu 31/12: one 7-minute run with the demo (whole team) and a photo of the scoring sheet'],
+      ['เสาร์ 02/01: ซ้อมเต็มรอบต่อด้วยถามตอบ 8 นาที 1 คลิป', 'Sat 02/01: one full run followed by 8 minutes of Q&A'],
+      ['ตั้งมือถือแนวนอน ให้เห็นทั้ง 3 คนและจอมือถือที่ใช้เดโม อัดรวดเดียวจนจบ ไม่ต้องตัดต่อ', 'Phone sideways, all three of you and the demo phone screen in frame, one take, no editing']],
+      ['scoring'], ['ส่งภายในกี่โมง: ครูจะแจ้งในกลุ่ม LINE', 'The deadline: the teacher will post this in LINE']),
+    item('video', 'คลิปอธิบายกลับ', 'Explain-back clips', [
+      ['คนละ 2 คลิปต่อวัน ตั้งแต่ 30/12 ถึง 02/01 คลิปละไม่เกิน 30 วินาที พูดอังกฤษโดยไม่อ่าน ถึง 02/01 ควรมี 8 คลิปขึ้นไป', '2 clips each per day from 30/12 to 02/01, up to 30 seconds, in English, without reading. 8 or more each by 02/01']], ['explain']),
+    item('quiz', 'คำตอบ Quiz A และ Quiz B', 'Quiz A and Quiz B answers', [
+      ['โพสต์ในกลุ่มแบบ 1-3, 2-1, … (ข้อ 1 ตอบ 3 ข้อ 2 ตอบ 1) ส่งแล้วค่อยเปิดเฉลย', 'Post them in the group like 1-3, 2-1, … (question 1, answer 3). Then open the key'],
+      ['Quiz A: ถ้ายังไม่ได้ส่ง ส่งได้เลย · Quiz B: อาทิตย์ 03/01 พร้อมคะแนนของแต่ละคน', "Quiz A: if you haven't posted yet, post now · Quiz B: Sunday 03/01, with each person's score"]], ['quiz']),
+    item('pen', 'คำตอบ P1/P2', 'P1 and P2 answers', [
+      ['คำถามส่วนตัว P1 และ P2 ในไฟล์ 05 เขียนคำตอบของตัวเองแล้วโพสต์ในกลุ่ม', 'The personal questions P1 and P2 in file 05. Write your own answers and post them in the group']], ['questions']),
+    item('image', 'แคปหน้าแรกแอปการ์ด ทุกคืน', 'A cards-app screenshot every night', [
+      ['ก่อนนอนทุกคืน 30/12 ถึง 03/01 แคปหน้าแรกของแอปการ์ด หน้าที่เห็น "จำได้ X/N" ของแต่ละชุด แล้วส่งในกลุ่ม', 'Every night from 30/12 to 03/01, screenshot the cards-app home, where each deck shows "Got it X/N", and post it']], ['cards']),
+    item('doc', 'ทางเลือก: ผลทดลองเพิ่ม', 'Optional: extra test results', [
+      ['เฉพาะเมื่อครูบอกให้ทดลองตามไฟล์ 09: ส่งไฟล์ CSV กับรูปใบบันทึก', 'Only if the teacher asks for the file 09 test: send the CSV file and a photo of the record sheet']], ['exp']),
+  );
+}
+
+// ---------- competition-day checklist ----------
+function renderChecks() {
+  const ticks = ls.get(TICKS, {});
+  const fill = (id, list) => $(id).replaceChildren(...list.map(([k, t, e]) => {
+    const cb = h('input', { type: 'checkbox', id: 'c-' + k, 'data-tick': 'c-' + k }); cb.checked = !!ticks['c-' + k];
+    return h('li', { class: 'task' }, cb, h('label', { for: 'c-' + k }, t, en(e)));
+  }));
+  fill('packList', PACK); fill('setupList', SETUP);
+}
+document.addEventListener('change', (e) => {
+  const id = e.target && e.target.dataset && e.target.dataset.tick; if (!id) return;
+  const ticks = ls.get(TICKS, {}); if (e.target.checked) ticks[id] = 1; else delete ticks[id]; ls.set(TICKS, ticks);
+});
+$('clearTicks').onclick = () => {
+  const ticks = ls.get(TICKS, {}); for (const k of Object.keys(ticks)) if (k.startsWith('c-')) delete ticks[k]; ls.set(TICKS, ticks);
+  document.querySelectorAll('#packList input, #setupList input').forEach((c) => { c.checked = false; });
+};
+
+// ---------- help ----------
+function renderHelp() {
+  const row = (ic, th, e, links) => h('li', { class: 'srow' }, h('span', { class: 'ic' }, icon(ic)), h('div', {}, h('div', { class: 'st' }, th, en(e))), links ? pills(links) : null);
+  $('helpList').replaceChildren(
+    row('wrench', 'ถุงมือมีปัญหา → เปิด 07 ก่อน', 'Glove problem? Open file 07 first.', ['trouble']),
+    row('chat', 'ยังไม่ได้ ทักครูในกลุ่ม', 'Still stuck: message the teacher in the group.'),
+    row('lock', 'ลืมรหัส WiFi ของถุงมือ ทักครูทางแชตส่วนตัว ห้ามพิมพ์รหัสลงกลุ่ม', "Forgot the glove's WiFi password? Message the teacher privately. Never post it in the group."),
+  );
+}
+
+function renderAll() { player = readPlayer(); renderChip(); renderCountdown(); renderWho(); renderToday(); renderPath(); renderPlan(); renderFiles(); renderSend(); renderChecks(); renderHelp(); }
+$('playerChip').onclick = () => { picking = true; renderWho(); $('today').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('who').querySelector('.prow')?.focus({ preventScroll: true }); };
+// keep in step with cards.html: back/forward cache and other tabs
+window.addEventListener('pageshow', (e) => { if (e.persisted) renderAll(); });
+window.addEventListener('storage', (e) => { if (e.key === KEY) { picking = false; renderAll(); } });
+renderAll();
+})();
+</script>
+</body>
+</html>
