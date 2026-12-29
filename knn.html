@@ -179,6 +179,7 @@ el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle",
 const yl = el("text", { x: 12, y: (Y0 + Y1) / 2, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A", transform: `rotate(-90 12 ${(Y0 + Y1) / 2})` });
 yl.textContent = "นิ้วที่ 2 (ชี้) / Finger 2 (index)";
 
+const groupLabels = [];   // ป้ายชื่อคำของแต่ละกลุ่ม ใช้ตรวจว่าป้าย d ไม่ไปทับ
 const circ = el("circle", { r: MAXD / (HI - LO) * (X1 - X0), fill: "rgba(31,110,74,0.07)", stroke: "#1F6E4A", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
 const link = el("line", { stroke: "#C85A32", "stroke-width": 2.5 });
 const dlab = el("text", { "font-size": 14, "font-weight": 700, fill: "#C85A32", "paint-order": "stroke", stroke: "#fff", "stroke-width": 4 });
@@ -191,9 +192,12 @@ for (const g of WORDS) {
     else if (g.shape === "s") el("rect", { x: x - 5, y: y - 5, width: 10, height: 10, fill: g.col });
     else el("path", { d: `M${x} ${y - 6.5}L${x + 6.5} ${y + 5}L${x - 6.5} ${y + 5}Z`, fill: g.col });
   }
-  el("text", { x: sx(g.lab[0]), y: sy(g.lab[1]), "font-size": 15, "font-weight": 700, "text-anchor": "middle", fill: g.col }).textContent = `${g.w} / ${g.en}`;
+  const gl = el("text", { x: sx(g.lab[0]), y: sy(g.lab[1]), "font-size": 15, "font-weight": 700, "text-anchor": "middle", fill: g.col });
+  gl.textContent = `${g.w} / ${g.en}`;
+  groupLabels.push(gl);
 }
-el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" }).textContent = "วง = เกณฑ์ 450 / circle = 450 limit";
+const circleNote = el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" });
+circleNote.textContent = "วง = เกณฑ์ 450 / circle = 450 limit";
 
 // hand point
 const hg = el("g", { tabindex: 0, role: "slider", "aria-label": "มือตอนนี้ / Hand now", style: "cursor:grab" });
@@ -216,21 +220,69 @@ function cardHTML(ok, word, en, d) {
     : `<div class="big">?</div><div><b>ไม่พูด ไม่เดา / Stays silent</b><br>d = ${d} &gt; 450 ท่านี้ไม่ใกล้ท่าที่สอนไว้ท่าไหนเลย ถุงมือจึงไม่เดาคำ · Not close enough to any taught gesture, so the glove does not guess.</div>`;
 }
 
+// ป้าย "มือตอนนี้" และป้าย d ต้องไม่ทับกัน ไม่ทับวงกลมมือ และไม่ทับป้ายชื่อคำ
+function boxOf(e) { const b = e.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }
+function overlap(A, B) { return A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h; }
+function clashes(e, boxes) { const A = boxOf(e); return boxes.some(B => overlap(A, B)); }
+function placeLabels(hx, hy, ex, ey) {
+  const handBox = { x: hx - 24, y: hy - 24, w: 48, h: 48 };
+  // ทุกข้อความอื่นในกราฟ (ชื่อคำ ตัวเลขแกน ชื่อแกน หมายเหตุวง) ห้ามทับ
+  const textBoxes = [...svg.querySelectorAll("text")].filter(e => e !== hlab && e !== dlab).map(boxOf);
+  const fixed = textBoxes.concat([handBox]);
+  for (const e of EX) fixed.push({ x: sx(e.p[0]) - 9, y: sy(e.p[1]) - 9, w: 18, h: 18 });   // จุดตัวอย่างทุกจุด
+  const steps = Math.ceil(Math.hypot(ex - hx, ey - hy) / 10);
+  for (let i = 0; i <= steps; i++) {                                                          // เส้นสีส้ม
+    const f = i / Math.max(steps, 1);
+    fixed.push({ x: hx + (ex - hx) * f - 3, y: hy + (ey - hy) * f - 3, w: 6, h: 6 });
+  }
+  // 1) ป้าย "มือตอนนี้": ลองหลายตำแหน่งรอบวงกลมมือ เลือกตำแหน่งแรกที่ไม่ทับอะไร
+  const spots = [[26, -16, "start"], [-26, -16, "end"], [26, 34, "start"], [-26, 34, "end"], [0, -32, "middle"], [0, 44, "middle"]];
+  const away = ey < hy ? spots.slice(2).concat(spots.slice(0, 2)) : spots;   // ฝั่งตรงข้ามกับตัวอย่างที่ใกล้สุดก่อน
+  // ถ้าไม่มีตำแหน่งไหนว่างเลย ให้เลือกตำแหน่งที่ทับน้อยที่สุด
+  let best = null;
+  for (const s of away.concat([[30, 5, "start"], [-30, 5, "end"], [0, 60, "middle"], [0, -48, "middle"], [26, 52, "start"], [-26, 52, "end"]])) {
+    hlab.setAttribute("x", hx + s[0]); hlab.setAttribute("y", hy + s[1]); hlab.setAttribute("text-anchor", s[2]);
+    // ทับข้อความอื่นหนักกว่าทับจุดหรือเส้น (ข้อความทับกันอ่านไม่ออก)
+    const A = boxOf(hlab), n = fixed.filter(B => overlap(A, B)).length + 5 * textBoxes.filter(B => overlap(A, B)).length;
+    if (!best || n < best.n) best = { s, n };
+    if (n === 0) break;
+  }
+  hlab.setAttribute("x", hx + best.s[0]); hlab.setAttribute("y", hy + best.s[1]); hlab.setAttribute("text-anchor", best.s[2]);
+  // 2) ป้าย d: วางข้างเส้นสีส้ม ขยับออกไปทีละนิดจนไม่ทับ
+  const others = fixed.concat([boxOf(hlab)]);
+  const len = Math.hypot(ex - hx, ey - hy) || 1;
+  const px = -(ey - hy) / len, py = (ex - hx) / len;
+  dlab.setAttribute("text-anchor", "middle");
+  let placed = false;
+  for (const f of [0.5, 0.3, 0.7]) {            // จุดบนเส้น: กลางเส้นก่อน แล้วค่อยใกล้ปลาย
+    const mx = hx + (ex - hx) * f, my = hy + (ey - hy) * f;
+    for (const k of [18, -18, 30, -30, 44, -44, 60, -60, 80, -80, 100, -100]) {
+      dlab.setAttribute("x", mx + px * k); dlab.setAttribute("y", my + py * k + 5);
+      if (!clashes(dlab, others)) { placed = true; break; }
+    }
+    if (placed) break;
+  }
+  if (!placed) {                                 // ที่แน่นมาก: วางใต้วงกลมมือ
+    for (const dy of [56, -48, 72]) {
+      dlab.setAttribute("x", hx); dlab.setAttribute("y", hy + dy);
+      if (!clashes(dlab, others)) break;
+    }
+  }
+  svg.appendChild(hlab); svg.appendChild(dlab);   // ให้ป้ายอยู่บนสุด ไม่ถูกวงกลมบัง
+}
 function draw() {
   hand = hand.map(v => Math.max(LO, Math.min(HI, Math.round(v))));
   const n = nearest(hand), d = Math.round(n.d), ok = n.d <= MAXD;
   const hx = sx(hand[0]), hy = sy(hand[1]), ex = sx(n.p[0]), ey = sy(n.p[1]);
   hg.setAttribute("transform", `translate(${hx} ${hy})`);
   hg.setAttribute("aria-valuetext", `${hand[0]}, ${hand[1]}`);
-  hlab.setAttribute("x", hx + 16); hlab.setAttribute("y", hy - 14);
   hlab.textContent = "มือตอนนี้ / Hand now";
-  if (hx > 230) { hlab.setAttribute("x", hx - 16); hlab.setAttribute("text-anchor", "end"); } else hlab.setAttribute("text-anchor", "start");
   circ.setAttribute("cx", ex); circ.setAttribute("cy", ey);
   circ.setAttribute("stroke", ok ? "#1F6E4A" : "#5A6270");
   circ.setAttribute("fill", ok ? "rgba(31,110,74,0.07)" : "rgba(90,98,112,0.06)");
   link.setAttribute("x1", hx); link.setAttribute("y1", hy); link.setAttribute("x2", ex); link.setAttribute("y2", ey);
-  dlab.setAttribute("x", (hx + ex) / 2 + 8); dlab.setAttribute("y", (hy + ey) / 2 - 6);
   dlab.textContent = `d = ${d}`;
+  placeLabels(hx, hy, ex, ey);
   $("outWord").textContent = n.g.w + " / " + n.g.en;
   $("outD").textContent = d;
   $("outD").dataset.raw = n.d;
