@@ -1,8 +1,16 @@
 // cards-sw.js: keeps the practice-card app working offline.
-// Registered from cards.html with scope "./cards", so it never touches the other playground pages.
+// Registered from cards.html with scope "./cards", so it never controls the other playground pages.
 // Strategy: answer from the cache at once, then refresh the cache from the network in the background.
-const CACHE = 'vocare-cards-v1';
-const FILES = ['cards.html', 'cards-data.js', 'cards-manifest.json', 'cards-icon.svg', 'cards-icon-180.png', 'cards-icon-192.png', 'cards-icon-512.png'];
+// v2: player picker and per-player progress, brand webfonts in fonts/.
+const CACHE = 'vocare-cards-v2';
+const FILES = [
+  'cards.html', 'cards-data.js', 'cards-manifest.json',
+  'cards-icon.svg', 'cards-icon-180.png', 'cards-icon-192.png', 'cards-icon-512.png',
+  'fonts/ibm-plex-sans-thai-400-thai.woff2', 'fonts/ibm-plex-sans-thai-400-latin.woff2',
+  'fonts/ibm-plex-sans-thai-600-thai.woff2', 'fonts/ibm-plex-sans-thai-600-latin.woff2',
+  'fonts/ibm-plex-sans-thai-700-thai.woff2', 'fonts/ibm-plex-sans-thai-700-latin.woff2',
+  'fonts/plus-jakarta-sans-400-800-latin.woff2',
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -17,9 +25,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const name = url.pathname.split('/').pop() || 'cards.html';
+  const base = new URL('./', self.registration.scope);         // the folder that holds cards.html
+  if (!url.pathname.startsWith(base.pathname)) return;
+  const name = url.pathname.slice(base.pathname.length) || 'cards.html';
   if (!FILES.includes(name)) return;
-  const key = new URL(name, self.registration.scope).href;
+  const key = new URL(name, base).href;
   const fresh = fetch(e.request).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
     return res;

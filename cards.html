@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VoCare การ์ดซ้อมตอบ / Practice cards</title>
 <meta name="description" content="การ์ดซ้อมตอบคำถามกรรมการ VoCare TIESF 2027 / Practice cards for the VoCare judge Q&A">
-<meta name="theme-color" content="#F8F6F1">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VoCare Cards">
@@ -13,203 +15,412 @@
 <link rel="manifest" href="cards-manifest.json">
 <link rel="icon" href="cards-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="cards-icon-180.png">
+<link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff;--red:#B3261E}
+/* Brand webfonts, self-hosted from the VoCare brand kit (reference/tiesf-prototype/brand/fonts). */
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;font-display:swap;src:url("fonts/plus-jakarta-sans-400-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Five-Bar Voice tokens. Light is the default; dark follows the phone and uses Night and Indigo. */
+:root{color-scheme:light;
+  --bg:#F8F6F1;--surface:#FFFFFF;--mist:#F2F0EB;--stone:#E6E2D8;--ink:#181A1F;--head:#1E2A4A;--slate:#5A6270;
+  --pine:#1F6E4A;--pine-bar:#1F6E4A;--on-pine:#FFFFFF;--on-pine-2:#D5EBDF;
+  --acc:#C85A32;--acc-deep:#A8492A;--on-acc-2:#F9E3D9;
+  --solid:#1E2A4A;--on-solid:#FFFFFF;--on-solid-2:#C9CFDC;
+  --track:#E6E2D8;--line:#E6E2D8;--scrim:rgba(16,23,43,.42);
+  --shadow:0 1px 2px rgba(16,23,43,.06),0 12px 32px -12px rgba(16,23,43,.18);
+  --av-oshi:#A8492A;--av-oshi-fg:#FFFFFF;--av-kin:#1E2A4A;--av-kin-fg:#FFFFFF;--av-idea:#E6E2D8;--av-idea-fg:#1E2A4A;
+  --head-font:"Plus Jakarta Sans","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body-font:"IBM Plex Sans Thai","Plus Jakarta Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r-s:10px;--r-m:18px;--r-l:28px;
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#10172B;--surface:#1E2A4A;--mist:#27355A;--stone:#33426B;--ink:#F8F6F1;--head:#F8F6F1;--slate:#C9CFDC;
+  --pine-bar:#3E9B6E;--on-acc-2:#F9E3D9;
+  --solid:#F8F6F1;--on-solid:#10172B;--on-solid-2:#3A4560;
+  --track:#33426B;--line:#2C3A60;--scrim:rgba(5,8,18,.62);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -14px rgba(0,0,0,.6);
+  --av-oshi:#F0A07F;--av-oshi-fg:#10172B;--av-kin:#C9CFDC;--av-kin-fg:#10172B;--av-idea:#3A4A78;--av-idea-fg:#F8F6F1;
+}}
+
 *{box-sizing:border-box;min-width:0}
-html,body{background:var(--bg);color:var(--ink)}
-body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:var(--stone) var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body-font);overflow-x:clip;caret-color:var(--acc)}
+::selection{background:var(--head);color:var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px;border:2px solid var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--head);text-underline-offset:3px;text-decoration-thickness:1px}
 [hidden]{display:none!important}
-.en{display:block;font-size:.82em;color:var(--slate);font-weight:400}
-.wrap{max-width:620px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;background:none;border:0;padding:6px 0;min-height:44px}
-.mark{display:inline-flex;align-items:flex-end;gap:3px;height:26px}
-.mark i{display:block;width:6px;border-radius:3px;background:var(--ink)}
-.iconbtn{min-height:44px;min-width:44px;border:1.5px solid var(--ink);background:var(--card);border-radius:22px;padding:4px 14px;font-size:15px;line-height:1.15}
-main{padding:16px 0 8px}
-h1{font-size:28px;line-height:1.2;margin:4px 0 6px}
-h1 .en{font-size:20px}
-h2{font-size:19px;line-height:1.25;margin:22px 0 8px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.en{display:block;font-size:.8em;line-height:1.35;color:var(--slate);font-weight:400}
+.legacy .en,.notice .en,.countdown .en,.hint .en{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 6px 6px 0;min-height:48px;text-align:left;color:var(--head);border-radius:var(--r-s)}
+.brand .mark{width:30px;height:27px;flex:none}
+.brand b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.brand .en{font-size:12px;font-family:var(--head-font)}
+.tr{display:flex;align-items:center;gap:6px;flex:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:0;background:none;border-radius:999px;color:var(--head);padding:0}
+.iconbtn:hover{background:var(--mist)}
+.pchip{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px 4px 4px;font-size:15px;font-weight:600;line-height:1.1;color:var(--head)}
+.pchip:hover{border-color:var(--slate)}
+.pchip svg.i{width:18px;height:18px;color:var(--slate)}
+.av{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;font:800 17px/1 var(--head-font);letter-spacing:-.02em;background:var(--av-kin);color:var(--av-kin-fg)}
+.av[data-p=oshi]{background:var(--av-oshi);color:var(--av-oshi-fg)}
+.av[data-p=idea]{background:var(--av-idea);color:var(--av-idea-fg)}
+.av.lg{width:56px;height:56px;font-size:24px}
+.av.sm{width:34px;height:34px;font-size:15px}
+
+/* ---------- shared type ---------- */
+h1{font:700 27px/1.25 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:0;text-wrap:balance}
+h1 .en{font-size:17px;letter-spacing:0;font-weight:500;margin-top:2px}
+h2{font-size:17px;line-height:1.3;font-weight:600;color:var(--head);margin:28px 0 10px}
+h2 .en{display:inline;font-size:14px;margin-left:4px}
 p{margin:0 0 10px}
-.sub{color:var(--slate);font-size:16px}
-/* deck tiles */
-.deck{display:block;width:100%;text-align:left;background:var(--card);border:1px solid #E6E2D8;border-radius:18px;padding:16px 18px;margin:0 0 14px;min-height:96px}
-.deck b{display:block;font-size:21px;line-height:1.25}
-.deck .en{font-size:16px}
-.deck .meta{display:block;font-size:15px;color:var(--slate);margin-top:6px}
-.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:10px}
-.meter i{display:block;height:100%;width:0;background:var(--pine);border-radius:5px;transition:width .3s}
-.known{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-top:6px}
-.known b{font-size:17px}
-.known>span:first-child{flex:none;white-space:nowrap}
-/* setup */
-.back{border:0;background:none;padding:8px 0;min-height:44px;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hint{font-size:14px;line-height:1.5;color:var(--slate);margin:8px 0 0}
+.backlink{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0 10px 0 0;min-height:48px;font-size:15px;color:var(--head);border-radius:var(--r-s);margin-left:-6px}
+.backlink svg.i{width:20px;height:20px}
+
+/* meter: "จำได้ X/N" with a slim pine bar (pine = got it) */
+.meter{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.meter .lbl{font-size:14px;color:var(--slate);white-space:nowrap}
+.meter .lbl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pine-bar);border-radius:999px;transition:width .5s var(--ease)}
+
+/* ---------- picker ---------- */
+#v-pick{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 28px);padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.pickhead{display:flex;align-items:center;gap:10px;color:var(--head);font-size:15px;font-weight:600}
+.pickhead .mark{width:30px;height:27px}
+#v-pick h1{font-size:30px;margin:36px 0 22px}
+#v-pick h1 .en{font-size:18px}
+.plist{display:grid;gap:12px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid transparent;border-radius:var(--r-m);padding:16px 14px 16px 16px;box-shadow:var(--shadow);min-height:72px;color:var(--ink);transition:border-color .2s}
+.prow:hover{border-color:var(--stone)}
+.prow:active{transform:scale(.99)}
+.prow .pname{display:block;font-size:20px;font-weight:600;line-height:1.25;color:var(--head)}
+.prow .pname .en{font-size:14px;font-family:var(--head-font);font-weight:500;margin-top:1px}
+.prow .ppart{display:block;font-size:15px;line-height:1.4;margin-top:8px}
+.prow .ppart .en{font-size:13px}
+.ph{white-space:nowrap}
+.prow .pstat{display:block;font-size:13px;color:var(--slate);margin-top:8px;font-variant-numeric:tabular-nums;line-height:1.45}
+.prow>svg.i{color:var(--slate);align-self:center}
+.prow:not(.compact){align-items:start}
+.prow[aria-current=true]{border-color:var(--head)}
+.prow[aria-current=true]>svg.i{color:var(--head)}
+.prow.compact{box-shadow:none;border-color:var(--line);padding:12px 12px 12px 12px}
+.prow.compact .pname{font-size:18px}
+.pickfoot{margin-top:auto;padding-top:24px}
+.legacy{font-size:14px;line-height:1.5;color:var(--slate);background:var(--mist);border-radius:var(--r-s);padding:10px 12px;margin:0 0 16px}
+
+/* ---------- home ---------- */
+.homehead{padding:22px 0 0}
+.countdown{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate);margin:0 0 18px}
+.countdown svg.i{width:18px;height:18px}
+.countdown b{color:var(--ink);font-weight:600}
+.notice{display:flex;align-items:flex-start;gap:6px;background:var(--mist);border-radius:var(--r-s);padding:4px 4px 4px 12px;margin:0 0 16px;font-size:14px;line-height:1.5}
+.notice p{margin:10px 0}
+.notice .iconbtn{width:44px;height:44px;color:var(--slate)}
+.decks{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);overflow:hidden}
+.drow{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;padding:18px 16px 16px;color:var(--ink);min-height:120px}
+.drow+.drow{border-top:1px solid var(--line)}
+.drow:hover{background:color-mix(in srgb,var(--mist) 60%,transparent)}
+.drow:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+.drow .dname{font-size:19px;font-weight:600;line-height:1.3;color:var(--head)}
+.drow .dname .en{font-size:14px;font-family:var(--head-font);font-weight:500}
+.drow .dcount{text-align:right;font:700 22px/1.1 var(--head-font);color:var(--head);font-variant-numeric:tabular-nums}
+.drow .dcount .en{font:400 12px/1.3 var(--body-font);margin-top:3px}
+.drow .meter{grid-column:1/-1;margin-top:14px}
+.drow .go{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:2px;margin-top:8px;font-size:15px;font-weight:600;color:var(--acc-deep)}
+.drow .go .en{display:inline;font-size:13px;margin-left:6px;color:inherit;opacity:.85}
+.drow .go svg.i{width:18px;height:18px}
+@media (prefers-color-scheme:dark){.drow .go{color:#F0A07F}}
+.homefoot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px;font-size:15px}
+.homefoot a,.homefoot button{display:inline-flex;align-items:center;min-height:48px;background:none;border:0;padding:0;color:var(--head);text-decoration:underline;font-size:15px}
+
+/* ---------- deck setup ---------- */
+#v-setup{padding-top:8px}
+#v-setup h1{margin-top:4px}
+.setprog{margin:16px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--mist);border-radius:999px;padding:4px}
+.seg button{min-height:52px;border:0;background:none;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;color:var(--slate);padding:4px 8px}
+.seg button .en{font-size:12px;font-weight:400}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--head);box-shadow:0 1px 2px rgba(16,23,43,.12),0 4px 12px -6px rgba(16,23,43,.25)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:48px;border:1.5px solid var(--ink);background:var(--card);border-radius:14px;padding:6px 14px;font-size:16px;line-height:1.2;text-align:left}
-.chip .en{font-size:13px}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.chip[aria-pressed=true] .en{color:#dfe3ee}
-.hint{font-size:14px;color:var(--slate);margin:6px 0 0}
-.toggles{display:grid;gap:8px;margin-top:6px}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;text-align:left}
-.toggle .sw{flex:none;width:50px;height:30px;border-radius:15px;background:#cfcabd;position:relative;transition:background .2s}
-.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
-.toggle[aria-checked=true] .sw{background:var(--pine)}
+.chip{min-height:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;font-size:15px;line-height:1.2;text-align:left;color:var(--ink)}
+.chip .en{font-size:12px}
+.chip b{font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.chip[aria-pressed=true] .en{color:var(--on-solid-2)}
+.chip:disabled{opacity:.45}
+.toggles{display:grid;margin-top:28px;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);overflow:hidden}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;border:0;background:none;padding:10px 16px;text-align:left;color:var(--ink)}
+.toggle+.toggle{border-top:1px solid var(--line)}
+.toggle:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+.toggle .sw{flex:none;width:50px;height:30px;border-radius:999px;background:var(--stone);position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,23,43,.3);transition:transform .25s var(--ease)}
+.toggle[aria-checked=true] .sw{background:var(--head)}
+@media (prefers-color-scheme:dark){.toggle[aria-checked=true] .sw{background:#F0A07F}.toggle[aria-checked=true] .sw::after{background:#10172B}}
 .toggle[aria-checked=true] .sw::after{transform:translateX(20px)}
-.primary{display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-size:19px;font-weight:700;margin:18px 0 8px;line-height:1.2}
-.primary .en{color:#dfe3ee;font-size:15px}
-.primary:disabled{opacity:.4}
-.count{font-size:16px;margin:16px 0 0}
-.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin:14px 0 0}
-.danger{border:1.5px dashed var(--slate);background:none;color:var(--slate);border-radius:14px;min-height:48px;padding:6px 14px;font-size:15px;line-height:1.2;margin-top:22px}
-.confirm{border:2px solid var(--acc);background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}
-.confirm .row{display:flex;gap:8px;margin-top:10px}
-.confirm button{flex:1;min-height:52px;border-radius:12px;font-size:16px;line-height:1.2}
-.confirm .yes{background:var(--acc);border:0;color:#fff}
-.confirm .no{background:var(--card);border:1.5px solid var(--ink)}
-.status{font-size:15px;color:var(--pine);font-weight:600;min-height:1.4em;margin-top:8px}
-/* study */
-.studytop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.left{font-size:14px;color:var(--slate);text-align:right}
-.prog{margin:4px 0 12px}
-.prog .known{margin:0 0 4px}
-.timer{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:15px;font-variant-numeric:tabular-nums;background:var(--card)}
-.timer.over{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-.timer.stopped{opacity:.75}
-.cardbox{position:relative;min-height:calc(100dvh - 330px);min-height:calc(100vh - 330px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(30,42,74,.05);cursor:pointer;outline-offset:3px}
-@supports (min-height:100dvh){.cardbox{min-height:calc(100dvh - 330px)}}
-.cardbox.isback{background:#FFFDF8}
-.tag{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--slate)}
-.code{background:var(--acc);color:#fff;font-weight:800;border-radius:99px;padding:1px 11px;font-size:15px}
-.code.dark{background:var(--ink)}
-.qbig{font-size:25px;line-height:1.3;font-weight:700;margin:18px 0 14px}
-.qmid{font-size:20px;line-height:1.35;font-weight:700;margin:10px 0 4px}
-.qth{font-size:16px;color:var(--slate)}
-.who{font-size:15px;margin-top:6px}
-.who b{font-weight:700}
-.grow{flex:1}
-.tapnote{font-size:14px;color:var(--slate);text-align:center;margin-top:14px}
-.hear{display:inline-flex;align-items:center;gap:8px;min-height:52px;border:1.5px solid var(--ink);background:var(--bg);border-radius:14px;padding:6px 14px;font-size:16px;line-height:1.2;margin-top:14px;text-align:left}
-.hear .en{font-size:13px}
-.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.kw{border:1.5px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:15px;background:var(--bg)}
-.lab{font-size:13px;font-weight:700;color:var(--slate);text-transform:none;margin:14px 0 4px}
-.ans{font-size:18px;line-height:1.55}
-.thnote{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.6;margin-top:12px}
-.personal{border:2px dashed var(--slate);border-radius:14px;padding:12px 14px;margin-top:12px;color:var(--slate)}
-.personal b{color:var(--ink);font-size:18px}
-.bignum{font-size:34px;line-height:1.2;font-weight:800;color:var(--pine);margin:8px 0 8px;overflow-wrap:anywhere}
+.note{background:var(--mist);border-radius:var(--r-s);padding:10px 12px;font-size:15px;line-height:1.55;margin:16px 0 0}
+.resetzone{margin-top:32px;padding-bottom:8px}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:2px dashed var(--slate);background:none;color:var(--slate);border-radius:999px;padding:6px 18px;font-size:15px;line-height:1.2;text-align:left}
+.ghost .en{font-size:12px}
+.confirm{border:2px solid var(--acc);background:var(--surface);border-radius:var(--r-m);padding:14px 16px}
+.confirm p{margin:0;font-weight:600;line-height:1.45}
+.confirm p .en{font-weight:400;margin-top:4px}
+.confirm .row{display:flex;gap:8px;margin-top:14px}
+.confirm button{flex:1;min-height:52px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600}
+.confirm .yes{background:var(--acc-deep);border:0;color:#fff}
+.confirm .yes .en{color:var(--on-acc-2)}
+.confirm .no{background:var(--surface);border:1.5px solid var(--head);color:var(--head)}
+.status{font-size:15px;color:var(--ink);font-weight:600;min-height:1.5em;margin-top:10px}
+.dock{position:sticky;bottom:0;z-index:4;margin-top:20px;padding:14px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.primary{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--acc-deep);color:#fff;font-size:18px;font-weight:700;line-height:1.2;padding:6px 20px}
+.primary .en{color:var(--on-acc-2);font-size:13px;font-weight:400}
+.primary:disabled{background:var(--stone);color:var(--slate)}
+.primary:disabled .en{color:var(--slate)}
+.secondary{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:56px;border:1.5px solid var(--head);background:none;color:var(--head);border-radius:999px;font-size:16px;font-weight:600;line-height:1.2;padding:6px 20px}
+.secondary .en{font-size:12px;font-weight:400}
+
+/* ---------- study ---------- */
+#v-study{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.sbar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.sbar .wrap{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;min-height:60px}
+.sbar .iconbtn{margin-left:-8px}
+.spos{text-align:center;line-height:1.2}
+.spos b{display:block;font:700 18px/1.2 var(--head-font);color:var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.spos span{font-size:12px;color:var(--slate)}
+.sbar .av{justify-self:end}
+.sbar .bar{height:3px;border-radius:0;background:var(--line)}
+.sbar .bar i{border-radius:0 3px 3px 0}
+.stage{flex:1 0 auto;display:flex;flex-direction:column;padding-top:14px}
+.card{position:relative;flex:1 0 auto;display:flex;flex-direction:column;min-height:min(62vh,520px);background:var(--surface);border-radius:var(--r-l);box-shadow:var(--shadow);padding:22px 20px 16px;cursor:pointer;outline-offset:3px;transform-origin:50% 50%;backface-visibility:hidden}
+.q{font:700 26px/1.28 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:4px 0 0;text-wrap:pretty}
+.q.th{font-family:var(--body-font);letter-spacing:0}
+.qth{font-size:16px;line-height:1.55;color:var(--slate);margin-top:10px}
+.meta{font-size:14px;line-height:1.5;color:var(--slate);margin-top:14px}
+.meta b{color:var(--ink);font-weight:600}
+.grow{flex:1;min-height:18px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hear{display:inline-flex;align-items:center;gap:10px;min-height:52px;border:1.5px solid var(--head);background:none;color:var(--head);border-radius:999px;padding:6px 18px 6px 14px;font-size:15px;font-weight:600;line-height:1.15;text-align:left}
+.hear .en{font-size:12px;font-weight:400}
+.hear.on{background:var(--solid);color:var(--on-solid);border-color:var(--solid)}
+.hear.on .en{color:var(--on-solid-2)}
+.timer{display:inline-flex;align-items:center;gap:6px;min-height:40px;border-radius:999px;padding:4px 14px 4px 10px;font:600 16px/1 var(--head-font);font-variant-numeric:tabular-nums;color:var(--head);background:var(--mist)}
+.timer svg.i{width:18px;height:18px}
+.timer.over{background:var(--acc-deep);color:#fff}
+.timer.stopped{color:var(--slate)}
+.tapnote{font-size:13px;color:var(--slate);text-align:center;margin-top:14px}
+.ctx{font-size:15px;line-height:1.5;color:var(--slate)}
+.ctx[lang=en]{font-family:var(--head-font);font-weight:600}
+.ans{font-size:19px;line-height:1.6;color:var(--ink);margin-top:16px}
+.ans[lang=en]{font-family:var(--body-font)}
+.thnote{background:var(--mist);border-radius:var(--r-s);padding:12px 14px;font-size:16px;line-height:1.65;margin-top:14px}
+.lab{font-size:13px;font-weight:600;color:var(--slate);margin:18px 0 6px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;background:var(--bg)}
+.personal{border:2px dashed var(--slate);background:var(--mist);border-radius:var(--r-m);padding:14px 16px;margin-top:16px;color:var(--slate)}
+.personal b{color:var(--ink);font-size:18px;font-weight:600}
+.personal .fmt{color:var(--ink);margin-top:6px}
+.bignum{font:800 40px/1.15 var(--head-font);letter-spacing:-.03em;color:var(--head);margin:14px 0 10px;overflow-wrap:anywhere}
 .notes{margin:0;padding-left:20px;font-size:16px}
 .notes li{margin-bottom:4px}
-.src{font-size:14px;color:var(--slate);margin-top:12px}
-.actions{position:sticky;bottom:0;z-index:4;background:linear-gradient(rgba(248,246,241,0),var(--bg) 14px);padding:20px 0 calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions button{min-height:64px;border-radius:16px;font-size:18px;font-weight:700;line-height:1.15}
-.actions .en{font-size:14px}
-.flip{grid-column:1/-1;background:var(--ink);color:#fff;border:0}
-.flip .en{color:#dfe3ee}
-.again{background:var(--card);color:var(--slate);border:2.5px dashed var(--slate)}
-.got{background:var(--pine);color:#fff;border:2px solid var(--pine)}
-.got .en{color:#dcefe5}
-.done{text-align:center;padding:24px 0}
-.done .big{font-size:44px;font-weight:800;color:var(--pine);line-height:1.1;margin:10px 0}
-/* help */
-.help ol{padding-left:22px}
-.help li{margin-bottom:8px}
-.box5{display:flex;gap:6px;margin:8px 0}
-.box5 span{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:8px;padding:4px 0;font-size:14px;background:var(--card)}
-.box5 span:first-child{border-style:dashed;border-color:var(--slate);color:var(--slate)}
-footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:28px;padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center}
-.links{font-size:15px;margin-top:18px}
-.links a{color:var(--ink)}
-@media (min-width:700px){.qbig{font-size:29px}.cardbox{min-height:440px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.src{font-size:14px;color:var(--slate);margin-top:14px}
+.actions{position:sticky;bottom:0;z-index:4;background:var(--bg);padding:14px 0 calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;border-radius:999px;font-size:18px;font-weight:700;line-height:1.15;padding:6px 12px}
+.actions .en{font-size:13px;font-weight:400}
+.flip{grid-column:1/-1;background:var(--solid);color:var(--on-solid);border:0}
+.flip .en{color:var(--on-solid-2)}
+.again{background:var(--mist);color:var(--slate);border:2px dashed var(--slate)}
+.got{background:var(--pine);color:var(--on-pine);border:2px solid var(--pine)}
+.got .en{color:var(--on-pine-2)}
+@media (max-width:359px){.actions{grid-template-columns:1fr}.actions button{min-height:60px}}
+
+/* ---------- end of round ---------- */
+#v-done{padding-top:28px}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.tally div{border-radius:var(--r-m);padding:14px 16px}
+.tally b{display:block;font:800 40px/1.05 var(--head-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tally span{font-size:14px;line-height:1.4}
+.tally .en{font-size:12px}
+.t-got{background:var(--pine);color:#fff}
+.t-got .en{color:var(--on-pine-2)}
+.t-again{background:var(--mist);border:2px dashed var(--slate);color:var(--slate)}
+.t-again b{color:var(--ink)}
+.replist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.replist li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;background:var(--surface);border-radius:var(--r-s);padding:10px 14px;font-size:15px;line-height:1.45}
+.replist li span:first-child{font:700 13px/1.4 var(--head-font);color:var(--slate);font-variant-numeric:tabular-nums}
+.donemeter{margin-top:22px}
+.doneacts{display:grid;gap:10px}
+
+/* ---------- help ---------- */
+#v-help{padding-top:8px}
+#v-help ol{padding-left:22px;margin:16px 0 0}
+#v-help li{margin-bottom:10px}
+.box5{display:flex;gap:6px;margin:8px 0 12px}
+.box5 span{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:var(--r-s);padding:4px 0;font:600 14px/1.5 var(--head-font);background:var(--surface)}
+.box5 span:first-child{border:2px dashed var(--slate);color:var(--slate);background:var(--mist)}
+.inl{display:inline-flex;vertical-align:-4px}
+.inl svg.i{width:20px;height:20px}
+
+/* ---------- bottom sheet ---------- */
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:620px;max-height:88dvh;border:0;padding:0;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -12px 40px -12px rgba(16,23,43,.35);overflow:auto;overscroll-behavior:contain}
+dialog.sheet::backdrop{background:var(--scrim)}
+.sheetin{padding:8px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.grab{width:40px;height:5px;border-radius:999px;background:var(--stone);margin:2px auto 6px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sheethead h2{margin:0;font-size:19px}
+.sheethead h2 .en{display:block;margin:2px 0 0;font-size:13px}
+.sheethead .iconbtn{margin-right:-8px}
+
+footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:32px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));text-align:center}
+body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study] header.top{display:none}
+@media (min-width:700px){.q{font-size:30px}.card{min-height:460px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body data-view="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Authored icon set: 24 px grid, 2 px round stroke. The mark is the Five-Bar Voice symbol. -->
+  <symbol id="mark" viewBox="0 0 90 80"><rect x="10" y="29" width="10" height="22" rx="5" fill="currentColor"/><rect x="25" y="18" width="10" height="44" rx="5" fill="currentColor"/><rect x="40" y="10" width="10" height="60" rx="5" fill="currentColor"/><rect x="55" y="18" width="10" height="44" rx="5" fill="#C85A32"/><rect x="70" y="30" width="10" height="20" rx="5" fill="currentColor"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2v.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6"/><path d="M10 3.5h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+</svg>
+
 <header class="top"><div class="wrap">
-  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก / Home"><span class="mark" aria-hidden="true"><i style="height:14px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:18px;background:#C85A32"></i><i style="height:11px"></i></span>VoCare</button>
-  <button class="iconbtn" id="helpBtn" type="button">? วิธีใช้ / Help</button>
+  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก / Home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>การ์ดซ้อมตอบ</b><span class="en">Practice cards</span></span></button>
+  <div class="tr">
+    <button class="iconbtn" id="helpBtn" type="button" aria-label="วิธีใช้ / Help"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+    <button class="pchip" id="playerChip" type="button" aria-haspopup="dialog"></button>
+  </div>
 </div></header>
 
-<main class="wrap">
-  <section id="v-home" hidden>
-    <h1>การ์ดซ้อมตอบ<span class="en">Practice cards</span></h1>
-    <p class="sub">ซ้อมตอบคำถามกรรมการได้ทุกที่ เลือกชุดการ์ดด้านล่าง<br>Practise for the judge Q&amp;A anywhere. Pick a deck below.</p>
-    <div id="deckList"></div>
-    <p class="links"><a href="index.html">‹ หน้าลองเล่น / Playgrounds</a></p>
+<main>
+  <section id="v-pick" class="wrap" hidden aria-labelledby="pickTitle">
+    <div class="pickhead"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>VoCare · การ์ดซ้อมตอบ</div>
+    <h1 id="pickTitle">ใครกำลังซ้อม?<span class="en">Who's practising?</span></h1>
+    <p class="legacy" id="legacyNote" hidden>เครื่องนี้มีความคืบหน้าเดิมอยู่ จะย้ายไปให้คนแรกที่เลือก<span class="en">This phone has earlier progress. It goes to the first person you pick.</span></p>
+    <div class="plist" id="pickList"></div>
+    <div class="pickfoot"><p class="hint">แต่ละคนมีความคืบหน้าของตัวเอง ใช้มือถือเครื่องเดียวกันได้<br>Each player keeps their own progress, so you can share one phone.</p></div>
   </section>
 
-  <section id="v-setup" hidden>
-    <button class="back" type="button" data-go="">‹ เลือกชุดอื่น / All decks</button>
+  <section id="v-home" class="wrap" hidden>
+    <div class="homehead">
+      <p class="countdown" id="countdown" hidden></p>
+      <div class="notice" id="notice" role="status" hidden><p id="noticeTxt"></p><button class="iconbtn" type="button" id="noticeClose" aria-label="ปิดข้อความ / Dismiss"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    </div>
+    <h1 class="sr">ชุดการ์ด / Decks</h1>
+    <div class="decks" id="deckList"></div>
+    <div class="homefoot"><button type="button" id="helpLink">วิธีใช้ / How to use</button><a href="index.html">หน้าลองเล่น / Playgrounds</a></div>
+  </section>
+
+  <section id="v-setup" class="wrap" hidden>
+    <button class="backlink" type="button" data-go=""><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>ทุกชุด / All decks</button>
     <h1 id="setupTitle"></h1>
-    <div id="setupProg"></div>
+    <div class="setprog" id="setupProg"></div>
     <div id="personBlock">
-      <h2>ใครจะซ้อม <span class="en" style="display:inline">/ Who is practising</span></h2>
-      <div class="chips" id="personChips"></div>
+      <h2>การ์ดที่จะซ้อม<span class="en">Cards to practise</span></h2>
+      <div class="seg" id="scopeSeg"></div>
       <p class="hint" id="personHint"></p>
     </div>
-    <h2>กลุ่ม <span class="en" style="display:inline">/ Group</span></h2>
+    <h2>กลุ่ม<span class="en">Group</span></h2>
     <div class="chips" id="groupChips"></div>
-    <div class="toggles" style="margin-top:20px">
+    <div class="toggles">
       <button class="toggle" type="button" role="switch" id="shuffleT" aria-checked="false"><span>สลับลำดับการ์ด<span class="en">Shuffle</span></span><span class="sw" aria-hidden="true"></span></button>
       <button class="toggle" type="button" role="switch" id="timerT" aria-checked="false"><span>จับเวลาตอบ 30 วินาที<span class="en">30-second answer timer</span></span><span class="sw" aria-hidden="true"></span></button>
     </div>
-    <p class="count" id="setupCount"></p>
-    <button class="primary" type="button" id="startBtn">เริ่มซ้อม<span class="en">Start</span></button>
     <p class="note" id="deckNote" hidden></p>
-    <button class="danger" type="button" id="resetBtn">ล้างความคืบหน้าของชุดนี้<span class="en">Reset progress for this deck</span></button>
-    <div class="confirm" id="resetBox" role="alertdialog" aria-labelledby="resetQ" hidden>
-      <p id="resetQ" style="margin:0"><b>ล้างความคืบหน้าของชุดนี้ทั้งหมดไหม? ล้างแล้วเอาคืนไม่ได้</b><span class="en">Clear all progress for this deck? You can't undo this.</span></p>
-      <div class="row"><button class="no" type="button" id="resetNo">ไม่ล้าง<span class="en">Keep it</span></button><button class="yes" type="button" id="resetYes">ล้างเลย<span class="en" style="color:#fbe9e1">Clear</span></button></div>
+    <div class="resetzone">
+      <button class="ghost" type="button" id="resetBtn"><span id="resetLabel"></span></button>
+      <div class="confirm" id="resetBox" role="alertdialog" aria-labelledby="resetQ" hidden>
+        <p id="resetQ"></p>
+        <div class="row"><button class="no" type="button" id="resetNo">ไม่ล้าง<span class="en">Keep it</span></button><button class="yes" type="button" id="resetYes">ล้างเลย<span class="en">Clear</span></button></div>
+      </div>
+      <p class="status" id="resetStatus" role="status"></p>
     </div>
-    <p class="status" id="resetStatus" role="status"></p>
+    <div class="dock"><button class="primary" type="button" id="startBtn"></button></div>
   </section>
 
   <section id="v-study" hidden>
-    <div class="studytop">
-      <button class="back" type="button" id="stopBtn">‹ เลิกรอบนี้ / Stop</button>
-      <span class="timer" id="timer" hidden aria-live="off"><span id="timerTxt">0 s</span></span>
-      <span class="left" id="leftTxt"></span>
+    <div class="sbar">
+      <div class="wrap">
+        <button class="iconbtn" type="button" id="stopBtn" aria-label="เลิกรอบนี้ / Stop this round"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <div class="spos" id="spos" aria-live="polite"></div>
+        <span id="studyAv"></span>
+      </div>
+      <div class="bar" id="sbarFill" role="progressbar" aria-valuemin="0" aria-label="ผ่านแล้วในรอบนี้ / Cleared this round"><i></i></div>
     </div>
-    <div class="prog" id="studyProg"></div>
-    <div class="cardbox" id="card" tabindex="0" aria-live="polite"></div>
-    <div class="actions" id="actions">
-      <button class="flip" type="button" id="flipBtn">พลิกการ์ด<span class="en">Flip</span></button>
-      <button class="again" type="button" id="againBtn" hidden>ยังไม่ได้<span class="en">Again</span></button>
-      <button class="got" type="button" id="gotBtn" hidden>จำได้แล้ว<span class="en">Got it</span></button>
-    </div>
-  </section>
-
-  <section id="v-done" hidden>
-    <div class="done">
-      <h1>ครบรอบนี้แล้ว<span class="en">Round done</span></h1>
-      <div class="big" id="doneNum"></div>
-      <div id="doneProg"></div>
-      <p class="sub" id="doneAgain" style="margin-top:12px"></p>
-      <button class="primary" type="button" id="nextBtn">รอบต่อไป<span class="en">Next round</span></button>
-      <button class="back" type="button" data-go="deck">‹ เปลี่ยนคนหรือกลุ่ม / Change filters</button>
+    <div class="stage wrap">
+      <div class="card" id="card" tabindex="0" role="group" aria-roledescription="การ์ด / card"></div>
+      <div class="actions" id="actions">
+        <button class="flip" type="button" id="flipBtn">พลิกการ์ด<span class="en">Flip</span></button>
+        <button class="again" type="button" id="againBtn" hidden>ยังไม่ได้<span class="en">Again</span></button>
+        <button class="got" type="button" id="gotBtn" hidden>จำได้แล้ว<span class="en">Got it</span></button>
+      </div>
     </div>
   </section>
 
-  <section id="v-help" class="help" hidden>
-    <button class="back" type="button" id="helpBack">‹ กลับ / Back</button>
+  <section id="v-done" class="wrap" hidden>
+    <h1 id="doneTitle">ครบรอบนี้แล้ว<span class="en">Round done</span></h1>
+    <div class="tally">
+      <div class="t-got"><b id="doneGot"></b><span>จำได้เลย<span class="en">Got it first time</span></span></div>
+      <div class="t-again"><b id="doneAgainN"></b><span>ต้องซ้อมอีก<span class="en">To repeat</span></span></div>
+    </div>
+    <div id="repBlock">
+      <h2>ใบที่ต้องซ้อมอีก<span class="en">Cards to repeat</span></h2>
+      <ul class="replist" id="repList"></ul>
+    </div>
+    <p class="hint" id="doneNone"></p>
+    <div class="donemeter" id="doneProg"></div>
+    <div class="dock doneacts">
+      <button class="primary" type="button" id="nextBtn">ซ้อมอีกรอบ<span class="en">Again</span></button>
+      <button class="secondary" type="button" data-go="">เลือกชุดอื่น<span class="en">Other deck</span></button>
+    </div>
+  </section>
+
+  <section id="v-help" class="wrap" hidden>
+    <button class="backlink" type="button" id="helpBack"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>กลับ / Back</button>
     <h1>วิธีใช้<span class="en">How to use</span></h1>
     <ol>
-      <li>เลือกชุดการ์ด แล้วเลือกคนหรือกลุ่มที่จะซ้อม<span class="en">Pick a deck, then pick a person or a group.</span></li>
+      <li>เลือกชื่อตัวเอง แล้วเลือกชุดการ์ด<span class="en">Pick your name, then pick a deck.</span></li>
       <li>อ่านด้านหน้า แล้วตอบออกเสียงเป็นภาษาอังกฤษ<span class="en">Read the front and answer out loud in English.</span></li>
       <li>แตะการ์ดเพื่อดูคำตอบ แล้วกดตามจริงว่าจำได้หรือยัง<span class="en">Tap the card to see the answer, then be honest: Got it or Again.</span></li>
     </ol>
-    <h2>ระบบกล่อง <span class="en" style="display:inline">/ The box system (Leitner)</span></h2>
+    <h2>ใช้มือถือเครื่องเดียวกัน<span class="en">Sharing one phone</span></h2>
+    <p>ความคืบหน้าแยกตามคน กดชื่อที่มุมขวาบนเพื่อเปลี่ยนคนซ้อม ปกติจะเห็นเฉพาะการ์ดที่ตัวเองต้องตอบ เปลี่ยนเป็น “ทุกคน” ได้ในหน้าชุดการ์ด<span class="en">Progress is kept per person. Tap the name at the top right to switch. You see your own cards first; switch to Everyone on the deck page.</span></p>
+    <h2>ระบบกล่อง<span class="en">The box system (Leitner)</span></h2>
     <div class="box5" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     <p>กด “จำได้แล้ว” การ์ดขึ้นไปกล่องถัดไปและจะโผล่ห่างขึ้น กด “ยังไม่ได้” การ์ดกลับไปกล่อง 1 และจะวนกลับมาอีกหลังจากนี้ 3 ใบ<span class="en">Got it moves a card up one box, so it comes back less often. Again sends it back to box 1, and you see it again after 3 more cards.</span></p>
     <p class="hint">กล่อง 1 มาทุกรอบ กล่อง 2 มาทุก 2 รอบ กล่อง 3 ทุก 4 รอบ / Box 1 comes every round, box 2 every 2 rounds, box 3 every 4.</p>
-    <h2>ปุ่มเสริมของคำถามกรรมการ <span class="en" style="display:inline">/ Judge-question extras</span></h2>
-    <p>🔊 ฟังคำถาม: มือถืออ่านคำถามเป็นภาษาอังกฤษให้ฟัง ซ้อมฟังเหมือนตอนกรรมการถามจริง<span class="en">Hear the question: the phone reads it aloud in English, so you practise listening like at the real judging.</span></p>
-    <p>จับเวลา: นับตั้งแต่เห็นคำถาม ถึง 30 วินาทีจะเป็นสีแดง<span class="en">Timer: it starts when the question appears and turns red at 30 seconds.</span></p>
-    <h2>ใช้แบบไม่มีเน็ต <span class="en" style="display:inline">/ Offline</span></h2>
+    <h2>ปุ่มเสริมของคำถามกรรมการ<span class="en">Judge-question extras</span></h2>
+    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-speaker"/></svg></span> ฟังคำถาม: มือถืออ่านคำถามเป็นภาษาอังกฤษให้ฟัง ซ้อมฟังเหมือนตอนกรรมการถามจริง<span class="en">Hear the question: the phone reads it aloud in English, so you practise listening like at the real judging.</span></p>
+    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span> จับเวลา: นับตั้งแต่เห็นคำถาม ครบ 30 วินาทีจะเปลี่ยนสี<span class="en">Timer: it starts when the question appears and changes colour at 30 seconds.</span></p>
+    <h2>ใช้แบบไม่มีเน็ต<span class="en">Offline</span></h2>
     <p>เปิดหน้านี้ครั้งแรกตอนมีเน็ต ครั้งต่อไปใช้ได้แม้ไม่มีเน็ต ความคืบหน้าเก็บไว้ในเครื่องนี้เท่านั้น<span class="en">Open it once while online. After that it works offline. Progress is saved on this device only.</span></p>
     <p><b>iPhone (Safari):</b> กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<span class="en">Tap Share, then Add to Home Screen.</span></p>
     <p><b>Android (Chrome):</b> กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”<span class="en">Tap the ⋮ menu, then Add to Home screen or Install app.</span></p>
@@ -220,113 +431,245 @@ footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin
 
 <footer><div class="wrap">สำหรับซ้อม / for practice · VoCare TIESF 2027</div></footer>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheetin">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheethead"><h2 id="sheetTitle">เปลี่ยนคนซ้อม<span class="en">Switch player</span></h2><button class="iconbtn" type="button" id="sheetClose" aria-label="ปิด / Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="plist" id="sheetList"></div>
+    <p class="hint">ความคืบหน้าของแต่ละคนแยกกัน / Each player keeps their own progress.</p>
+  </div>
+</dialog>
+
 <script src="cards-data.js"></script>
 <script>
-// Practice-card app: three decks, person and group filters, Leitner boxes kept in localStorage.
+// Practice-card app: a player picker, three decks, per-player Leitner boxes kept in localStorage.
 (() => {
 'use strict';
 const DATA = window.VOCARE_DATA.decks;
 const DECKS = {
-  judge:   { th: 'คำถามกรรมการ', en: 'Judge questions', dTh: 'ฟังคำถามและจับเวลาได้', dEn: 'With a hear button and a timer', people: 'owner' },
-  explain: { th: 'อธิบายกลับ', en: 'Explain-back', dTh: 'อธิบายหนึ่งแนวคิดในราว 30 วินาที', dEn: 'Explain one idea in about 30 seconds', people: 'lead' },
-  numbers: { th: 'ตัวเลขที่ต้องจำ', en: 'Numbers to remember', dTh: 'จาก Numbers card ในคู่มือ Q&A', dEn: 'From the Numbers card in the Q&A guide', people: null },
+  judge:   { th: 'คำถามกรรมการ', en: 'Judge questions', short: 'คำถาม', people: 'owner' },
+  explain: { th: 'อธิบายกลับ', en: 'Explain-back', short: 'อธิบาย', people: 'lead' },
+  numbers: { th: 'ตัวเลขที่ต้องจำ', en: 'Numbers to remember', short: 'ตัวเลข', people: null },
 };
-const PEOPLE = [['all', 'ทุกคน', 'All'], ['oshi', 'โอชิ', 'Oshi'], ['kin', 'คิน', 'Kin'], ['idea', 'ไอเดีย', 'Idea']];
-const MAXBOX = 5, AGAIN_GAP = 3, KEY = 'vocare-cards:v1:';
+const MAXBOX = 5, AGAIN_GAP = 3;
+const EVENT = { y: 2027, m: 0, d: 4 }; // TIESF 2027, 04/01/2027
 const $ = (id) => document.getElementById(id);
 
-// ---------- storage ----------
-const store = {
-  get(k, d) { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(KEY + k); } catch (e) {} },
+// ---------- players, derived from the owner fields in the data ----------
+// Talk order and each person's part come from VoCare_Script_7min.md.
+const PARTS = {
+  // Thai phrases are kept whole when the line wraps.
+  oshi: [['เปิดเรื่องและปัญหา'], 'Opening and the problem'],
+  kin:  [['ถุงมือทำงานอย่างไร', 'และผลการทดลอง'], 'How it works and the results'],
+  idea: [['สาธิต', 'เซนเซอร์การเคลื่อนไหว', 'และข้อจำกัด'], 'Demo, motion sensor and limits'],
 };
-const settings = Object.assign({ shuffle: false, timer: false, filters: {} }, store.get('settings', {}));
-const saveSettings = () => store.set('settings', settings);
-const prog = (deck) => Object.assign({ box: {}, round: 1 }, store.get('progress:' + deck, {}));
+const ORDER = ['oshi', 'kin', 'idea'];
+const PLAYERS = (() => {
+  const seen = new Map();
+  for (const c of DATA.judge.cards) {
+    if (c.people.length !== 1) continue;
+    const id = c.people[0];
+    if (!seen.has(id) && !/[(]/.test(c.whoEn)) seen.set(id, { id, th: c.whoTh, en: c.whoEn });
+  }
+  for (const d of Object.keys(DECKS)) for (const c of DATA[d].cards) for (const id of (c.people || []))
+    if (!seen.has(id)) seen.set(id, { id, th: id, en: id[0].toUpperCase() + id.slice(1) });
+  const rank = (id) => (ORDER.indexOf(id) + 1) || 99;
+  return [...seen.values()].sort((a, b) => rank(a.id) - rank(b.id))
+    .map((p) => Object.assign(p, { partTh: (PARTS[p.id] || [[]])[0], partEn: (PARTS[p.id] || [[], ''])[1] }));
+})();
+const playerById = (id) => PLAYERS.find((p) => p.id === id) || null;
+
+// ---------- storage ----------
+// v1 (before players): vocare-cards:v1:progress:<deck>, vocare-cards:v1:settings. Left in place as a backup.
+// v2: vocare-cards:v2:player, vocare-cards:v2:p:<player>:progress:<deck>, vocare-cards:v2:p:<player>:settings
+const V1 = 'vocare-cards:v1:', V2 = 'vocare-cards:v2:';
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const pk = (p, k) => `${V2}p:${p}:${k}`;
+let player = (playerById(ls.get(V2 + 'player', null)) || {}).id || null;
+const prog = (deck, p = player) => Object.assign({ box: {}, round: 1 }, ls.get(pk(p, 'progress:' + deck), {}));
+const saveProg = (deck, v) => ls.set(pk(player, 'progress:' + deck), v);
 const boxOf = (p, id) => p.box[id] || 1;
 const knownCount = (p, cards) => cards.filter((c) => (p.box[c.id] || 0) >= 2).length;
+const hasStarted = (p) => Object.keys(p.box).length > 0;
+let settings = null;
+function loadSettings() {
+  settings = Object.assign({ shuffle: false, timer: false, filters: {} }, ls.get(pk(player, 'settings'), {}));
+}
+const saveSettings = () => ls.set(pk(player, 'settings'), settings);
+
+// Old progress from before players existed goes, once, to the first person picked.
+function legacyProgress() {
+  if (ls.get(V2 + 'migrated', null)) return null;
+  const found = {};
+  for (const d of Object.keys(DECKS)) {
+    const v = ls.get(V1 + 'progress:' + d, null);
+    if (v && v.box && Object.keys(v.box).length) found[d] = v;
+  }
+  return Object.keys(found).length ? found : null;
+}
+function migrateTo(p) {
+  const found = legacyProgress();
+  if (!found) { if (!ls.get(V2 + 'migrated', null)) ls.set(V2 + 'migrated', { to: null }); return; }
+  for (const [d, v] of Object.entries(found)) {
+    const mine = prog(d, p);
+    for (const [id, b] of Object.entries(v.box)) mine.box[id] = Math.max(mine.box[id] || 0, b);
+    mine.round = Math.max(mine.round || 1, v.round || 1);
+    ls.set(pk(p, 'progress:' + d), mine);
+  }
+  const old = ls.get(V1 + 'settings', null);
+  if (old && !ls.get(pk(p, 'settings'), null)) ls.set(pk(p, 'settings'), { shuffle: !!old.shuffle, timer: !!old.timer, filters: {} });
+  ls.set(V2 + 'migrated', { to: p, at: new Date().toISOString() });
+  ls.set(V2 + 'notice', p);
+}
+function setPlayer(id) {
+  if (!player) migrateTo(id);
+  player = id; ls.set(V2 + 'player', id); loadSettings();
+}
 
 // ---------- small DOM helpers ----------
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
     if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
   }
   for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
   return e;
 }
-const bi = (th, en) => [th, h('span', { class: 'en', text: en })];
+const SVGNS = 'http://www.w3.org/2000/svg';
+function icon(name) {
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
+}
+const en = (text, extra) => h('span', Object.assign({ class: 'en', text }, extra || {}));
+const bi = (th, e) => [th, en(e)];
+const avatar = (p, size) => h('span', { class: 'av' + (size ? ' ' + size : ''), 'data-p': p.id, 'aria-hidden': 'true', text: p.en[0] });
 function meter(known, total) {
   const pct = total ? Math.round(known / total * 100) : 0;
-  return h('div', {},
-    h('div', { class: 'known' }, h('span', {}, 'จำได้ ', h('b', { class: 'knownNum', text: `${known}/${total}` })), h('span', { class: 'en', text: 'Got it' })),
-    h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(known), 'aria-label': 'จำได้ / Got it' },
+  return h('div', { class: 'meter' },
+    h('span', { class: 'lbl' }, 'จำได้ ', h('b', { class: 'knownNum', text: `${known}/${total}` }), ' · Got it'),
+    h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(known), 'aria-label': 'จำได้ / Got it' },
       h('i', { style: `width:${pct}%` })));
 }
+const statLine = (pid) => Object.keys(DECKS).map((d) => `${DECKS[d].short} ${knownCount(prog(d, pid), DATA[d].cards)}/${DATA[d].cards.length}`).join(' · ');
 
 // ---------- filters ----------
 let deck = null;
-const filt = () => (settings.filters[deck] = settings.filters[deck] || { person: 'all', group: 'all' });
+const filt = (d = deck) => (settings.filters[d] = Object.assign({ scope: 'mine', group: 'all' }, settings.filters[d] || {}));
+const inScope = (d, c, scope) => !DECKS[d].people || scope === 'all' || !c.people.length || c.people.includes(player);
 function filtered(d = deck) {
-  const f = settings.filters[d] || { person: 'all', group: 'all' };
-  return DATA[d].cards.filter((c) =>
-    (f.group === 'all' || c.group === f.group) &&
-    (!DECKS[d].people || f.person === 'all' || !c.people.length || c.people.includes(f.person)));
+  const f = filt(d);
+  return DATA[d].cards.filter((c) => inScope(d, c, f.scope) && (f.group === 'all' || c.group === f.group));
 }
 
 // ---------- views ----------
-const VIEWS = ['home', 'setup', 'study', 'done', 'help'];
+const VIEWS = ['pick', 'home', 'setup', 'study', 'done', 'help'];
 function show(v) {
   for (const n of VIEWS) $('v-' + n).hidden = n !== v;
+  document.body.dataset.view = v;
   if (v !== 'study') { stopTimer(); stopSpeech(); }
   window.scrollTo(0, 0);
 }
+function renderChip() {
+  const p = playerById(player); if (!p) return;
+  $('playerChip').replaceChildren(avatar(p, 'sm'), h('span', {}, p.th), icon('down'));
+  $('playerChip').setAttribute('aria-label', `ผู้ซ้อม: ${p.th} (${p.en}) แตะเพื่อเปลี่ยน / Player: ${p.en}, tap to switch`);
+}
 
+function playerRow(p, compact, onPick) {
+  const current = compact && p.id === player;
+  return h('button', { class: 'prow' + (compact ? ' compact' : ''), type: 'button', 'data-player': p.id, 'aria-current': current ? 'true' : null, onclick: () => onPick(p.id) },
+    avatar(p, compact ? null : 'lg'),
+    h('span', {},
+      h('span', { class: 'pname' }, p.th, en(p.en)),
+      compact || !p.partTh.length ? null : h('span', { class: 'ppart' }, p.partTh.flatMap((t, i) => [i ? ' ' : null, h('span', { class: 'ph', text: t })]), en(p.partEn)),
+      h('span', { class: 'pstat', text: statLine(p.id) })),
+    icon(current ? 'check' : 'chev'));
+}
+
+function renderPick() {
+  $('legacyNote').hidden = !legacyProgress();
+  $('pickList').replaceChildren(...PLAYERS.map((p) => playerRow(p, false, (id) => { setPlayer(id); go(''); })));
+  show('pick');
+}
+
+function daysLeft() {
+  const t = new Date();
+  return Math.round((Date.UTC(EVENT.y, EVENT.m, EVENT.d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
+}
 function renderHome() {
+  const n = daysLeft(), cd = $('countdown');
+  cd.hidden = n < 0;
+  if (n > 0) cd.replaceChildren(icon('cal'), h('span', {}, 'อีก ', h('b', { class: 'num', text: String(n) }), ` วันถึงวันแข่ง TIESF · 04/01/2027`, en(`${n} day${n === 1 ? '' : 's'} to TIESF`)));
+  else if (n === 0) cd.replaceChildren(icon('cal'), h('span', {}, h('b', { text: 'วันนี้วันแข่ง TIESF' }), en('Competition day')));
+  const note = ls.get(V2 + 'notice', null), np = playerById(note);
+  $('notice').hidden = !np;
+  if (np) $('noticeTxt').replaceChildren(`ย้ายความคืบหน้าเดิมในเครื่องนี้มาเป็นของ${np.th}แล้ว`, en(`Earlier progress on this phone now belongs to ${np.en}.`));
   const list = $('deckList'); list.replaceChildren();
   for (const [k, d] of Object.entries(DECKS)) {
-    const cards = DATA[k].cards, p = prog(k);
-    list.append(h('button', { class: 'deck', type: 'button', 'data-deck': k, onclick: () => go('#' + k) },
-      h('b', {}, ...bi(d.th, d.en)),
-      h('span', { class: 'meta', text: `${cards.length} ใบ / cards · ${d.dTh} / ${d.dEn}` }),
-      meter(knownCount(p, cards), cards.length)));
+    const cards = DATA[k].cards, p = prog(k), started = hasStarted(p);
+    list.append(h('button', { class: 'drow', type: 'button', 'data-deck': k, onclick: () => go('#' + k) },
+      h('span', { class: 'dname' }, d.th, en(d.en)),
+      h('span', { class: 'dcount' }, String(cards.length), en('ใบ · cards')),
+      meter(knownCount(p, cards), cards.length),
+      h('span', { class: 'go' }, started ? 'ซ้อมต่อ' : 'เริ่มซ้อม', en(started ? 'Continue' : 'Start'), icon('chev'))));
   }
+  renderChip();
   show('home');
 }
 
 function renderSetup() {
-  const d = DECKS[deck], f = filt(), data = DATA[deck];
+  const d = DECKS[deck], f = filt(), data = DATA[deck], p = playerById(player);
   $('setupTitle').replaceChildren(...bi(d.th, d.en));
+  $('setupProg').replaceChildren(meter(knownCount(prog(deck), data.cards), data.cards.length));
   $('personBlock').hidden = !d.people;
-  $('personHint').textContent = d.people === 'owner'
-    ? 'เลือกตามคนที่ต้องตอบข้อนั้น ข้อที่ทุกคนตอบจะขึ้นเสมอ / By who answers. Questions for everyone always show.'
-    : 'เลือกตามคนที่รู้เรื่องนั้นลึก การ์ดของทุกคนจะขึ้นเสมอ / By who knows it best. Cards for everyone always show.';
-  const pc = $('personChips'); pc.replaceChildren();
-  for (const [k, th, en] of PEOPLE) pc.append(h('button', { class: 'chip', type: 'button', 'data-person': k, 'aria-pressed': String(f.person === k), onclick: () => { f.person = k; saveSettings(); renderSetup(); } }, ...bi(th, en)));
+  if (d.people) {
+    const mineN = data.cards.filter((c) => inScope(deck, c, 'mine')).length;
+    const seg = (scope, th, e, n) => h('button', { type: 'button', 'data-scope': scope, 'aria-pressed': String(f.scope === scope), onclick: () => setScope(scope) },
+      `${th} `, h('span', { class: 'num', text: String(n) }), en(e));
+    $('scopeSeg').replaceChildren(seg('mine', 'การ์ดของฉัน', 'My cards', mineN), seg('all', 'ทุกคน', 'Everyone', data.cards.length));
+    $('personHint').textContent = d.people === 'owner'
+      ? `การ์ดของฉัน = ข้อที่${p.th}ต้องตอบ รวมข้อที่ทุกคนตอบ / My cards: the ones ${p.en} answers, plus the ones everyone answers.`
+      : `การ์ดของฉัน = เรื่องที่${p.th}รู้ลึก รวมการ์ดของทุกคน / My cards: the topics ${p.en} knows best, plus the shared ones.`;
+  }
   const gc = $('groupChips'); gc.replaceChildren();
-  gc.append(h('button', { class: 'chip', type: 'button', 'data-group': 'all', 'aria-pressed': String(f.group === 'all'), onclick: () => { f.group = 'all'; saveSettings(); renderSetup(); } }, ...bi('ทุกกลุ่ม', 'All')));
+  const scoped = data.cards.filter((c) => inScope(deck, c, f.scope));
+  const chip = (g, label, enLabel, n) => h('button', { class: 'chip', type: 'button', 'data-group': g, 'aria-pressed': String(f.group === g), disabled: n ? null : '', onclick: () => { f.group = g; saveSettings(); renderSetup(); } },
+    label, ' ', h('b', { text: `(${n})` }), en(enLabel));
+  gc.append(chip('all', 'ทุกกลุ่ม', 'All groups', scoped.length));
   for (const [g, lab] of Object.entries(data.groups)) {
-    const n = data.cards.filter((c) => c.group === g).length;
-    gc.append(h('button', { class: 'chip', type: 'button', 'data-group': g, 'aria-pressed': String(f.group === g), onclick: () => { f.group = g; saveSettings(); renderSetup(); } },
-      `${deck === 'judge' ? g + ' · ' : ''}${lab.th} (${n})`, h('span', { class: 'en', text: lab.en })));
+    const n = scoped.filter((c) => c.group === g).length;
+    if (!n) continue; // groups with no cards in this choice are left out
+    gc.append(chip(g, `${deck === 'judge' ? g + ' · ' : ''}${lab.th}`, lab.en, n));
   }
   $('shuffleT').setAttribute('aria-checked', String(settings.shuffle));
   $('timerT').setAttribute('aria-checked', String(settings.timer));
   $('timerT').hidden = deck !== 'judge';
   const set = filtered();
-  $('setupCount').replaceChildren(`ได้การ์ด ${set.length} ใบ`, h('span', { class: 'en', text: `${set.length} cards selected`, style: 'display:inline;margin-left:6px' }));
-  $('setupCount').setAttribute('data-count', set.length);
+  $('startBtn').replaceChildren(set.length ? `เริ่มซ้อม ${set.length} ใบ` : 'ไม่มีการ์ดในตัวเลือกนี้', en(set.length ? `Start · ${set.length} cards` : 'No cards match these choices'));
+  $('startBtn').dataset.count = set.length;
   $('startBtn').disabled = !set.length;
-  $('setupProg').replaceChildren(meter(knownCount(prog(deck), data.cards), data.cards.length));
   $('deckNote').hidden = !data.note; $('deckNote').textContent = data.note || '';
+  $('resetLabel').replaceChildren(`ล้างความคืบหน้าของ${p.th} ชุดนี้`, en(`Reset ${p.en}'s progress on this deck`));
+  $('resetQ').replaceChildren(`ล้างความคืบหน้าของ${p.th} ในชุด “${d.th}” ไหม? ของคนอื่นไม่หาย แต่ล้างแล้วเอาคืนไม่ได้`,
+    en(`Clear ${p.en}'s progress on ${d.en}? Other players keep theirs. You can't undo this.`));
   $('resetBox').hidden = true; $('resetBtn').hidden = false;
+  renderChip();
   show('setup');
+}
+function setScope(scope) {
+  const f = filt(); f.scope = scope;
+  if (f.group !== 'all' && !DATA[deck].cards.some((c) => c.group === f.group && inScope(deck, c, scope))) f.group = 'all';
+  saveSettings(); renderSetup();
 }
 
 // ---------- session (Leitner rounds) ----------
-let queue = [], set = [], flipped = false, busy = false, againIds = new Set();
+let queue = [], set = [], flipped = false, busy = false, againIds = new Set(), cleared = new Set(), roundSize = 0, roundNo = 1;
 const due = (b, round) => round % Math.pow(2, b - 1) === 0; // box 1 every round, box 2 every 2nd, box 3 every 4th ...
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startRound() {
@@ -334,170 +677,208 @@ function startRound() {
   set = filtered();
   let list = [], tries = 0;
   while (set.length && tries++ < 64) { list = set.filter((c) => due(boxOf(p, c.id), p.round)); if (list.length) break; p.round++; }
-  store.set('progress:' + deck, p);
+  saveProg(deck, p);
   list = settings.shuffle ? shuffle(list.slice()) : list.slice().sort((a, b) => boxOf(p, a.id) - boxOf(p, b.id));
-  queue = list.map((c) => c.id); againIds = new Set();
+  queue = list.map((c) => c.id); againIds = new Set(); cleared = new Set(); roundSize = queue.length; roundNo = p.round;
+  const pl = playerById(player);
+  $('studyAv').replaceChildren(h('span', { class: 'av sm', 'data-p': pl.id, role: 'img', 'aria-label': `${pl.th} / ${pl.en}`, text: pl.en[0] }));
   showCard();
 }
 const cardById = (id) => DATA[deck].cards.find((c) => c.id === id);
 
 function renderStudyHeader() {
-  const p = prog(deck);
-  $('studyProg').replaceChildren(meter(knownCount(p, set), set.length));
-  $('leftTxt').replaceChildren(`รอบที่ ${p.round} · เหลือ ${queue.length} ใบ`, h('span', { class: 'en', text: `Round ${p.round} · ${queue.length} left` }));
+  const pos = Math.min(cleared.size + 1, roundSize);
+  $('spos').replaceChildren(h('b', { text: `${pos} / ${roundSize}` }), h('span', { text: `รอบที่ ${roundNo} · Round ${roundNo}` }));
+  const bar = $('sbarFill');
+  bar.setAttribute('aria-valuemax', String(roundSize)); bar.setAttribute('aria-valuenow', String(cleared.size));
+  bar.firstElementChild.style.width = (roundSize ? cleared.size / roundSize * 100 : 0) + '%';
+}
+
+function hearBtn(text) {
+  if (!('speechSynthesis' in window)) return null;
+  return h('button', { class: 'hear', type: 'button', id: 'hearBtn', onclick: (e) => { e.stopPropagation(); speak(text, e.currentTarget); } },
+    icon('speaker'), h('span', {}, ...bi('ฟังคำถาม', 'Hear the question')));
+}
+function timerChip() {
+  if (!(deck === 'judge' && settings.timer)) return null;
+  return h('span', { class: 'timer', id: 'timer', 'aria-live': 'off' }, icon('clock'), h('span', { id: 'timerTxt', text: '0 s' }));
 }
 
 function front(c) {
   if (deck === 'judge') {
     const g = DATA.judge.groups[c.group];
-    const kids = [
-      h('div', { class: 'tag' }, h('span', { class: 'code', text: c.id }), `${g.th} / ${g.en}`),
-      h('div', { class: 'qbig', lang: 'en', text: c.qEn }),
-      h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` })),
+    const hb = hearBtn(c.qEn), tc = timerChip();
+    return [
+      h('div', { class: 'q', lang: 'en', text: c.qEn }),
+      h('div', { class: 'meta' }, `${c.id} · ${g.th} · ตอบ: `, h('b', { text: c.whoTh })),
+      h('div', { class: 'grow' }),
+      (hb || tc) ? h('div', { class: 'tools' }, hb, tc) : null,
     ];
-    if ('speechSynthesis' in window) kids.push(h('div', {}, h('button', { class: 'hear', type: 'button', id: 'hearBtn', onclick: (e) => { e.stopPropagation(); speak(c.qEn); } }, '🔊 ', h('span', {}, ...bi('ฟังคำถาม', 'Hear the question')))));
-    return kids;
   }
   if (deck === 'explain') return [
-    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: String(c.num) }), `บทที่ ${c.lesson} / Lesson ${c.lesson}`),
-    h('div', { class: 'qmid' }, ...bi(c.th, c.en)),
-    h('div', { class: 'lab', text: 'คำถามนำ / Prompt' }),
-    h('div', { class: 'ans', lang: 'en', style: 'font-weight:700', text: c.qEn }),
-    h('div', { class: 'qth', text: c.qTh }),
+    h('div', { class: 'q th' }, c.th, en(c.en, { lang: 'en' })),
+    h('div', { class: 'ans', lang: 'en', style: 'font-weight:600;margin-top:18px', text: c.qEn }),
+    h('div', { class: 'qth', style: 'margin-top:4px', text: c.qTh }),
     h('div', { class: 'lab', text: 'คำสำคัญที่ต้องพูดถึง / Keywords to mention' }),
     h('div', { class: 'kws' }, c.keys.map((k) => h('span', { class: 'kw', lang: 'en', text: k }))),
-    h('div', { class: 'who', style: 'margin-top:14px' }, 'ใครรู้ลึก / Who knows it deeply: ', h('b', { text: c.who })),
+    h('div', { class: 'meta' }, `การ์ด ${c.num} · บทที่ ${c.lesson} · ใครรู้ลึก: `, h('b', { text: c.who })),
+    h('div', { class: 'grow' }),
   ];
   const g = DATA.numbers.groups[c.group];
   return [
-    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: '#' }), `${g.th} / ${g.en}`),
-    h('div', { class: 'qbig', lang: 'en', text: c.qEn }),
+    h('div', { class: 'q', lang: 'en', text: c.qEn }),
     h('div', { class: 'qth', style: 'font-size:18px', text: c.qTh }),
+    h('div', { class: 'meta', text: `${g.th} · ${g.en}` }),
+    h('div', { class: 'grow' }),
   ];
 }
 
 function back(c) {
   if (deck === 'judge') {
-    const top = [h('div', { class: 'tag' }, h('span', { class: 'code', text: c.id }), 'คำตอบ / Answer'),
-      h('div', { class: 'qth', style: 'margin-top:8px', lang: 'en', text: c.qEn }),
-      h('div', { class: 'qth', text: c.qTh })];
-    if (c.personal) return [...top,
-      h('div', { class: 'personal' }, h('b', {}, ...bi('เติมเรื่องจริงของตัวเอง', 'use your own true story')),
-        h('div', { class: 'lab', text: 'รูปแบบ / Format' }), h('div', { lang: 'en', text: c.hint }),
-        h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` }))),
-      h('div', { class: 'thnote' }, h('b', { text: 'ไทย: ' }), c.note)];
-    return [...top,
-      h('div', { class: 'lab', text: 'คำตอบสั้น / Short answer' }),
+    const ctx = [h('div', { class: 'ctx', lang: 'en', text: c.qEn }), h('div', { class: 'qth', style: 'margin-top:2px;font-size:14px', text: c.qTh })];
+    const who = h('div', { class: 'meta' }, `${c.id} · ตอบโดย / Answered by: `, h('b', { text: `${c.whoTh} · ${c.whoEn}` }));
+    if (c.personal) return [...ctx,
+      h('div', { class: 'personal' }, h('b', {}, ...bi('เติมเรื่องจริงของตัวเอง', 'Use your own true story')),
+        h('div', { class: 'lab', style: 'margin-top:12px', text: 'รูปแบบ / Format' }), h('div', { class: 'fmt', lang: 'en', text: c.hint })),
+      h('div', { class: 'thnote', text: c.note }), who];
+    return [...ctx,
       h('div', { class: 'ans', lang: 'en', text: c.answer }),
-      h('div', { class: 'thnote' }, h('b', { text: 'ไทย: ' }), c.note),
-      h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` }))];
+      h('div', { class: 'thnote', text: c.note }), who];
   }
   if (deck === 'explain') return [
-    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: String(c.num) }), `${c.th} / ${c.en}`),
+    h('div', { class: 'ctx' }, `${c.th} · `, h('span', { lang: 'en', text: c.en })),
     h('div', { class: 'lab', text: 'ตัวอย่าง 30 วินาที / Model, about 30 s' }),
-    h('div', { class: 'ans', lang: 'en', text: c.say }),
+    h('div', { class: 'ans', lang: 'en', style: 'margin-top:0', text: c.say }),
     h('div', { class: 'thnote', text: c.sayTh }),
     h('div', { class: 'lab', text: 'อุปมา / Metaphor' }),
-    h('div', { style: 'font-size:16px' }, c.mTh, h('span', { class: 'en', lang: 'en', text: c.mEn })),
+    h('div', { style: 'font-size:16px' }, c.mTh, en(c.mEn, { lang: 'en' })),
   ];
   return [
-    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: '#' }), c.topic),
+    h('div', { class: 'ctx', lang: 'en', text: c.qEn }),
     h('div', { class: 'bignum', lang: 'en', text: c.value }),
     h('ul', { class: 'notes', lang: 'en' }, c.notes.map((n) => h('li', { text: n }))),
     h('div', { class: 'src' }, h('b', { text: 'ที่มา / Source: ' }), c.source),
   ];
 }
 
+function fillCard(c) {
+  const box = $('card');
+  box.dataset.id = c.id; box.dataset.side = flipped ? 'back' : 'front';
+  box.setAttribute('aria-label', flipped ? 'ด้านคำตอบ แตะเพื่อดูคำถาม / Answer side, tap to see the question' : 'ด้านคำถาม แตะเพื่อพลิก / Question side, tap to flip');
+  const kids = flipped ? [...back(c), h('div', { class: 'grow' }), h('div', { class: 'tapnote', text: 'แตะเพื่อดูคำถามอีกครั้ง / Tap to see the question again' })] : [h('div', { class: 'grow' }), ...front(c), h('div', { class: 'tapnote', text: 'แตะการ์ดเพื่อพลิก / Tap the card to flip' })];
+  box.replaceChildren(...kids.filter(Boolean));
+  if (!flipped && $('timer')) tick();
+  $('flipBtn').hidden = flipped; $('againBtn').hidden = !flipped; $('gotBtn').hidden = !flipped;
+}
+
 function showCard() {
   stopTimer(); stopSpeech();
   if (!queue.length) return finishRound();
-  const c = cardById(queue[0]);
   flipped = false;
-  const box = $('card');
-  box.classList.remove('isback');
-  box.dataset.id = c.id; box.dataset.side = 'front';
-  box.replaceChildren(...front(c), h('div', { class: 'grow' }), h('div', { class: 'tapnote', text: 'แตะการ์ดเพื่อพลิก / Tap the card to flip' }));
-  $('flipBtn').hidden = false; $('againBtn').hidden = true; $('gotBtn').hidden = true;
+  tStart = performance.now(); tStop = 0;
+  fillCard(cardById(queue[0]));
   renderStudyHeader();
-  if (deck === 'judge' && settings.timer) startTimer(); else $('timer').hidden = true;
   show('study');
+  if (deck === 'judge' && settings.timer) startTimer();
 }
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The one authored motion: a quick 3D turn. Ease-in to edge-on, then exponential ease-out to rest.
 function flip() {
   if (busy || !queue.length) return;
   const c = cardById(queue[0]), box = $('card');
-  const swap = () => {
-    flipped = !flipped;
-    box.classList.toggle('isback', flipped); box.dataset.side = flipped ? 'back' : 'front';
-    box.replaceChildren(...(flipped ? back(c) : front(c)), h('div', { class: 'grow' }), h('div', { class: 'tapnote', text: flipped ? 'แตะเพื่อดูคำถามอีกครั้ง / Tap to see the question again' : 'แตะการ์ดเพื่อพลิก / Tap the card to flip' }));
-    $('flipBtn').hidden = flipped; $('againBtn').hidden = !flipped; $('gotBtn').hidden = !flipped;
-  };
+  const swap = () => { flipped = !flipped; fillCard(c); };
   if (!flipped) pauseTimer();
   stopSpeech();
   if (reduced() || !box.animate) return swap();
   busy = true;
-  box.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }], { duration: 110, easing: 'ease-in' }).finished.then(() => {
+  box.animate([{ transform: 'perspective(1400px) rotateY(0deg)' }, { transform: 'perspective(1400px) rotateY(90deg)' }], { duration: 120, easing: 'cubic-bezier(.5,0,.9,.4)' }).finished.then(() => {
     swap();
-    return box.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }], { duration: 130, easing: 'ease-out' }).finished;
+    return box.animate([{ transform: 'perspective(1400px) rotateY(-90deg)' }, { transform: 'perspective(1400px) rotateY(0deg)' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }).finished;
   }).catch(() => {}).then(() => { busy = false; });
 }
 
 function answer(gotIt) {
   if (!flipped || busy || !queue.length) return;
   const p = prog(deck), id = queue.shift();
-  if (gotIt) { p.box[id] = Math.min(MAXBOX, boxOf(p, id) + 1); }
+  if (gotIt) { p.box[id] = Math.min(MAXBOX, boxOf(p, id) + 1); cleared.add(id); }
   else { p.box[id] = 1; againIds.add(id); queue.splice(Math.min(AGAIN_GAP, queue.length), 0, id); }
-  store.set('progress:' + deck, p);
+  saveProg(deck, p);
   showCard();
 }
 
 function finishRound() {
   const p = prog(deck);
-  p.round++; store.set('progress:' + deck, p);
-  const k = knownCount(p, set);
-  $('doneNum').textContent = `${k}/${set.length}`;
-  $('doneProg').replaceChildren(meter(k, set.length));
-  $('doneAgain').replaceChildren(againIds.size
-    ? `รอบนี้กด “ยังไม่ได้” ${againIds.size} ใบ ใบพวกนี้จะมาอีกในรอบหน้า` : 'รอบนี้ไม่มีใบที่กด “ยังไม่ได้”',
-    h('span', { class: 'en', text: againIds.size ? `You marked ${againIds.size} as Again. They come back next round.` : 'No cards marked Again this round.' }));
+  p.round++; saveProg(deck, p);
+  const k = knownCount(p, DATA[deck].cards);
+  const firstTime = [...cleared].filter((id) => !againIds.has(id)).length;
+  $('doneGot').textContent = String(firstTime);
+  $('doneAgainN').textContent = String(againIds.size);
+  $('repBlock').hidden = !againIds.size;
+  $('repList').replaceChildren(...[...againIds].map((id) => {
+    const c = cardById(id);
+    const label = deck === 'explain' ? c.en : c.qEn;
+    return h('li', {}, h('span', { text: deck === 'explain' ? String(c.num) : c.id }), h('span', { lang: 'en', text: label }));
+  }));
+  $('doneNone').hidden = !!againIds.size;
+  $('doneNone').textContent = 'รอบนี้ไม่มีใบที่ต้องซ้อมอีก / Nothing to repeat this round.';
+  $('doneProg').replaceChildren(h('div', { class: 'hint', style: 'margin:0 0 6px', text: `ทั้งชุด “${DECKS[deck].th}” / Whole deck` }), meter(k, DATA[deck].cards.length));
   show('done');
 }
 
 // ---------- timer ----------
-let tStart = 0, tId = 0;
-function startTimer() {
-  tStart = performance.now();
-  const t = $('timer'); t.hidden = false; t.classList.remove('over', 'stopped');
-  tick(); tId = setInterval(tick, 250);
-}
+let tStart = 0, tStop = 0, tId = 0;
+function startTimer() { tStart = performance.now(); tStop = 0; tick(); tId = setInterval(tick, 250); }
 function tick() {
-  const s = Math.floor((performance.now() - tStart) / 1000);
+  const el = $('timer'); if (!el) return;
+  const s = Math.floor(((tStop || performance.now()) - tStart) / 1000);
   $('timerTxt').textContent = `${s} s`;
-  $('timer').title = s >= 30 ? 'หมดเวลา 30 วินาที / 30 seconds up' : '';
-  $('timer').classList.toggle('over', s >= 30);
+  el.title = s >= 30 ? 'ครบ 30 วินาที / 30 seconds up' : '';
+  el.classList.toggle('over', s >= 30);
+  el.classList.toggle('stopped', !!tStop);
 }
-function pauseTimer() { if (tId) { clearInterval(tId); tId = 0; $('timer').classList.add('stopped'); } }
+function pauseTimer() { if (tId) { clearInterval(tId); tId = 0; tStop = performance.now(); } }
 function stopTimer() { pauseTimer(); }
 
 // ---------- speech ----------
-function speak(text) {
+function speak(text, btn) {
   const ss = window.speechSynthesis; if (!ss) return;
   ss.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US'; u.rate = 0.9;
   const v = (ss.getVoices ? ss.getVoices() : []).find((x) => x.lang === 'en-US' || x.lang === 'en_US');
   if (v) u.voice = v;
+  if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
   ss.speak(u);
 }
 function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
 
-// ---------- routing: #judge = deck setup, #judge/study = practising, #help ----------
+// ---------- player sheet ----------
+const sheet = $('sheet');
+function openSheet() {
+  $('sheetList').replaceChildren(...PLAYERS.map((p) => playerRow(p, true, (id) => {
+    if (id !== player) setPlayer(id);
+    closeSheet(); route();
+  })));
+  if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+  const cur = sheet.querySelector('[aria-current=true]'); if (cur) cur.focus();
+  if (!reduced() && sheet.animate) sheet.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+function closeSheet() {
+  if (!sheet.open) return;
+  if (sheet.close) sheet.close(); else sheet.removeAttribute('open');
+  $('playerChip').focus({ preventScroll: true });
+}
+sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+$('sheetClose').onclick = closeSheet;
+
+// ---------- routing: '' = home, #judge = deck page, #judge/study = practising, #help ----------
 let helpFrom = '';
-function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+function go(hash) { if (location.hash === hash || (hash === '' && !location.hash)) route(); else location.hash = hash; }
 function route() {
   const hsh = location.hash.slice(1);
   if (hsh === 'help') { show('help'); return; }
+  if (!player) { deck = null; renderPick(); return; }
   const [d, mode] = hsh.split('/');
   if (!DECKS[d]) { deck = null; renderHome(); return; }
   deck = d;
@@ -507,28 +888,38 @@ window.addEventListener('hashchange', route);
 
 // ---------- wire up ----------
 $('homeBtn').onclick = () => go('');
-$('helpBtn').onclick = () => { helpFrom = location.hash; if (location.hash.endsWith('/study')) helpFrom = '#' + deck; go('#help'); };
+const openHelp = () => { helpFrom = location.hash; if (location.hash.endsWith('/study')) helpFrom = '#' + deck; go('#help'); };
+$('helpBtn').onclick = openHelp;
+$('helpLink').onclick = openHelp;
 $('helpBack').onclick = () => go(helpFrom && helpFrom !== '#help' ? helpFrom : '');
-document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go === 'deck' ? '#' + deck : '')));
+$('playerChip').onclick = openSheet;
+$('noticeClose').onclick = () => { ls.del(V2 + 'notice'); $('notice').hidden = true; $('homeBtn').focus(); };
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
 $('shuffleT').onclick = () => { settings.shuffle = !settings.shuffle; saveSettings(); $('shuffleT').setAttribute('aria-checked', String(settings.shuffle)); };
 $('timerT').onclick = () => { settings.timer = !settings.timer; saveSettings(); $('timerT').setAttribute('aria-checked', String(settings.timer)); };
-$('startBtn').onclick = () => go('#' + deck + '/study');
+$('startBtn').onclick = () => { ls.del(V2 + 'notice'); go('#' + deck + '/study'); };
 $('nextBtn').onclick = () => startRound();
 $('stopBtn').onclick = () => go('#' + deck);
 $('resetBtn').onclick = () => { $('resetBox').hidden = false; $('resetBtn').hidden = true; $('resetStatus').textContent = ''; $('resetNo').focus(); };
 $('resetNo').onclick = () => { $('resetBox').hidden = true; $('resetBtn').hidden = false; $('resetBtn').focus(); };
-$('resetYes').onclick = () => { store.del('progress:' + deck); renderSetup(); $('resetStatus').textContent = 'ล้างแล้ว / Progress cleared'; };
+$('resetYes').onclick = () => {
+  const p = playerById(player);
+  ls.del(pk(player, 'progress:' + deck)); renderSetup();
+  $('resetStatus').textContent = `ล้างความคืบหน้าของ${p.th}ในชุดนี้แล้ว / ${p.en}'s progress on this deck is cleared`;
+  $('resetBtn').focus({ preventScroll: true });
+};
 $('card').addEventListener('click', (e) => { if (!e.target.closest('button')) flip(); });
 $('flipBtn').onclick = flip;
 $('againBtn').onclick = () => answer(false);
 $('gotBtn').onclick = () => answer(true);
 document.addEventListener('keydown', (e) => {
-  if ($('v-study').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ($('v-study').hidden || sheet.open || e.altKey || e.ctrlKey || e.metaKey) return;
   const onButton = e.target.closest && e.target.closest('button');
   if ((e.key === ' ' || e.key === 'Enter') && !onButton) { e.preventDefault(); flip(); }
   else if (e.key === 'ArrowRight' && flipped) answer(true);
   else if (e.key === 'ArrowLeft' && flipped) answer(false);
 });
+if (player) loadSettings();
 route();
 
 // offline cache: the worker only covers the cards files (scope "./cards"), never the other pages
