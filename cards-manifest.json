@@ -1,0 +1,18 @@
+{
+  "name": "VoCare การ์ดซ้อมตอบ / Practice cards",
+  "short_name": "VoCare Cards",
+  "description": "การ์ดซ้อมตอบคำถามกรรมการ TIESF 2027 / Practice cards for the VoCare judge Q&A",
+  "lang": "th",
+  "start_url": "cards.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F6F1",
+  "theme_color": "#F8F6F1",
+  "icons": [
+    { "src": "cards-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "cards-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "cards-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "cards-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

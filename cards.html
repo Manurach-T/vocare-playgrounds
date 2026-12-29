@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoCare การ์ดซ้อมตอบ / Practice cards</title>
+<meta name="description" content="การ์ดซ้อมตอบคำถามกรรมการ VoCare TIESF 2027 / Practice cards for the VoCare judge Q&A">
+<meta name="theme-color" content="#F8F6F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VoCare Cards">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="cards-manifest.json">
+<link rel="icon" href="cards-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="cards-icon-180.png">
+<style>
+:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff;--red:#B3261E}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.en{display:block;font-size:.82em;color:var(--slate);font-weight:400}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;background:none;border:0;padding:6px 0;min-height:44px}
+.mark{display:inline-flex;align-items:flex-end;gap:3px;height:26px}
+.mark i{display:block;width:6px;border-radius:3px;background:var(--ink)}
+.iconbtn{min-height:44px;min-width:44px;border:1.5px solid var(--ink);background:var(--card);border-radius:22px;padding:4px 14px;font-size:15px;line-height:1.15}
+main{padding:16px 0 8px}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px}
+h1 .en{font-size:20px}
+h2{font-size:19px;line-height:1.25;margin:22px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--slate);font-size:16px}
+/* deck tiles */
+.deck{display:block;width:100%;text-align:left;background:var(--card);border:1px solid #E6E2D8;border-radius:18px;padding:16px 18px;margin:0 0 14px;min-height:96px}
+.deck b{display:block;font-size:21px;line-height:1.25}
+.deck .en{font-size:16px}
+.deck .meta{display:block;font-size:15px;color:var(--slate);margin-top:6px}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--pine);border-radius:5px;transition:width .3s}
+.known{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-top:6px}
+.known b{font-size:17px}
+.known>span:first-child{flex:none;white-space:nowrap}
+/* setup */
+.back{border:0;background:none;padding:8px 0;min-height:44px;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;border:1.5px solid var(--ink);background:var(--card);border-radius:14px;padding:6px 14px;font-size:16px;line-height:1.2;text-align:left}
+.chip .en{font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-pressed=true] .en{color:#dfe3ee}
+.hint{font-size:14px;color:var(--slate);margin:6px 0 0}
+.toggles{display:grid;gap:8px;margin-top:6px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;text-align:left}
+.toggle .sw{flex:none;width:50px;height:30px;border-radius:15px;background:#cfcabd;position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle[aria-checked=true] .sw{background:var(--pine)}
+.toggle[aria-checked=true] .sw::after{transform:translateX(20px)}
+.primary{display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-size:19px;font-weight:700;margin:18px 0 8px;line-height:1.2}
+.primary .en{color:#dfe3ee;font-size:15px}
+.primary:disabled{opacity:.4}
+.count{font-size:16px;margin:16px 0 0}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin:14px 0 0}
+.danger{border:1.5px dashed var(--slate);background:none;color:var(--slate);border-radius:14px;min-height:48px;padding:6px 14px;font-size:15px;line-height:1.2;margin-top:22px}
+.confirm{border:2px solid var(--acc);background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}
+.confirm .row{display:flex;gap:8px;margin-top:10px}
+.confirm button{flex:1;min-height:52px;border-radius:12px;font-size:16px;line-height:1.2}
+.confirm .yes{background:var(--acc);border:0;color:#fff}
+.confirm .no{background:var(--card);border:1.5px solid var(--ink)}
+.status{font-size:15px;color:var(--pine);font-weight:600;min-height:1.4em;margin-top:8px}
+/* study */
+.studytop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.left{font-size:14px;color:var(--slate);text-align:right}
+.prog{margin:4px 0 12px}
+.prog .known{margin:0 0 4px}
+.timer{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:15px;font-variant-numeric:tabular-nums;background:var(--card)}
+.timer.over{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.timer.stopped{opacity:.75}
+.cardbox{position:relative;min-height:calc(100dvh - 330px);min-height:calc(100vh - 330px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(30,42,74,.05);cursor:pointer;outline-offset:3px}
+@supports (min-height:100dvh){.cardbox{min-height:calc(100dvh - 330px)}}
+.cardbox.isback{background:#FFFDF8}
+.tag{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--slate)}
+.code{background:var(--acc);color:#fff;font-weight:800;border-radius:99px;padding:1px 11px;font-size:15px}
+.code.dark{background:var(--ink)}
+.qbig{font-size:25px;line-height:1.3;font-weight:700;margin:18px 0 14px}
+.qmid{font-size:20px;line-height:1.35;font-weight:700;margin:10px 0 4px}
+.qth{font-size:16px;color:var(--slate)}
+.who{font-size:15px;margin-top:6px}
+.who b{font-weight:700}
+.grow{flex:1}
+.tapnote{font-size:14px;color:var(--slate);text-align:center;margin-top:14px}
+.hear{display:inline-flex;align-items:center;gap:8px;min-height:52px;border:1.5px solid var(--ink);background:var(--bg);border-radius:14px;padding:6px 14px;font-size:16px;line-height:1.2;margin-top:14px;text-align:left}
+.hear .en{font-size:13px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kw{border:1.5px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:15px;background:var(--bg)}
+.lab{font-size:13px;font-weight:700;color:var(--slate);text-transform:none;margin:14px 0 4px}
+.ans{font-size:18px;line-height:1.55}
+.thnote{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.6;margin-top:12px}
+.personal{border:2px dashed var(--slate);border-radius:14px;padding:12px 14px;margin-top:12px;color:var(--slate)}
+.personal b{color:var(--ink);font-size:18px}
+.bignum{font-size:34px;line-height:1.2;font-weight:800;color:var(--pine);margin:8px 0 8px;overflow-wrap:anywhere}
+.notes{margin:0;padding-left:20px;font-size:16px}
+.notes li{margin-bottom:4px}
+.src{font-size:14px;color:var(--slate);margin-top:12px}
+.actions{position:sticky;bottom:0;z-index:4;background:linear-gradient(rgba(248,246,241,0),var(--bg) 14px);padding:20px 0 calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{min-height:64px;border-radius:16px;font-size:18px;font-weight:700;line-height:1.15}
+.actions .en{font-size:14px}
+.flip{grid-column:1/-1;background:var(--ink);color:#fff;border:0}
+.flip .en{color:#dfe3ee}
+.again{background:var(--card);color:var(--slate);border:2.5px dashed var(--slate)}
+.got{background:var(--pine);color:#fff;border:2px solid var(--pine)}
+.got .en{color:#dcefe5}
+.done{text-align:center;padding:24px 0}
+.done .big{font-size:44px;font-weight:800;color:var(--pine);line-height:1.1;margin:10px 0}
+/* help */
+.help ol{padding-left:22px}
+.help li{margin-bottom:8px}
+.box5{display:flex;gap:6px;margin:8px 0}
+.box5 span{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:8px;padding:4px 0;font-size:14px;background:var(--card)}
+.box5 span:first-child{border-style:dashed;border-color:var(--slate);color:var(--slate)}
+footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:28px;padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center}
+.links{font-size:15px;margin-top:18px}
+.links a{color:var(--ink)}
+@media (min-width:700px){.qbig{font-size:29px}.cardbox{min-height:440px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก / Home"><span class="mark" aria-hidden="true"><i style="height:14px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:18px;background:#C85A32"></i><i style="height:11px"></i></span>VoCare</button>
+  <button class="iconbtn" id="helpBtn" type="button">? วิธีใช้ / Help</button>
+</div></header>
+
+<main class="wrap">
+  <section id="v-home" hidden>
+    <h1>การ์ดซ้อมตอบ<span class="en">Practice cards</span></h1>
+    <p class="sub">ซ้อมตอบคำถามกรรมการได้ทุกที่ เลือกชุดการ์ดด้านล่าง<br>Practise for the judge Q&amp;A anywhere. Pick a deck below.</p>
+    <div id="deckList"></div>
+    <p class="links"><a href="index.html">‹ หน้าลองเล่น / Playgrounds</a></p>
+  </section>
+
+  <section id="v-setup" hidden>
+    <button class="back" type="button" data-go="">‹ เลือกชุดอื่น / All decks</button>
+    <h1 id="setupTitle"></h1>
+    <div id="setupProg"></div>
+    <div id="personBlock">
+      <h2>ใครจะซ้อม <span class="en" style="display:inline">/ Who is practising</span></h2>
+      <div class="chips" id="personChips"></div>
+      <p class="hint" id="personHint"></p>
+    </div>
+    <h2>กลุ่ม <span class="en" style="display:inline">/ Group</span></h2>
+    <div class="chips" id="groupChips"></div>
+    <div class="toggles" style="margin-top:20px">
+      <button class="toggle" type="button" role="switch" id="shuffleT" aria-checked="false"><span>สลับลำดับการ์ด<span class="en">Shuffle</span></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="toggle" type="button" role="switch" id="timerT" aria-checked="false"><span>จับเวลาตอบ 30 วินาที<span class="en">30-second answer timer</span></span><span class="sw" aria-hidden="true"></span></button>
+    </div>
+    <p class="count" id="setupCount"></p>
+    <button class="primary" type="button" id="startBtn">เริ่มซ้อม<span class="en">Start</span></button>
+    <p class="note" id="deckNote" hidden></p>
+    <button class="danger" type="button" id="resetBtn">ล้างความคืบหน้าของชุดนี้<span class="en">Reset progress for this deck</span></button>
+    <div class="confirm" id="resetBox" role="alertdialog" aria-labelledby="resetQ" hidden>
+      <p id="resetQ" style="margin:0"><b>ล้างความคืบหน้าของชุดนี้ทั้งหมดไหม? ล้างแล้วเอาคืนไม่ได้</b><span class="en">Clear all progress for this deck? You can't undo this.</span></p>
+      <div class="row"><button class="no" type="button" id="resetNo">ไม่ล้าง<span class="en">Keep it</span></button><button class="yes" type="button" id="resetYes">ล้างเลย<span class="en" style="color:#fbe9e1">Clear</span></button></div>
+    </div>
+    <p class="status" id="resetStatus" role="status"></p>
+  </section>
+
+  <section id="v-study" hidden>
+    <div class="studytop">
+      <button class="back" type="button" id="stopBtn">‹ เลิกรอบนี้ / Stop</button>
+      <span class="timer" id="timer" hidden aria-live="off"><span id="timerTxt">0 s</span></span>
+      <span class="left" id="leftTxt"></span>
+    </div>
+    <div class="prog" id="studyProg"></div>
+    <div class="cardbox" id="card" tabindex="0" aria-live="polite"></div>
+    <div class="actions" id="actions">
+      <button class="flip" type="button" id="flipBtn">พลิกการ์ด<span class="en">Flip</span></button>
+      <button class="again" type="button" id="againBtn" hidden>ยังไม่ได้<span class="en">Again</span></button>
+      <button class="got" type="button" id="gotBtn" hidden>จำได้แล้ว<span class="en">Got it</span></button>
+    </div>
+  </section>
+
+  <section id="v-done" hidden>
+    <div class="done">
+      <h1>ครบรอบนี้แล้ว<span class="en">Round done</span></h1>
+      <div class="big" id="doneNum"></div>
+      <div id="doneProg"></div>
+      <p class="sub" id="doneAgain" style="margin-top:12px"></p>
+      <button class="primary" type="button" id="nextBtn">รอบต่อไป<span class="en">Next round</span></button>
+      <button class="back" type="button" data-go="deck">‹ เปลี่ยนคนหรือกลุ่ม / Change filters</button>
+    </div>
+  </section>
+
+  <section id="v-help" class="help" hidden>
+    <button class="back" type="button" id="helpBack">‹ กลับ / Back</button>
+    <h1>วิธีใช้<span class="en">How to use</span></h1>
+    <ol>
+      <li>เลือกชุดการ์ด แล้วเลือกคนหรือกลุ่มที่จะซ้อม<span class="en">Pick a deck, then pick a person or a group.</span></li>
+      <li>อ่านด้านหน้า แล้วตอบออกเสียงเป็นภาษาอังกฤษ<span class="en">Read the front and answer out loud in English.</span></li>
+      <li>แตะการ์ดเพื่อดูคำตอบ แล้วกดตามจริงว่าจำได้หรือยัง<span class="en">Tap the card to see the answer, then be honest: Got it or Again.</span></li>
+    </ol>
+    <h2>ระบบกล่อง <span class="en" style="display:inline">/ The box system (Leitner)</span></h2>
+    <div class="box5" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    <p>กด “จำได้แล้ว” การ์ดขึ้นไปกล่องถัดไปและจะโผล่ห่างขึ้น กด “ยังไม่ได้” การ์ดกลับไปกล่อง 1 และจะวนกลับมาอีกหลังจากนี้ 3 ใบ<span class="en">Got it moves a card up one box, so it comes back less often. Again sends it back to box 1, and you see it again after 3 more cards.</span></p>
+    <p class="hint">กล่อง 1 มาทุกรอบ กล่อง 2 มาทุก 2 รอบ กล่อง 3 ทุก 4 รอบ / Box 1 comes every round, box 2 every 2 rounds, box 3 every 4.</p>
+    <h2>ปุ่มเสริมของคำถามกรรมการ <span class="en" style="display:inline">/ Judge-question extras</span></h2>
+    <p>🔊 ฟังคำถาม: มือถืออ่านคำถามเป็นภาษาอังกฤษให้ฟัง ซ้อมฟังเหมือนตอนกรรมการถามจริง<span class="en">Hear the question: the phone reads it aloud in English, so you practise listening like at the real judging.</span></p>
+    <p>จับเวลา: นับตั้งแต่เห็นคำถาม ถึง 30 วินาทีจะเป็นสีแดง<span class="en">Timer: it starts when the question appears and turns red at 30 seconds.</span></p>
+    <h2>ใช้แบบไม่มีเน็ต <span class="en" style="display:inline">/ Offline</span></h2>
+    <p>เปิดหน้านี้ครั้งแรกตอนมีเน็ต ครั้งต่อไปใช้ได้แม้ไม่มีเน็ต ความคืบหน้าเก็บไว้ในเครื่องนี้เท่านั้น<span class="en">Open it once while online. After that it works offline. Progress is saved on this device only.</span></p>
+    <p><b>iPhone (Safari):</b> กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<span class="en">Tap Share, then Add to Home Screen.</span></p>
+    <p><b>Android (Chrome):</b> กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”<span class="en">Tap the ⋮ menu, then Add to Home screen or Install app.</span></p>
+    <p class="hint">บนคอมพิวเตอร์: Space = พลิก, → = จำได้แล้ว, ← = ยังไม่ได้ / On a computer: Space flips, → is Got it, ← is Again.</p>
+    <p class="note">VoCare ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>VoCare does not translate Thai Sign Language or any official sign language, and it is not a medical device.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">สำหรับซ้อม / for practice · VoCare TIESF 2027</div></footer>
+
+<script src="cards-data.js"></script>
+<script>
+// Practice-card app: three decks, person and group filters, Leitner boxes kept in localStorage.
+(() => {
+'use strict';
+const DATA = window.VOCARE_DATA.decks;
+const DECKS = {
+  judge:   { th: 'คำถามกรรมการ', en: 'Judge questions', dTh: 'ฟังคำถามและจับเวลาได้', dEn: 'With a hear button and a timer', people: 'owner' },
+  explain: { th: 'อธิบายกลับ', en: 'Explain-back', dTh: 'อธิบายหนึ่งแนวคิดในราว 30 วินาที', dEn: 'Explain one idea in about 30 seconds', people: 'lead' },
+  numbers: { th: 'ตัวเลขที่ต้องจำ', en: 'Numbers to remember', dTh: 'จาก Numbers card ในคู่มือ Q&A', dEn: 'From the Numbers card in the Q&A guide', people: null },
+};
+const PEOPLE = [['all', 'ทุกคน', 'All'], ['oshi', 'โอชิ', 'Oshi'], ['kin', 'คิน', 'Kin'], ['idea', 'ไอเดีย', 'Idea']];
+const MAXBOX = 5, AGAIN_GAP = 3, KEY = 'vocare-cards:v1:';
+const $ = (id) => document.getElementById(id);
+
+// ---------- storage ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(KEY + k); } catch (e) {} },
+};
+const settings = Object.assign({ shuffle: false, timer: false, filters: {} }, store.get('settings', {}));
+const saveSettings = () => store.set('settings', settings);
+const prog = (deck) => Object.assign({ box: {}, round: 1 }, store.get('progress:' + deck, {}));
+const boxOf = (p, id) => p.box[id] || 1;
+const knownCount = (p, cards) => cards.filter((c) => (p.box[c.id] || 0) >= 2).length;
+
+// ---------- small DOM helpers ----------
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const bi = (th, en) => [th, h('span', { class: 'en', text: en })];
+function meter(known, total) {
+  const pct = total ? Math.round(known / total * 100) : 0;
+  return h('div', {},
+    h('div', { class: 'known' }, h('span', {}, 'จำได้ ', h('b', { class: 'knownNum', text: `${known}/${total}` })), h('span', { class: 'en', text: 'Got it' })),
+    h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(known), 'aria-label': 'จำได้ / Got it' },
+      h('i', { style: `width:${pct}%` })));
+}
+
+// ---------- filters ----------
+let deck = null;
+const filt = () => (settings.filters[deck] = settings.filters[deck] || { person: 'all', group: 'all' });
+function filtered(d = deck) {
+  const f = settings.filters[d] || { person: 'all', group: 'all' };
+  return DATA[d].cards.filter((c) =>
+    (f.group === 'all' || c.group === f.group) &&
+    (!DECKS[d].people || f.person === 'all' || !c.people.length || c.people.includes(f.person)));
+}
+
+// ---------- views ----------
+const VIEWS = ['home', 'setup', 'study', 'done', 'help'];
+function show(v) {
+  for (const n of VIEWS) $('v-' + n).hidden = n !== v;
+  if (v !== 'study') { stopTimer(); stopSpeech(); }
+  window.scrollTo(0, 0);
+}
+
+function renderHome() {
+  const list = $('deckList'); list.replaceChildren();
+  for (const [k, d] of Object.entries(DECKS)) {
+    const cards = DATA[k].cards, p = prog(k);
+    list.append(h('button', { class: 'deck', type: 'button', 'data-deck': k, onclick: () => go('#' + k) },
+      h('b', {}, ...bi(d.th, d.en)),
+      h('span', { class: 'meta', text: `${cards.length} ใบ / cards · ${d.dTh} / ${d.dEn}` }),
+      meter(knownCount(p, cards), cards.length)));
+  }
+  show('home');
+}
+
+function renderSetup() {
+  const d = DECKS[deck], f = filt(), data = DATA[deck];
+  $('setupTitle').replaceChildren(...bi(d.th, d.en));
+  $('personBlock').hidden = !d.people;
+  $('personHint').textContent = d.people === 'owner'
+    ? 'เลือกตามคนที่ต้องตอบข้อนั้น ข้อที่ทุกคนตอบจะขึ้นเสมอ / By who answers. Questions for everyone always show.'
+    : 'เลือกตามคนที่รู้เรื่องนั้นลึก การ์ดของทุกคนจะขึ้นเสมอ / By who knows it best. Cards for everyone always show.';
+  const pc = $('personChips'); pc.replaceChildren();
+  for (const [k, th, en] of PEOPLE) pc.append(h('button', { class: 'chip', type: 'button', 'data-person': k, 'aria-pressed': String(f.person === k), onclick: () => { f.person = k; saveSettings(); renderSetup(); } }, ...bi(th, en)));
+  const gc = $('groupChips'); gc.replaceChildren();
+  gc.append(h('button', { class: 'chip', type: 'button', 'data-group': 'all', 'aria-pressed': String(f.group === 'all'), onclick: () => { f.group = 'all'; saveSettings(); renderSetup(); } }, ...bi('ทุกกลุ่ม', 'All')));
+  for (const [g, lab] of Object.entries(data.groups)) {
+    const n = data.cards.filter((c) => c.group === g).length;
+    gc.append(h('button', { class: 'chip', type: 'button', 'data-group': g, 'aria-pressed': String(f.group === g), onclick: () => { f.group = g; saveSettings(); renderSetup(); } },
+      `${deck === 'judge' ? g + ' · ' : ''}${lab.th} (${n})`, h('span', { class: 'en', text: lab.en })));
+  }
+  $('shuffleT').setAttribute('aria-checked', String(settings.shuffle));
+  $('timerT').setAttribute('aria-checked', String(settings.timer));
+  $('timerT').hidden = deck !== 'judge';
+  const set = filtered();
+  $('setupCount').replaceChildren(`ได้การ์ด ${set.length} ใบ`, h('span', { class: 'en', text: `${set.length} cards selected`, style: 'display:inline;margin-left:6px' }));
+  $('setupCount').setAttribute('data-count', set.length);
+  $('startBtn').disabled = !set.length;
+  $('setupProg').replaceChildren(meter(knownCount(prog(deck), data.cards), data.cards.length));
+  $('deckNote').hidden = !data.note; $('deckNote').textContent = data.note || '';
+  $('resetBox').hidden = true; $('resetBtn').hidden = false;
+  show('setup');
+}
+
+// ---------- session (Leitner rounds) ----------
+let queue = [], set = [], flipped = false, busy = false, againIds = new Set();
+const due = (b, round) => round % Math.pow(2, b - 1) === 0; // box 1 every round, box 2 every 2nd, box 3 every 4th ...
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startRound() {
+  const p = prog(deck);
+  set = filtered();
+  let list = [], tries = 0;
+  while (set.length && tries++ < 64) { list = set.filter((c) => due(boxOf(p, c.id), p.round)); if (list.length) break; p.round++; }
+  store.set('progress:' + deck, p);
+  list = settings.shuffle ? shuffle(list.slice()) : list.slice().sort((a, b) => boxOf(p, a.id) - boxOf(p, b.id));
+  queue = list.map((c) => c.id); againIds = new Set();
+  showCard();
+}
+const cardById = (id) => DATA[deck].cards.find((c) => c.id === id);
+
+function renderStudyHeader() {
+  const p = prog(deck);
+  $('studyProg').replaceChildren(meter(knownCount(p, set), set.length));
+  $('leftTxt').replaceChildren(`รอบที่ ${p.round} · เหลือ ${queue.length} ใบ`, h('span', { class: 'en', text: `Round ${p.round} · ${queue.length} left` }));
+}
+
+function front(c) {
+  if (deck === 'judge') {
+    const g = DATA.judge.groups[c.group];
+    const kids = [
+      h('div', { class: 'tag' }, h('span', { class: 'code', text: c.id }), `${g.th} / ${g.en}`),
+      h('div', { class: 'qbig', lang: 'en', text: c.qEn }),
+      h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` })),
+    ];
+    if ('speechSynthesis' in window) kids.push(h('div', {}, h('button', { class: 'hear', type: 'button', id: 'hearBtn', onclick: (e) => { e.stopPropagation(); speak(c.qEn); } }, '🔊 ', h('span', {}, ...bi('ฟังคำถาม', 'Hear the question')))));
+    return kids;
+  }
+  if (deck === 'explain') return [
+    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: String(c.num) }), `บทที่ ${c.lesson} / Lesson ${c.lesson}`),
+    h('div', { class: 'qmid' }, ...bi(c.th, c.en)),
+    h('div', { class: 'lab', text: 'คำถามนำ / Prompt' }),
+    h('div', { class: 'ans', lang: 'en', style: 'font-weight:700', text: c.qEn }),
+    h('div', { class: 'qth', text: c.qTh }),
+    h('div', { class: 'lab', text: 'คำสำคัญที่ต้องพูดถึง / Keywords to mention' }),
+    h('div', { class: 'kws' }, c.keys.map((k) => h('span', { class: 'kw', lang: 'en', text: k }))),
+    h('div', { class: 'who', style: 'margin-top:14px' }, 'ใครรู้ลึก / Who knows it deeply: ', h('b', { text: c.who })),
+  ];
+  const g = DATA.numbers.groups[c.group];
+  return [
+    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: '#' }), `${g.th} / ${g.en}`),
+    h('div', { class: 'qbig', lang: 'en', text: c.qEn }),
+    h('div', { class: 'qth', style: 'font-size:18px', text: c.qTh }),
+  ];
+}
+
+function back(c) {
+  if (deck === 'judge') {
+    const top = [h('div', { class: 'tag' }, h('span', { class: 'code', text: c.id }), 'คำตอบ / Answer'),
+      h('div', { class: 'qth', style: 'margin-top:8px', lang: 'en', text: c.qEn }),
+      h('div', { class: 'qth', text: c.qTh })];
+    if (c.personal) return [...top,
+      h('div', { class: 'personal' }, h('b', {}, ...bi('เติมเรื่องจริงของตัวเอง', 'use your own true story')),
+        h('div', { class: 'lab', text: 'รูปแบบ / Format' }), h('div', { lang: 'en', text: c.hint }),
+        h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` }))),
+      h('div', { class: 'thnote' }, h('b', { text: 'ไทย: ' }), c.note)];
+    return [...top,
+      h('div', { class: 'lab', text: 'คำตอบสั้น / Short answer' }),
+      h('div', { class: 'ans', lang: 'en', text: c.answer }),
+      h('div', { class: 'thnote' }, h('b', { text: 'ไทย: ' }), c.note),
+      h('div', { class: 'who' }, 'ตอบโดย / Answered by: ', h('b', { text: `${c.whoEn} · ${c.whoTh}` }))];
+  }
+  if (deck === 'explain') return [
+    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: String(c.num) }), `${c.th} / ${c.en}`),
+    h('div', { class: 'lab', text: 'ตัวอย่าง 30 วินาที / Model, about 30 s' }),
+    h('div', { class: 'ans', lang: 'en', text: c.say }),
+    h('div', { class: 'thnote', text: c.sayTh }),
+    h('div', { class: 'lab', text: 'อุปมา / Metaphor' }),
+    h('div', { style: 'font-size:16px' }, c.mTh, h('span', { class: 'en', lang: 'en', text: c.mEn })),
+  ];
+  return [
+    h('div', { class: 'tag' }, h('span', { class: 'code dark', text: '#' }), c.topic),
+    h('div', { class: 'bignum', lang: 'en', text: c.value }),
+    h('ul', { class: 'notes', lang: 'en' }, c.notes.map((n) => h('li', { text: n }))),
+    h('div', { class: 'src' }, h('b', { text: 'ที่มา / Source: ' }), c.source),
+  ];
+}
+
+function showCard() {
+  stopTimer(); stopSpeech();
+  if (!queue.length) return finishRound();
+  const c = cardById(queue[0]);
+  flipped = false;
+  const box = $('card');
+  box.classList.remove('isback');
+  box.dataset.id = c.id; box.dataset.side = 'front';
+  box.replaceChildren(...front(c), h('div', { class: 'grow' }), h('div', { class: 'tapnote', text: 'แตะการ์ดเพื่อพลิก / Tap the card to flip' }));
+  $('flipBtn').hidden = false; $('againBtn').hidden = true; $('gotBtn').hidden = true;
+  renderStudyHeader();
+  if (deck === 'judge' && settings.timer) startTimer(); else $('timer').hidden = true;
+  show('study');
+}
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flip() {
+  if (busy || !queue.length) return;
+  const c = cardById(queue[0]), box = $('card');
+  const swap = () => {
+    flipped = !flipped;
+    box.classList.toggle('isback', flipped); box.dataset.side = flipped ? 'back' : 'front';
+    box.replaceChildren(...(flipped ? back(c) : front(c)), h('div', { class: 'grow' }), h('div', { class: 'tapnote', text: flipped ? 'แตะเพื่อดูคำถามอีกครั้ง / Tap to see the question again' : 'แตะการ์ดเพื่อพลิก / Tap the card to flip' }));
+    $('flipBtn').hidden = flipped; $('againBtn').hidden = !flipped; $('gotBtn').hidden = !flipped;
+  };
+  if (!flipped) pauseTimer();
+  stopSpeech();
+  if (reduced() || !box.animate) return swap();
+  busy = true;
+  box.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }], { duration: 110, easing: 'ease-in' }).finished.then(() => {
+    swap();
+    return box.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }], { duration: 130, easing: 'ease-out' }).finished;
+  }).catch(() => {}).then(() => { busy = false; });
+}
+
+function answer(gotIt) {
+  if (!flipped || busy || !queue.length) return;
+  const p = prog(deck), id = queue.shift();
+  if (gotIt) { p.box[id] = Math.min(MAXBOX, boxOf(p, id) + 1); }
+  else { p.box[id] = 1; againIds.add(id); queue.splice(Math.min(AGAIN_GAP, queue.length), 0, id); }
+  store.set('progress:' + deck, p);
+  showCard();
+}
+
+function finishRound() {
+  const p = prog(deck);
+  p.round++; store.set('progress:' + deck, p);
+  const k = knownCount(p, set);
+  $('doneNum').textContent = `${k}/${set.length}`;
+  $('doneProg').replaceChildren(meter(k, set.length));
+  $('doneAgain').replaceChildren(againIds.size
+    ? `รอบนี้กด “ยังไม่ได้” ${againIds.size} ใบ ใบพวกนี้จะมาอีกในรอบหน้า` : 'รอบนี้ไม่มีใบที่กด “ยังไม่ได้”',
+    h('span', { class: 'en', text: againIds.size ? `You marked ${againIds.size} as Again. They come back next round.` : 'No cards marked Again this round.' }));
+  show('done');
+}
+
+// ---------- timer ----------
+let tStart = 0, tId = 0;
+function startTimer() {
+  tStart = performance.now();
+  const t = $('timer'); t.hidden = false; t.classList.remove('over', 'stopped');
+  tick(); tId = setInterval(tick, 250);
+}
+function tick() {
+  const s = Math.floor((performance.now() - tStart) / 1000);
+  $('timerTxt').textContent = `${s} s`;
+  $('timer').title = s >= 30 ? 'หมดเวลา 30 วินาที / 30 seconds up' : '';
+  $('timer').classList.toggle('over', s >= 30);
+}
+function pauseTimer() { if (tId) { clearInterval(tId); tId = 0; $('timer').classList.add('stopped'); } }
+function stopTimer() { pauseTimer(); }
+
+// ---------- speech ----------
+function speak(text) {
+  const ss = window.speechSynthesis; if (!ss) return;
+  ss.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.9;
+  const v = (ss.getVoices ? ss.getVoices() : []).find((x) => x.lang === 'en-US' || x.lang === 'en_US');
+  if (v) u.voice = v;
+  ss.speak(u);
+}
+function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
+
+// ---------- routing: #judge = deck setup, #judge/study = practising, #help ----------
+let helpFrom = '';
+function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+function route() {
+  const hsh = location.hash.slice(1);
+  if (hsh === 'help') { show('help'); return; }
+  const [d, mode] = hsh.split('/');
+  if (!DECKS[d]) { deck = null; renderHome(); return; }
+  deck = d;
+  if (mode === 'study') startRound(); else renderSetup();
+}
+window.addEventListener('hashchange', route);
+
+// ---------- wire up ----------
+$('homeBtn').onclick = () => go('');
+$('helpBtn').onclick = () => { helpFrom = location.hash; if (location.hash.endsWith('/study')) helpFrom = '#' + deck; go('#help'); };
+$('helpBack').onclick = () => go(helpFrom && helpFrom !== '#help' ? helpFrom : '');
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go === 'deck' ? '#' + deck : '')));
+$('shuffleT').onclick = () => { settings.shuffle = !settings.shuffle; saveSettings(); $('shuffleT').setAttribute('aria-checked', String(settings.shuffle)); };
+$('timerT').onclick = () => { settings.timer = !settings.timer; saveSettings(); $('timerT').setAttribute('aria-checked', String(settings.timer)); };
+$('startBtn').onclick = () => go('#' + deck + '/study');
+$('nextBtn').onclick = () => startRound();
+$('stopBtn').onclick = () => go('#' + deck);
+$('resetBtn').onclick = () => { $('resetBox').hidden = false; $('resetBtn').hidden = true; $('resetStatus').textContent = ''; $('resetNo').focus(); };
+$('resetNo').onclick = () => { $('resetBox').hidden = true; $('resetBtn').hidden = false; $('resetBtn').focus(); };
+$('resetYes').onclick = () => { store.del('progress:' + deck); renderSetup(); $('resetStatus').textContent = 'ล้างแล้ว / Progress cleared'; };
+$('card').addEventListener('click', (e) => { if (!e.target.closest('button')) flip(); });
+$('flipBtn').onclick = flip;
+$('againBtn').onclick = () => answer(false);
+$('gotBtn').onclick = () => answer(true);
+document.addEventListener('keydown', (e) => {
+  if ($('v-study').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  const onButton = e.target.closest && e.target.closest('button');
+  if ((e.key === ' ' || e.key === 'Enter') && !onButton) { e.preventDefault(); flip(); }
+  else if (e.key === 'ArrowRight' && flipped) answer(true);
+  else if (e.key === 'ArrowLeft' && flipped) answer(false);
+});
+route();
+
+// offline cache: the worker only covers the cards files (scope "./cards"), never the other pages
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('cards-sw.js', { scope: './cards' }).catch(() => {}));
+}
+})();
+</script>
+</body>
+</html>
