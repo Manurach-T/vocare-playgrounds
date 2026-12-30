@@ -3,188 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VoCare kNN playground</title>
 <meta name="claude:search" content="An interactive learning page about how a smart glove matches hand gestures by finding the nearest taught example (kNN, k = 1). Drag a hand point on a two-finger chart to see the line to the closest example, the distance d and the 450 threshold circle. A second mode lets students work out d step by step and check their answers. Thai and English text, cream and navy colours.">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="cards-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{background:var(--bg);color:var(--ink)}
-body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
-h1{font-size:30px;line-height:1.1;margin:6px 0 4px}
-h2{font-size:21px;line-height:1.2;margin:28px 0 8px}
-p{margin:0 0 10px}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
-.badge{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
-.en{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}
-.small{font-size:13px;color:#4a5268}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.tabs button{font-size:15px}
-button{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:#fff}
-button:focus-visible,input:focus-visible,circle:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.plot{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px;touch-action:none}
-svg{display:block;width:100%;height:auto}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
-.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.num b{display:block;font-size:30px;line-height:1.1}
-.num span{font-size:13px}
-.card{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:center}
-.card .big{font-size:34px;font-weight:700;line-height:1;flex:none}
-button .small{color:inherit}
-.card.ok{background:var(--pine);color:#fff;border:2px solid var(--pine)}
-.card.q{background:#fff;color:var(--slate);border:2.5px dashed var(--slate)}
-.formula{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
-.scale{position:relative;height:120px;margin:8px 4px 0}
-.bar{position:absolute;left:0;right:0;top:34px;height:14px;border-radius:7px;overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.tick{position:absolute;top:26px;width:2px;height:30px;background:var(--ink);transform:translateX(-1px)}
-.tl{position:absolute;top:60px;transform:translateX(-50%);font-size:13px;line-height:1.25;text-align:center;width:80px}
-.dmark{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+/* playground layout on the shared tokens */
+.pg main{padding-top:16px;padding-bottom:8px}
+.pgno{font-size:14px;color:var(--slate);text-align:right;line-height:1.25}
+.pgno .en{font-size:12px}
+.brand svg.back{width:20px;height:20px;margin-left:-6px;margin-right:-6px;color:var(--slate)}
+.badge{display:inline-flex;align-items:center;min-height:30px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--mist);color:var(--head)}
+.pg h1{font:700 26px/1.2 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:10px 0 0}
+.pg h1 .en{font-size:16px;font-weight:500;letter-spacing:0;margin-top:4px}
+.pg h2{font:700 20px/1.3 var(--head-font);letter-spacing:-.01em;color:var(--head);margin:28px 0 10px}
+.pg h2 .en{font-size:14px;font-weight:500;margin-top:2px}
+.pg h3{font-size:17px;line-height:1.4;font-weight:600;color:var(--head);margin:0 0 8px}
+.pg h3 .en{font-size:14px;font-weight:400;margin-top:2px}
+.pg p{margin:0 0 10px;font-size:16px;line-height:1.6}
+.pg p.en{font-size:15px;margin-top:-6px}
+.pg .try{display:block;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:12px 16px;margin:16px 0 12px;font-weight:600;color:var(--head);line-height:1.45}
+.pg .try .ie{display:block;margin:2px 0 0;font-weight:400}
+.stage{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:4px;touch-action:none}
+.stage svg{display:block;width:100%;height:auto}
+.pg .legend{font-size:15px;line-height:1.5;color:var(--slate);margin:8px 2px 0}
+.legend b{color:var(--ink);font-weight:600}
+.pg .legend .ie{display:block;margin:2px 0 0}
+.nums{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px;margin:12px 0}
+.num{display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:10px 12px;min-height:92px}
+.num span{font-size:15px;font-weight:600;color:var(--head);line-height:1.3}
+.num span .en{font-size:12px;font-weight:400;margin-top:1px}
+.num b{display:block;font:800 26px/1.1 var(--head-font);letter-spacing:-.02em;color:var(--head);font-variant-numeric:tabular-nums}
+@media (max-width:400px){.nums.wide{--cols:1}.nums.wide .num{flex-direction:row;align-items:center;min-height:64px}}
+.card{border-radius:var(--r-m);padding:14px 16px;margin:12px 0;display:flex;gap:14px;align-items:center;font-size:16px;line-height:1.5}
+.card .big{font:700 32px/1.05 var(--body-font);flex:none}
+.card.ok{background:var(--pine);color:var(--on-pine)}
+.card.ok .ie,.card.ok .en{color:var(--on-pine-2)}
+.card.q{background:var(--mist);color:var(--ink);border:2px dashed var(--slate)}
+.formula{display:block;font-size:15px;line-height:1.5;background:var(--surface);border-radius:var(--r-s);box-shadow:var(--shadow);padding:10px 14px;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);margin:8px 0;min-height:44px}
+.btn,.pg button{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;min-height:48px;border-radius:999px;border:1.5px solid var(--head);background:var(--surface);color:var(--head);padding:6px 16px;font-size:15px;font-weight:600;line-height:1.35;text-align:center}
+.pg button .ie,.pg button .en{display:block;margin:0;font-size:12px;font-weight:400;color:inherit}
+.pg button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.pg button:disabled{border-color:var(--stone);color:var(--slate);background:var(--mist)}
+.pg button.main{width:100%;min-height:56px;background:var(--acc-deep);border-color:var(--acc-deep);color:#fff;font-size:17px}
+.pg button.main .ie{color:var(--on-acc-2);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pg .status{font-size:15px;line-height:1.5;margin:8px 2px 0;min-height:1.5em}
+.status .ie{display:block;margin:2px 0 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc-deep);margin:0}
+/* learn-more panel: one list of show/hide rows */
+.more{margin:20px 0 0;padding:4px 8px}
+.more details.x>summary{padding-left:8px;padding-right:8px}
+.more details.x>.xb{padding-left:8px;padding-right:8px}
+.more>details.x+details.x{border-top:1px solid var(--line)}
+details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:16px;font-weight:600;color:var(--head);line-height:1.35}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary .lbl{flex:1}
+details.x>summary .ie{display:block;margin:1px 0 0}
+details.x>summary>svg.i{width:18px;height:18px;color:var(--slate);transition:transform .3s var(--ease)}
+details.x[open]>summary>svg.i{transform:rotate(180deg)}
+details.x>summary:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+details.x>.xb{padding:0 16px 12px}
+/* drawings: colours come from the tokens, so they follow dark mode */
+.stage text{font-family:var(--body-font)}
+.stage [fill="#1E2A4A"]{fill:var(--head)}
+.stage [stroke="#1E2A4A"]{stroke:var(--head)}
+.stage [fill="#5A6270"],.stage [fill="#4a5268"]{fill:var(--slate)}
+.stage [stroke="#5A6270"]{stroke:var(--slate)}
+.stage [fill="#fff"],.stage [fill="#FFFFFF"]{fill:var(--surface)}
+.stage [stroke="#fff"]{stroke:var(--surface)}
+.stage [fill="#F8F6F1"]{fill:var(--bg)}
+.stage [stroke="#ece7dc"]{stroke:var(--plot-grid)}
+.stage [stroke="#b9b3a5"],.stage [stroke="#d9d4c8"]{stroke:var(--plot-frame)}
+.stage [stroke="#1F6E4A"]{stroke:var(--pine-bar)}
+.stage [fill="#7A5C2E"]{fill:var(--word-help)}
+.stage [fill="#e9d9c6"]{fill:var(--skin)}
+.stage text[fill="#C85A32"]{fill:var(--acc-text)}
+.stage .tsub{fill:var(--slate);font-weight:400}
+/* footer */
+.pgfoot{border-top:1px solid var(--line);margin-top:32px;padding:12px 0 calc(20px + env(safe-area-inset-bottom))}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pn a{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 12px;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);text-decoration:none;color:var(--head);font-weight:600;line-height:1.3}
+.pn a[rel=next]{justify-content:flex-end;text-align:right}
+.pn a svg.i{width:20px;height:20px;color:var(--slate)}
+.pn small{display:block;font-size:13px;font-weight:400;color:var(--slate)}
+.pn small .ie{font-size:12px}
+.pn .ie{display:block;margin:0;font-size:12px}
+.disc{font-size:14px!important;color:var(--slate);margin:0 0 4px!important}
+.pgfoot details.x{background:none}
+.pgfoot details.x>summary{padding-left:0;padding-right:0}
+.pgfoot details.x>.xb{padding:0 0 8px}
+
+/* kNN */
+#plot text{font-size:16px}
+#plot .ring{opacity:0}
+#plot g[tabindex]:focus{outline:none}
+#plot g[tabindex]:focus-visible .ring{opacity:1}
+.res{--cols:2}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.scale{position:relative;height:120px;margin:8px 0 0}
+.scale .bar{position:absolute;left:0;right:0;top:34px;height:14px;border-radius:7px;overflow:hidden;display:flex}
+.scale .bar i{display:block;height:100%}
+.scale .bar i:first-child{background:color-mix(in srgb,var(--pine-bar) 28%,var(--surface))!important}
+.scale .bar i:last-child{background:var(--stone)!important}
+.tick{position:absolute;top:26px;width:2px;height:30px;background:var(--head);transform:translateX(-1px)}
+.tick.th{width:3px;background:var(--acc-deep)}
+.tl{position:absolute;top:60px;transform:translateX(-50%);font-size:13px;line-height:1.25;text-align:center;width:84px;color:var(--ink)}
+.tl.th{color:var(--acc-text)}
+.dmark{position:absolute;top:0;transform:translateX(-50%);font-size:14px;font-weight:700;white-space:nowrap;color:var(--head)}
 .dmark::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:7px solid transparent;border-top-color:var(--acc)}
 .calc table{width:100%;border-collapse:collapse;font-size:15px}
-.calc th{font-size:13px;font-weight:600;text-align:left;padding:4px 3px;vertical-align:bottom}
+.calc th{font-size:14px;font-weight:600;text-align:left;padding:4px 3px;vertical-align:bottom;color:var(--head)}
+.calc th .en,.calc td .en{font-size:12px}
 .calc td{padding:4px 3px;border-top:1px solid var(--line)}
-.calc input{width:100%;font:inherit;font-size:16px;border:1.5px solid #b9b3a5;border-radius:8px;padding:8px 6px;background:#fff;color:var(--ink);min-height:44px}
-.calc input.fixed{background:var(--soft)}
-.calc input.good{border-color:var(--ink);border-width:2.5px}
-.calc input.bad{border-color:var(--acc);border-width:2.5px;background:#fbefe9}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
-.step h3{margin:0 0 6px;font-size:17px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calc input{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--stone);border-radius:var(--r-s);padding:8px 6px;background:var(--surface);color:var(--ink);min-height:44px}
+.calc input.fixed{background:var(--mist)}
+.calc input.good{border-color:var(--head);border-width:2.5px}
+.calc input.bad{border-color:var(--acc-deep);border-width:2.5px}
+.step{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:14px;margin:12px 0}
 .row input{max-width:200px}
-.fb{font-size:15px;min-height:1.4em;margin-top:6px}
-.fb.g{color:var(--ink);font-weight:600}
-.fb.b{color:var(--acc);font-weight:600}
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.fb{font-size:15px;min-height:1.4em;margin-top:8px}
+.fb.g{color:var(--head);font-weight:600}
+.fb.b{color:var(--acc-text);font-weight:600}
+.pg #pNote{font-size:15px;color:var(--slate)}
 
-/* show/hide rows: one short label, the long text inside (state kept per page in localStorage) */
-h1{font-size:25px;line-height:1.15}
-h1 span{font-size:16px!important;font-weight:500;display:block;margin-top:4px}
-details.x{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent;border-radius:12px}
-details.x>summary::-webkit-details-marker{display:none}
-details.x>summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
-details.x[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-details.x>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-details.x>.xb{padding:2px 14px 6px}
-details.x .en{margin-top:0}
-.try{font-weight:600;font-size:16px;margin:10px 0 8px}
-.try span{font-weight:400;font-size:14px;color:#4a5268}
-footer details.x{background:none}
-@media (prefers-reduced-motion:reduce){details.x>summary::after{transition:none}}
 </style>
 </head>
-<body>
-<main>
-<div class="top"><span>VoCare · หน้าลองเล่น 1 จาก 3 / Playground 1 of 3</span><span class="badge">จำลอง / simulation</span></div>
-<h1>kNN: ท่ามือนี้ใกล้ท่าที่สอนไว้ท่าไหนที่สุด<br><span style="font-size:22px">kNN: which taught gesture is this hand closest to?</span></h1>
+<body class="pg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 90 80"><rect x="10" y="29" width="10" height="22" rx="5" fill="currentColor"/><rect x="25" y="18" width="10" height="44" rx="5" fill="currentColor"/><rect x="40" y="10" width="10" height="60" rx="5" fill="currentColor"/><rect x="55" y="18" width="10" height="44" rx="5" fill="#C85A32"/><rect x="70" y="30" width="10" height="20" rx="5" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+</svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg class="i back" aria-hidden="true"><use href="#i-back"/></svg><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>ศูนย์ซ้อม</b><span class="en" lang="en">Practice hub</span></span></a>
+  <span class="pgno">หน้าลองเล่น 1 จาก 3<span class="en" lang="en">Playground 1 of 3</span></span>
+</div></header>
 
-<div class="tabs" role="group" aria-label="โหมด / Mode">
-<button id="tabDrag" aria-pressed="true">ลากจุดดู / Drag the point</button>
-<button id="tabCalc" aria-pressed="false">คิด d เอง / Work out d</button>
+<main class="wrap">
+<span class="badge">จำลอง<span class="ie" lang="en">Simulation</span></span>
+<h1>kNN: ท่ามือนี้ใกล้ท่าที่สอนไว้ท่าไหนที่สุด<span class="en" lang="en">kNN: which taught gesture is this hand closest to?</span></h1>
+
+<div class="tabs" role="group" aria-label="โหมด">
+<button id="tabDrag" aria-pressed="true">ลากจุดดู<span class="ie" lang="en">Drag the point</span></button>
+<button id="tabCalc" aria-pressed="false">คิด d เอง<span class="ie" lang="en">Work out d</span></button>
 </div>
 
 <section id="paneDrag">
-<p class="try">ลากจุด "มือตอนนี้" แล้วดูว่าใกล้คำไหน <span>/ drag the "hand now" dot and see the nearest word</span></p>
+<p class="try">ลากจุด "มือตอนนี้" แล้วดูว่าใกล้คำไหน<span class="ie" lang="en">Drag the "hand now" dot and see the nearest word</span></p>
+<div class="stage"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="กราฟ 2 นิ้ว, two-finger chart"></svg></div>
+<p class="legend">วงกลมขอบส้ม = มือตอนนี้ · วงเส้นประ = เกณฑ์ 450<span class="ie" lang="en">Orange ring: the hand now. Dashed circle: the 450 limit.</span></p>
 
-<div class="plot"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="กราฟ 2 นิ้ว / Two-finger chart"></svg></div>
-
-<div class="res">
-<div class="num"><span>คำของตัวอย่างที่ใกล้ที่สุด / Word of the closest example</span><b id="outWord">–</b></div>
-<div class="num"><span>ระยะห่าง d / Distance d</span><b id="outD">–</b></div>
+<div class="nums res">
+<div class="num"><span>คำที่ใกล้สุด<span class="en" lang="en">Closest word</span></span><b id="outWord">–</b></div>
+<div class="num"><span>ระยะ d<span class="en" lang="en">Distance d</span></span><b id="outD">–</b></div>
 </div>
-<div class="formula" id="outF"></div>
+<div class="formula" id="outF" tabindex="0" aria-label="สูตรระยะ d"></div>
 <div id="outCard" class="card" aria-live="polite"></div>
 
-<div class="row" style="margin-top:6px">
-<button id="goTaught">ย้ายไปใกล้ท่าที่สอนไว้ / Move near a taught gesture</button>
-<button id="goUntaught">ย้ายไปท่าที่ไม่ได้สอน / Move to an untaught gesture</button>
+<div class="two">
+<button id="goTaught">ย้ายไปใกล้ท่าที่สอนไว้<span class="ie" lang="en">Near a taught gesture</span></button>
+<button id="goUntaught">ย้ายไปท่าที่ไม่ได้สอน<span class="ie" lang="en">To an untaught gesture</span></button>
 </div>
-<details class="x" data-k="sim"><summary>จุดตัวอย่างเป็นค่าสมมติ / About these examples</summary><div class="xb">
-<p class="small">ตัวอย่างทั้ง 15 จุดเป็นตัวเลขสมมติเพื่อการเรียน กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยตอนกำมือที่วัดจากถุงมือจริง (รายงานโครงงาน ตาราง 4.2) แกนทั้งสองแสดงแค่ช่วง 800 ถึง 3200 จากช่วงเต็ม 0 ถึง 4095 · All 15 examples are made-up numbers for learning. The "pain" (ปวด) group is placed around the real glove's average fist reading (project report, Table 4.2). Both axes show only 800 to 3200 of the full 0 to 4095 range.</p>
-</div></details>
-<details class="x" data-k="what"><summary>kNN คืออะไร / What kNN is</summary><div class="xb">
-<p>ถุงมือ VoCare มี flex sensor ที่นิ้วทั้ง 5 แต่ละนิ้วให้ตัวเลข 0 ถึง 4095 ยิ่งงอนิ้วมาก ตัวเลขยิ่งสูง เวลาสอนคำใหม่ ผู้ใช้ทำท่ามือของคำนั้น แล้วถุงมือเก็บตัวเลขไว้เป็นตัวอย่าง kNN (k-nearest neighbours) คือวิธีที่ถุงมือใช้ตัดสินว่าท่าตอนนี้คือคำอะไร ถุงมือเทียบท่ามือตอนนี้กับตัวอย่างทุกตัว แล้วเลือกตัวอย่างที่ใกล้ที่สุด ความห่างระหว่างสองท่าเรียกว่าระยะ d ยิ่ง d น้อย สองท่ายิ่งเหมือนกัน</p>
-<p class="en">The VoCare glove has a flex sensor on each of the 5 fingers. Each finger gives a number from 0 to 4095, and the more the finger bends, the higher the number. To teach the glove a word, the user makes the hand shape for it, and the glove stores the numbers as examples. kNN (k-nearest neighbours) is how the glove decides which word a hand shape is: it compares the hand right now with every stored example and picks the closest one. How far apart two hand shapes are is called the distance d. The smaller d is, the more alike they are.</p>
-</div></details>
-<details class="x" data-k="chart"><summary>วิธีอ่านกราฟ / How the chart works</summary><div class="xb">
-<p>จอแสดงได้แค่ 2 มิติ ภาพด้านล่างจึงวาดแค่ 2 นิ้ว คือนิ้วที่ 1 (โป้ง) เป็นแกนนอน และนิ้วที่ 2 (ชี้) เป็นแกนตั้ง ถุงมือจริงคิดครบทั้ง 5 นิ้ว จุดสีต่าง ๆ คือตัวอย่างที่สอนไว้ คำละ 5 จุด ลองลากจุด "มือตอนนี้" (วงกลมขอบสีส้ม) ไปที่ต่าง ๆ เส้นสีส้มจะลากไปหาตัวอย่างที่ใกล้ที่สุด วงเส้นประรอบตัวอย่างนั้นมีรัศมี 450 ตัวเลข 450 นี้คือเกณฑ์ (threshold) หรือระยะไกลที่สุดที่ถุงมือยังนับว่าเป็นท่าเดียวกัน ถ้า "มือตอนนี้" อยู่ในวง ถุงมือจะพูดคำนั้น</p>
-<p class="en">A screen can only show 2 dimensions, so the chart below uses just 2 fingers: finger 1 (thumb) across and finger 2 (index) up. The real glove uses all 5. The coloured marks are taught examples, 5 for each word. Drag the "hand now" point (the circle with the orange edge) around. The orange line goes to the closest example, and the dashed circle around that example has a radius of 450. This 450 is the threshold: the farthest a hand shape can be and still count as the same gesture. If "hand now" is inside the circle, the glove speaks that word.</p>
-</div></details>
 
-<h2>ระยะ d ตอนนี้ เทียบกับเกณฑ์ 450 / Your d compared with the 450 threshold</h2>
+<h2>ระยะ d ตอนนี้ เทียบกับเกณฑ์ 450<span class="en" lang="en">Your d compared with the 450 threshold</span></h2>
 <div class="scale" id="scale">
-<div class="bar"><i style="width:45%;background:#cfe3d8"></i><i style="width:55%;background:#dfe1e5"></i></div>
-<div class="tick" style="left:20.7%"></div><div class="tl" style="left:20.7%"><b>207</b><br>สอนแล้ว<br>taught</div>
-<div class="tick" style="left:45%;width:3px;background:var(--acc)"></div><div class="tl" style="left:45%;color:var(--acc)"><b>450</b><br>เกณฑ์<br>threshold</div>
-<div class="tick" style="left:69.3%"></div><div class="tl" style="left:69.3%"><b>693</b><br>ไม่ได้สอน<br>untaught</div>
+<div class="bar"><i style="width:45%"></i><i style="width:55%"></i></div>
+<div class="tick" style="left:20.7%"></div><div class="tl" style="left:20.7%"><b>207</b><br>สอนแล้ว<br><span lang="en">taught</span></div>
+<div class="tick th" style="left:45%"></div><div class="tl th" style="left:45%"><b>450</b><br>เกณฑ์<br><span lang="en">threshold</span></div>
+<div class="tick" style="left:69.3%"></div><div class="tl" style="left:69.3%"><b>693</b><br>ไม่ได้สอน<br><span lang="en">untaught</span></div>
 <div class="dmark" id="dmark" style="left:30%">d</div>
 </div>
-<details class="x" data-k="real"><summary>ตัวเลขจริงของเรา: ทำไมเกณฑ์ 450 / Our real numbers: why 450</summary><div class="xb">
-<p class="small" style="margin-top:6px">เส้นนี้แสดงระยะ 0 ถึง 1000 ลูกศรด้านบนคือระยะ d ของจุด "มือตอนนี้" ส่วนขีด 207 และ 693 มาจากการทดสอบจริงที่อธิบายไว้ด้านล่าง<br>The line shows distances from 0 to 1000. The arrow above it marks the d of the "hand now" point. The 207 and 693 marks come from the real test described below.</p>
-<p>เราทดสอบกับถุงมือจริงเมื่อ 12/12/2026 โดยมีผู้สวมคนเดียว เมื่อทำท่าที่สอนไว้แล้ว ระยะ d ถึงตัวอย่างที่ใกล้ที่สุดไม่เกิน 207 เมื่อทำท่าที่ไม่ได้สอน ระยะ d อย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าแม้แต่ตัวอย่างที่ใกล้ที่สุดยังห่างเกิน 450 ถุงมือจะขึ้นเครื่องหมาย "?" และไม่พูดอะไร</p>
-<p class="en">We tested the real glove on 12/12/2026 with one wearer. When the wearer made a taught gesture, d to the closest example was at most 207. When the wearer made an untaught hand shape, d was at least 693. So we put the threshold halfway between: (207 + 693) ÷ 2 = 450. If even the closest example is farther than 450, the glove shows "?" and says nothing.</p>
-<p class="small">ตัวเลข 207 และ 693 คิดจากนิ้วครบทั้ง 5 นิ้ว ส่วน d ในภาพด้านบนคิดจากแค่ 2 นิ้ว · The 207 and 693 values use all 5 fingers. The d in the chart above uses only 2.</p>
+
+<div class="panel more">
+<details class="x" data-k="what"><summary><span class="lbl">kNN คืออะไร<span class="ie" lang="en">What kNN is</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ถุงมือ VoCare มี flex sensor ที่นิ้วทั้ง 5 แต่ละนิ้วให้ตัวเลข 0 ถึง 4095 ยิ่งงอนิ้วมาก ตัวเลขยิ่งสูง เวลาสอนคำใหม่ ผู้ใช้ทำท่ามือของคำนั้น แล้วถุงมือเก็บตัวเลขไว้เป็นตัวอย่าง kNN (k-nearest neighbours) คือวิธีที่ถุงมือใช้ตัดสินว่าท่าตอนนี้คือคำอะไร ถุงมือเทียบท่ามือตอนนี้กับตัวอย่างทุกตัว แล้วเลือกตัวอย่างที่ใกล้ที่สุด ความห่างระหว่างสองท่าเรียกว่าระยะ d ยิ่ง d น้อย สองท่ายิ่งเหมือนกัน</p>
+<p class="en" lang="en">The VoCare glove has a flex sensor on each of the 5 fingers. Each finger gives a number from 0 to 4095, and the more the finger bends, the higher the number. To teach the glove a word, the user makes the hand shape for it, and the glove stores the numbers as examples. kNN (k-nearest neighbours) is how the glove decides which word a hand shape is: it compares the hand right now with every stored example and picks the closest one. How far apart two hand shapes are is called the distance d. The smaller d is, the more alike they are.</p>
 </div></details>
+<details class="x" data-k="chart"><summary><span class="lbl">วิธีอ่านกราฟ<span class="ie" lang="en">How the chart works</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>จอแสดงได้แค่ 2 มิติ ภาพด้านล่างจึงวาดแค่ 2 นิ้ว คือนิ้วที่ 1 (โป้ง) เป็นแกนนอน และนิ้วที่ 2 (ชี้) เป็นแกนตั้ง ถุงมือจริงคิดครบทั้ง 5 นิ้ว จุดสีต่าง ๆ คือตัวอย่างที่สอนไว้ คำละ 5 จุด ลองลากจุด "มือตอนนี้" (วงกลมขอบสีส้ม) ไปที่ต่าง ๆ เส้นสีส้มจะลากไปหาตัวอย่างที่ใกล้ที่สุด วงเส้นประรอบตัวอย่างนั้นมีรัศมี 450 ตัวเลข 450 นี้คือเกณฑ์ (threshold) หรือระยะไกลที่สุดที่ถุงมือยังนับว่าเป็นท่าเดียวกัน ถ้า "มือตอนนี้" อยู่ในวง ถุงมือจะพูดคำนั้น</p>
+<p class="en" lang="en">A screen can only show 2 dimensions, so the chart below uses just 2 fingers: finger 1 (thumb) across and finger 2 (index) up. The real glove uses all 5. The coloured marks are taught examples, 5 for each word. Drag the "hand now" point (the circle with the orange edge) around. The orange line goes to the closest example, and the dashed circle around that example has a radius of 450. This 450 is the threshold: the farthest a hand shape can be and still count as the same gesture. If "hand now" is inside the circle, the glove speaks that word.</p>
+</div></details>
+<details class="x" data-k="sim"><summary><span class="lbl">จุดตัวอย่างเป็นค่าสมมติ<span class="ie" lang="en">About these examples</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ตัวอย่างทั้ง 15 จุดเป็นตัวเลขสมมติเพื่อการเรียน กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยตอนกำมือที่วัดจากถุงมือจริง (รายงานโครงงาน ตาราง 4.2) แกนทั้งสองแสดงแค่ช่วง 800 ถึง 3200 จากช่วงเต็ม 0 ถึง 4095 · All 15 examples are made-up numbers for learning. The "pain" (ปวด) group is placed around the real glove's average fist reading (project report, Table 4.2). Both axes show only 800 to 3200 of the full 0 to 4095 range.</p>
+</div></details>
+<details class="x" data-k="real"><summary><span class="lbl">ตัวเลขจริงของเรา: ทำไมเกณฑ์ 450<span class="ie" lang="en">Our real numbers: why 450</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>เส้นนี้แสดงระยะ 0 ถึง 1000 ลูกศรด้านบนคือระยะ d ของจุด "มือตอนนี้" ส่วนขีด 207 และ 693 มาจากการทดสอบจริงที่อธิบายไว้ด้านล่าง</p>
+<p class="en" lang="en">The line shows distances from 0 to 1000. The arrow above it marks the d of the "hand now" point. The 207 and 693 marks come from the real test described below.</p>
+<p>เราทดสอบกับถุงมือจริงเมื่อ 12/12/2026 โดยมีผู้สวมคนเดียว เมื่อทำท่าที่สอนไว้แล้ว ระยะ d ถึงตัวอย่างที่ใกล้ที่สุดไม่เกิน 207 เมื่อทำท่าที่ไม่ได้สอน ระยะ d อย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าแม้แต่ตัวอย่างที่ใกล้ที่สุดยังห่างเกิน 450 ถุงมือจะขึ้นเครื่องหมาย "?" และไม่พูดอะไร</p>
+<p class="en" lang="en">We tested the real glove on 12/12/2026 with one wearer. When the wearer made a taught gesture, d to the closest example was at most 207. When the wearer made an untaught hand shape, d was at least 693. So we put the threshold halfway between: (207 + 693) ÷ 2 = 450. If even the closest example is farther than 450, the glove shows "?" and says nothing.</p>
+<p>ตัวเลข 207 และ 693 คิดจากนิ้วครบทั้ง 5 นิ้ว ส่วน d ในภาพด้านบนคิดจากแค่ 2 นิ้ว</p>
+<p class="en" lang="en">The 207 and 693 values use all 5 fingers. The d in the chart above uses only 2.</p>
+</div></details>
+</div>
 </section>
 
 <section id="paneCalc" class="calc" hidden>
-<p class="try">คิด d ทีละขั้น แล้วกดตรวจคำตอบ <span>/ work out d step by step, then check</span></p>
+<p class="try">คิด d ทีละขั้น แล้วกดตรวจคำตอบ<span class="ie" lang="en">Work out d step by step, then check</span></p>
 <p class="formula">d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²]</p>
-<details class="x" data-k="formula"><summary>สูตรนี้มาจากไหน / About the formula</summary><div class="xb">
-<p>ลองคิดระยะ d เองทีละขั้น ใช้เครื่องคิดเลขได้ สูตรคือ d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] โดย a คือตัวเลขของท่าใหม่ b คือตัวเลขของตัวอย่างที่สอนไว้ และเลข 1 ถึง 5 ที่ห้อยท้ายคือนิ้วที่ 1 ถึง 5 สูตรนี้คือทฤษฎีบทพีทาโกรัส แต่ใช้ผลต่าง 5 ค่าแทน 2 ค่า</p>
-<p class="en">Work out the distance d yourself, step by step. You can use a calculator. The formula is d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²], where a is the new gesture's number, b is the taught example's number, and the small 1 to 5 stand for fingers 1 to 5. It is Pythagoras' theorem with 5 differences instead of 2.</p>
-</div></details>
-<div class="presets">
-<button id="p1" aria-pressed="true">ข้อ 1: ท่า A เทียบกับ "ปวด"<br><span class="small">Question 1: gesture A vs "pain"</span></button>
-<button id="p2" aria-pressed="false">ข้อ 2: ท่า B เทียบกับ "สบายดี"<br><span class="small">Question 2: gesture B vs "fine"</span></button>
+<div class="two presets">
+<button id="p1" aria-pressed="true">ข้อ 1: ท่า A เทียบกับ "ปวด"<span class="ie" lang="en">Question 1: gesture A vs "pain"</span></button>
+<button id="p2" aria-pressed="false">ข้อ 2: ท่า B เทียบกับ "สบายดี"<span class="ie" lang="en">Question 2: gesture B vs "fine"</span></button>
 </div>
-<p class="small" id="pNote" style="margin-top:8px"></p>
+<p id="pNote"></p>
 
 <div class="step">
-<h3>ขั้น 1 และ 2: หาผลต่าง a − b แล้วยกกำลังสอง / Steps 1 and 2: find a − b, then square it</h3>
-<p class="small">เติมช่องผลต่างและยกกำลังสอง / Fill in Difference and Squared</p>
-<details class="x" data-k="fill"><summary>วิธีกรอก / How to fill it in</summary><div class="xb">
-<p class="small">ช่อง a และ b เติมไว้ให้แล้ว ให้เติมคำตอบในช่องผลต่างและช่องยกกำลังสอง ถ้าอยากลองตัวเลขของตัวเอง แก้ช่อง a และ b ได้ · The a and b boxes are filled in for you. Write your answers in the Difference and Squared boxes. To try your own numbers, change a and b.</p>
-</div></details>
+<h3>ขั้น 1 และ 2: หาผลต่าง a − b แล้วยกกำลังสอง<span class="en" lang="en">Steps 1 and 2: find a − b, then square it</span></h3>
+<p>เติมช่องผลต่างและช่องยกกำลังสอง<span class="ie" lang="en">Fill in Difference and Squared</span></p>
 <table>
-<thead><tr><th>นิ้ว<br>Finger</th><th>a (ท่าใหม่)<br>a (new)</th><th>b (ตัวอย่าง)<br>b (example)</th><th>ผลต่าง a − b<br>Difference</th><th>ยกกำลังสอง<br>Squared</th></tr></thead>
+<thead><tr><th>นิ้ว<span class="en" lang="en">Finger</span></th><th>a ท่าใหม่<span class="en" lang="en">new</span></th><th>b ตัวอย่าง<span class="en" lang="en">example</span></th><th>ผลต่าง a − b<span class="en" lang="en">Difference</span></th><th>ยกกำลังสอง<span class="en" lang="en">Squared</span></th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<div class="row" style="margin-top:8px"><button id="chk12">ตรวจคำตอบ / Check</button><button id="ans12">ดูเฉลย / Show answer</button></div>
+<div class="row" style="margin-top:10px"><button id="chk12">ตรวจคำตอบ<span class="ie" lang="en">Check</span></button><button id="ans12">ดูเฉลย<span class="ie" lang="en">Show answer</span></button></div>
 <div class="fb" id="fb12" aria-live="polite"></div>
 </div>
 
 <div class="step">
-<h3>ขั้น 3: บวกผลยกกำลังสองทั้ง 5 ค่า / Step 3: add up the 5 squared numbers</h3>
-<div class="row"><input id="sum" inputmode="numeric" aria-label="ผลรวม / Sum"><button id="chk3">ตรวจคำตอบ / Check</button><button id="ans3">ดูเฉลย / Show answer</button></div>
+<h3>ขั้น 3: บวกผลยกกำลังสองทั้ง 5 ค่า<span class="en" lang="en">Step 3: add up the 5 squared numbers</span></h3>
+<div class="row"><input id="sum" inputmode="numeric" aria-label="ผลรวม, sum"><button id="chk3">ตรวจคำตอบ<span class="ie" lang="en">Check</span></button><button id="ans3">ดูเฉลย<span class="ie" lang="en">Show answer</span></button></div>
 <div class="fb" id="fb3" aria-live="polite"></div>
 </div>
 
 <div class="step">
-<h3>ขั้น 4: ถอดรากที่สองของผลรวม แล้วปัดเป็นจำนวนเต็ม ได้เป็น d / Step 4: take the square root of the sum and round it to a whole number. That is d.</h3>
-<div class="row"><input id="root" inputmode="numeric" aria-label="ระยะ d / Distance d"><button id="chk4">ตรวจคำตอบ / Check</button><button id="ans4">ดูเฉลย / Show answer</button></div>
+<h3>ขั้น 4: ถอดรากที่สองของผลรวม แล้วปัดเป็นจำนวนเต็ม ได้เป็น d<span class="en" lang="en">Step 4: take the square root of the sum and round it to a whole number. That is d.</span></h3>
+<div class="row"><input id="root" inputmode="numeric" aria-label="ระยะ d, distance d"><button id="chk4">ตรวจคำตอบ<span class="ie" lang="en">Check</span></button><button id="ans4">ดูเฉลย<span class="ie" lang="en">Show answer</span></button></div>
 <div class="fb" id="fb4" aria-live="polite"></div>
 <div id="calcCard" class="card" hidden aria-live="polite"></div>
 </div>
-</section>
 
-<footer>
-VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์ · not a sign-language translator, not a medical device
-<details class="x" data-k="about"><summary>เกี่ยวกับหน้านี้ / About this page</summary><div class="xb">
-หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขที่บอกว่าเป็นค่าจริงมาจากรายงานโครงงาน (paper) และไฟล์ตั้งค่าในโค้ดของถุงมือ (config.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
-This page is a simulation for learning. The numbers marked as real come from the project report (paper) and the glove's settings file (config.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+<div class="panel more">
+<details class="x" data-k="formula"><summary><span class="lbl">สูตรนี้มาจากไหน<span class="ie" lang="en">About the formula</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ลองคิดระยะ d เองทีละขั้น ใช้เครื่องคิดเลขได้ สูตรคือ d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] โดย a คือตัวเลขของท่าใหม่ b คือตัวเลขของตัวอย่างที่สอนไว้ และเลข 1 ถึง 5 ที่ห้อยท้ายคือนิ้วที่ 1 ถึง 5 สูตรนี้คือทฤษฎีบทพีทาโกรัส แต่ใช้ผลต่าง 5 ค่าแทน 2 ค่า</p>
+<p class="en" lang="en">Work out the distance d yourself, step by step. You can use a calculator. The formula is d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²], where a is the new gesture's number, b is the taught example's number, and the small 1 to 5 stand for fingers 1 to 5. It is Pythagoras' theorem with 5 differences instead of 2.</p>
 </div></details>
-</footer>
+<details class="x" data-k="fill"><summary><span class="lbl">วิธีกรอก<span class="ie" lang="en">How to fill it in</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ช่อง a และ b เติมไว้ให้แล้ว ให้เติมคำตอบในช่องผลต่างและช่องยกกำลังสอง ถ้าอยากลองตัวเลขของตัวเอง แก้ช่อง a และ b ได้</p>
+<p class="en" lang="en">The a and b boxes are filled in for you. Write your answers in the Difference and Squared boxes. To try your own numbers, change a and b.</p>
+</div></details>
+</div>
+</section>
 </main>
+
+<footer class="pgfoot"><div class="wrap">
+<nav class="pn" aria-label="หน้าลองเล่นอื่น">
+  <a href="./" rel="prev"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span><small>ก่อนหน้า<span class="ie" lang="en">Previous</span></small>ศูนย์ซ้อม<span class="ie" lang="en">Practice hub</span></span></a>
+  <a href="imu.html" rel="next"><span><small>ถัดไป<span class="ie" lang="en">Next</span></small>IMU<span class="ie" lang="en">Playground 2</span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+</nav>
+<p class="disc">VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์<span class="ie" lang="en">Not a sign-language translator, not a medical device</span></p>
+<details class="x" data-k="about"><summary><span class="lbl">เกี่ยวกับหน้านี้<span class="ie" lang="en">About this page</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขที่บอกว่าเป็นค่าจริงมาจากรายงานโครงงาน (paper) และไฟล์ตั้งค่าในโค้ดของถุงมือ (config.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์</p>
+<p class="en" lang="en">This page is a simulation for learning. The numbers marked as real come from the project report (paper) and the glove's settings file (config.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.</p>
+</div></details>
+</div></footer>
 
 <script>
 {
 const NS = "http://www.w3.org/2000/svg";
 const MAXD = 450;
+// Thai first, English on its own small line. Text with " · " between them is split here.
+const THAI_RE = /[฀-๿]/;
+function biSet(el, s) {
+  const segs = String(s).split(' · ');
+  const th = segs.filter((x) => THAI_RE.test(x)).join(' · '), en = segs.filter((x) => x && !THAI_RE.test(x)).join(' ');
+  el.textContent = th;
+  if (en) { const e = document.createElement('span'); e.className = 'en'; e.lang = 'en'; e.textContent = en; el.append(e); }
+}
+
 const LO = 800, HI = 3200, X0 = 64, X1 = 392, Y0 = 8, Y1 = 354;
 const sx = v => X0 + (v - LO) / (HI - LO) * (X1 - X0);
 const sy = v => Y1 - (v - LO) / (HI - LO) * (Y1 - Y0);
@@ -211,9 +303,9 @@ for (let v = 1000; v <= 3000; v += 500) {
   el("text", { x: X0 - 4, y: sy(v) + 4, "font-size": 12, "text-anchor": "end", fill: "#4a5268" }).textContent = v;
 }
 el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: "none", stroke: "#b9b3a5" });
-el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A" }).textContent = "นิ้วที่ 1 (โป้ง) / Finger 1 (thumb)";
+el("text", { x: (X0 + X1) / 2, y: 396, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A" }).innerHTML = 'นิ้วที่ 1 (โป้ง) <tspan class="tsub" lang="en">finger 1, thumb</tspan>';
 const yl = el("text", { x: 12, y: (Y0 + Y1) / 2, "font-size": 13, "text-anchor": "middle", fill: "#1E2A4A", transform: `rotate(-90 12 ${(Y0 + Y1) / 2})` });
-yl.textContent = "นิ้วที่ 2 (ชี้) / Finger 2 (index)";
+yl.innerHTML = 'นิ้วที่ 2 (ชี้) <tspan class="tsub" lang="en">finger 2, index</tspan>';
 
 const groupLabels = [];   // ป้ายชื่อคำของแต่ละกลุ่ม ใช้ตรวจว่าป้าย d ไม่ไปทับ
 const circ = el("circle", { r: MAXD / (HI - LO) * (X1 - X0), fill: "rgba(31,110,74,0.07)", stroke: "#1F6E4A", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
@@ -229,17 +321,20 @@ for (const g of WORDS) {
     else el("path", { d: `M${x} ${y - 6.5}L${x + 6.5} ${y + 5}L${x - 6.5} ${y + 5}Z`, fill: g.col });
   }
   const gl = el("text", { x: sx(g.lab[0]), y: sy(g.lab[1]), "font-size": 15, "font-weight": 700, "text-anchor": "middle", fill: g.col });
-  gl.textContent = `${g.w} / ${g.en}`;
+  gl.innerHTML = `${g.w} <tspan class="tsub" lang="en">${g.en}</tspan>`;
   groupLabels.push(gl);
 }
 const circleNote = el("text", { x: sx(2400), y: sy(2050), "font-size": 12, "text-anchor": "middle", fill: "#5A6270" });
-circleNote.textContent = "วง = เกณฑ์ 450 / circle = 450 limit";
+circleNote.remove();   // the legend under the chart says this, so the chart keeps room for the moving labels
 
 // hand point
-const hg = el("g", { tabindex: 0, role: "slider", "aria-label": "มือตอนนี้ / Hand now", style: "cursor:grab" });
+const hg = el("g", { tabindex: 0, role: "slider", "aria-label": "มือตอนนี้, hand now", style: "cursor:grab" });
+el("circle", { r: 30, fill: "transparent", class: "hit" }, hg);   // 44 px finger target, same look
+el("circle", { r: 27, fill: "none", stroke: "#C85A32", "stroke-width": 3, class: "ring" }, hg);   // keyboard focus ring
 el("circle", { r: 22, fill: "rgba(200,90,50,0.15)" }, hg);
 const hdot = el("circle", { r: 11, fill: "#fff", stroke: "#C85A32", "stroke-width": 4 }, hg);
 const hlab = el("text", { "font-size": 13, "font-weight": 700, fill: "#1E2A4A", "paint-order": "stroke", stroke: "#fff", "stroke-width": 4 });
+hlab.textContent = "มือตอนนี้";
 
 const dist = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0));
 const $ = id => document.getElementById(id);
@@ -252,12 +347,15 @@ function nearest(h) {
 
 function cardHTML(ok, word, en, d) {
   return ok
-    ? `<div class="big">${word}</div><div><b>จำท่าได้ / Recognised</b><br>d = ${d} ≤ 450 ถุงมือจะพูดคำนี้ · The glove speaks this word.</div>`
-    : `<div class="big">?</div><div><b>ไม่พูด ไม่เดา / Stays silent</b><br>d = ${d} &gt; 450 ท่านี้ไม่ใกล้ท่าที่สอนไว้ท่าไหนเลย ถุงมือจึงไม่เดาคำ · Not close enough to any taught gesture, so the glove does not guess.</div>`;
+    ? `<div class="big">${word}</div><div><b>จำท่าได้</b><span class="ie" lang="en">Recognised</span><br>d = ${d} ≤ 450 ถุงมือจะพูดคำนี้<span class="en" lang="en">The glove speaks this word.</span></div>`
+    : `<div class="big">?</div><div><b>ไม่พูด ไม่เดา</b><span class="ie" lang="en">Stays silent</span><br>d = ${d} &gt; 450 ท่านี้ไม่ใกล้ท่าที่สอนไว้ท่าไหนเลย ถุงมือจึงไม่เดาคำ<span class="en" lang="en">Not close enough to any taught gesture, so the glove does not guess.</span></div>`;
 }
 
 // ป้าย "มือตอนนี้" และป้าย d ต้องไม่ทับกัน ไม่ทับวงกลมมือ และไม่ทับป้ายชื่อคำ
-function boxOf(e) { const b = e.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }
+function boxOf(e) { const b = e.getBBox();
+  // the y-axis title is turned 90°: use its real (turned) box, not the flat one
+  if (e.getAttribute("transform")) { const cx = b.x + b.width / 2, cy = b.y + b.height / 2; return { x: cx - b.height / 2, y: cy - b.width / 2, w: b.height, h: b.width }; }
+  return { x: b.x, y: b.y, w: b.width, h: b.height }; }
 function overlap(A, B) { return A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h; }
 function clashes(e, boxes) { const A = boxOf(e); return boxes.some(B => overlap(A, B)); }
 function placeLabels(hx, hy, ex, ey) {
@@ -290,7 +388,7 @@ function placeLabels(hx, hy, ex, ey) {
   const px = -(ey - hy) / len, py = (ex - hx) / len;
   dlab.setAttribute("text-anchor", "middle");
   let placed = false;
-  for (const f of [0.5, 0.3, 0.7]) {            // จุดบนเส้น: กลางเส้นก่อน แล้วค่อยใกล้ปลาย
+  for (const f of [0.5, 0.3, 0.7, 0.15, 0.85]) {            // จุดบนเส้น: กลางเส้นก่อน แล้วค่อยใกล้ปลาย
     const mx = hx + (ex - hx) * f, my = hy + (ey - hy) * f;
     for (const k of [18, -18, 30, -30, 44, -44, 60, -60, 80, -80, 100, -100]) {
       dlab.setAttribute("x", mx + px * k); dlab.setAttribute("y", my + py * k + 5);
@@ -298,11 +396,17 @@ function placeLabels(hx, hy, ex, ey) {
     }
     if (placed) break;
   }
-  if (!placed) {                                 // ที่แน่นมาก: วางใต้วงกลมมือ
-    for (const dy of [56, -48, 72]) {
-      dlab.setAttribute("x", hx); dlab.setAttribute("y", hy + dy);
-      if (!clashes(dlab, others)) break;
+  if (!placed) {                                 // ที่แน่นมาก: ลองรอบวงกลมมือและรอบตัวอย่าง เลือกที่ไม่ทับข้อความ
+    let bestD = null;
+    for (const [cx, cy] of [[hx, hy], [ex, ey]]) for (const r of [40, 56, 72, 90]) for (let a = 0; a < 360; a += 30) {
+      const x = cx + r * Math.cos(a * Math.PI / 180), y = cy + r * Math.sin(a * Math.PI / 180) + 5;
+      if (x < 70 || x > 386 || y < 22 || y > 350) continue;
+      dlab.setAttribute("x", x); dlab.setAttribute("y", y);
+      const A = boxOf(dlab), n = others.filter(B => overlap(A, B)).length + 5 * textBoxes.concat([boxOf(hlab)]).filter(B => overlap(A, B)).length;
+      if (!bestD || n < bestD.n) bestD = { x, y, n };
+      if (n === 0) break;
     }
+    dlab.setAttribute("x", bestD.x); dlab.setAttribute("y", bestD.y);
   }
   svg.appendChild(hlab); svg.appendChild(dlab);   // ให้ป้ายอยู่บนสุด ไม่ถูกวงกลมบัง
 }
@@ -312,18 +416,18 @@ function draw() {
   const hx = sx(hand[0]), hy = sy(hand[1]), ex = sx(n.p[0]), ey = sy(n.p[1]);
   hg.setAttribute("transform", `translate(${hx} ${hy})`);
   hg.setAttribute("aria-valuetext", `${hand[0]}, ${hand[1]}`);
-  hlab.textContent = "มือตอนนี้ / Hand now";
   circ.setAttribute("cx", ex); circ.setAttribute("cy", ey);
   circ.setAttribute("stroke", ok ? "#1F6E4A" : "#5A6270");
   circ.setAttribute("fill", ok ? "rgba(31,110,74,0.07)" : "rgba(90,98,112,0.06)");
   link.setAttribute("x1", hx); link.setAttribute("y1", hy); link.setAttribute("x2", ex); link.setAttribute("y2", ey);
   dlab.textContent = `d = ${d}`;
   placeLabels(hx, hy, ex, ey);
-  $("outWord").textContent = n.g.w + " / " + n.g.en;
+  $("outWord").innerHTML = `${n.g.w}<span class="en" lang="en">${n.g.en}</span>`;
   $("outD").textContent = d;
   $("outD").dataset.raw = n.d;
   const dx = hand[0] - n.p[0], dy = hand[1] - n.p[1];
-  $("outF").textContent = `d = √(${dx}² + ${dy}²) = √(${(dx * dx).toLocaleString("en-US")} + ${(dy * dy).toLocaleString("en-US")}) = ${d}`;
+  const sq = (v) => v < 0 ? `(−${-v})²` : `${v}²`;
+  $("outF").textContent = `d = √(${sq(dx)} + ${sq(dy)}) = √(${(dx * dx).toLocaleString("en-US")} + ${(dy * dy).toLocaleString("en-US")}) = ${d}`;
   const c = $("outCard");
   c.className = "card " + (ok ? "ok" : "q");
   c.dataset.state = ok ? "recognised" : "unknown";
@@ -368,7 +472,7 @@ const PRE = {
 };
 let cur = "p1";
 const rows = $("rows");
-rows.innerHTML = FING.map((f, i) => `<tr><td>${f[0]}<br><span class="small">${f[1]}</span></td>
+rows.innerHTML = FING.map((f, i) => `<tr><td>${f[0]}<span class="en" lang="en">${f[1]}</span></td>
 <td><input id="a${i}" class="fixed" inputmode="numeric" aria-label="a ${f[1]}"></td>
 <td><input id="b${i}" class="fixed" inputmode="numeric" aria-label="b ${f[1]}"></td>
 <td><input id="d${i}" inputmode="numeric" aria-label="difference ${f[1]}"></td>
@@ -392,7 +496,7 @@ function load(p) {
   cur = p;
   for (const k of ["p1", "p2"]) $(k).setAttribute("aria-pressed", k === p);
   PRE[p].a.forEach((v, i) => { $("a" + i).value = v; $("b" + i).value = PRE[p].b[i]; });
-  $("pNote").textContent = PRE[p].note;
+  biSet($("pNote"), PRE[p].note);
   resetAnswers();
 }
 $("p1").onclick = () => load("p1");
@@ -400,7 +504,7 @@ $("p2").onclick = () => load("p2");
 for (let i = 0; i < 5; i++) for (const k of ["a", "b"]) $(k + i).addEventListener("input", resetAnswers);
 
 function mark(input, good) { input.className = good ? "good" : "bad"; return good; }
-function say(id, good, okText, badText) { const f = $(id); f.className = "fb " + (good ? "g" : "b"); f.textContent = good ? okText : badText; }
+function say(id, good, okText, badText) { const f = $(id); f.className = "fb " + (good ? "g" : "b"); biSet(f, good ? okText : badText); }
 
 $("chk12").onclick = () => {
   const d = diffs(), s = squares(); let all = true;
@@ -433,8 +537,8 @@ load("p1");
 <script>
 // show/hide rows remember open or closed on this device
 (() => { const K = 'vocare-knn:v1:open'; let s = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
-  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k]) d.open = true;
-    d.addEventListener('toggle', () => { if (d.open) s[d.dataset.k] = 1; else delete s[d.dataset.k]; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
+  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k] !== undefined) d.open = !!s[d.dataset.k];
+    d.addEventListener('toggle', () => { s[d.dataset.k] = d.open ? 1 : 0; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
 </script>
 </body>
 </html>

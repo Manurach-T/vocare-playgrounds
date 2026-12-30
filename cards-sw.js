@@ -3,9 +3,10 @@
 // Strategy: answer from the cache at once, then refresh the cache from the network in the background.
 // v2: player picker and per-player progress, brand webfonts in fonts/.
 // v3: footer links to the new hub (index.html); stays in step with the hub's player choice.
-const CACHE = 'vocare-cards-v3';
+// v4: shared site.css, hub link on every screen, the round in progress survives a reload.
+const CACHE = 'vocare-cards-v4';
 const FILES = [
-  'cards.html', 'cards-data.js', 'cards-manifest.json',
+  'cards.html', 'cards-data.js', 'cards-manifest.json', 'site.css',
   'cards-icon.svg', 'cards-icon-180.png', 'cards-icon-192.png', 'cards-icon-512.png',
   'fonts/ibm-plex-sans-thai-400-thai.woff2', 'fonts/ibm-plex-sans-thai-400-latin.woff2',
   'fonts/ibm-plex-sans-thai-600-thai.woff2', 'fonts/ibm-plex-sans-thai-600-latin.woff2',

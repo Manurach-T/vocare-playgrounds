@@ -3,144 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VoCare IMU playground</title>
 <meta name="claude:search" content="An interactive learning page about measuring hand tilt from gravity. It reads the phone's motion sensor, draws an arrow for the pull of gravity, shows the tilt angle, and compares the current pose with two saved poses, &quot;you&quot; and &quot;me&quot;, using a 35 degree limit. On computers without a sensor, sliders stand in for it. Thai and English text, cream and navy colours.">
+<meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="cards-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light;--bg:#F8F6F1;--ink:#1E2A4A;--acc:#C85A32;--pine:#1F6E4A;--slate:#5A6270;--line:#d9d4c8;--soft:#EEEAE0;--card:#fff}
-*{box-sizing:border-box;min-width:0}
-html,body{background:var(--bg);color:var(--ink)}
-body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Thonburi","Leelawadee UI",sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
-h1{font-size:30px;line-height:1.1;margin:6px 0 4px}
-h2{font-size:21px;line-height:1.2;margin:28px 0 8px}
-p{margin:0 0 10px}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
-.badge{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:14px}
-.warn{border:2px solid var(--acc);border-radius:12px;padding:8px 12px;margin:12px 0;font-size:15px;background:#fff}
-.en{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}
-.small{font-size:13px;color:#4a5268}
-button{font:inherit;font-size:15px;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
-button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;width:100%;font-size:17px}
-button[aria-pressed=true]{background:var(--ink);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.status{font-size:14px;margin:6px 0 0;min-height:1.4em}
-.pic{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:6px;margin-top:12px}
-svg{display:block;width:100%;height:auto}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
-.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.num b{display:block;font-size:27px;line-height:1.15}
-.num span{font-size:13px;display:block}
-.card{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:center}
-.card .big{font-size:30px;font-weight:700;line-height:1.05;flex:none}
-.card.ok{background:var(--pine);color:#fff;border:2px solid var(--pine)}
-.card.q{background:#fff;color:var(--slate);border:2.5px dashed var(--slate)}
-.save{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sliders{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0}
-.sliders label{display:block;font-weight:600;margin-top:6px}
-input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
-.yaw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
-footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
-
-/* show/hide rows: one short label, the long text inside (state kept per page in localStorage) */
-h1{font-size:25px;line-height:1.15}
-h1 span{font-size:16px!important;font-weight:500;display:block;margin-top:4px}
-details.x{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent;border-radius:12px}
+/* playground layout on the shared tokens */
+.pg main{padding-top:16px;padding-bottom:8px}
+.pgno{font-size:14px;color:var(--slate);text-align:right;line-height:1.25}
+.pgno .en{font-size:12px}
+.brand svg.back{width:20px;height:20px;margin-left:-6px;margin-right:-6px;color:var(--slate)}
+.badge{display:inline-flex;align-items:center;min-height:30px;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--mist);color:var(--head)}
+.pg h1{font:700 26px/1.2 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:10px 0 0}
+.pg h1 .en{font-size:16px;font-weight:500;letter-spacing:0;margin-top:4px}
+.pg h2{font:700 20px/1.3 var(--head-font);letter-spacing:-.01em;color:var(--head);margin:28px 0 10px}
+.pg h2 .en{font-size:14px;font-weight:500;margin-top:2px}
+.pg h3{font-size:17px;line-height:1.4;font-weight:600;color:var(--head);margin:0 0 8px}
+.pg h3 .en{font-size:14px;font-weight:400;margin-top:2px}
+.pg p{margin:0 0 10px;font-size:16px;line-height:1.6}
+.pg p.en{font-size:15px;margin-top:-6px}
+.pg .try{display:block;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:12px 16px;margin:16px 0 12px;font-weight:600;color:var(--head);line-height:1.45}
+.pg .try .ie{display:block;margin:2px 0 0;font-weight:400}
+.stage{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:4px;touch-action:none}
+.stage svg{display:block;width:100%;height:auto}
+.pg .legend{font-size:15px;line-height:1.5;color:var(--slate);margin:8px 2px 0}
+.legend b{color:var(--ink);font-weight:600}
+.pg .legend .ie{display:block;margin:2px 0 0}
+.nums{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px;margin:12px 0}
+.num{display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);padding:10px 12px;min-height:92px}
+.num span{font-size:15px;font-weight:600;color:var(--head);line-height:1.3}
+.num span .en{font-size:12px;font-weight:400;margin-top:1px}
+.num b{display:block;font:800 26px/1.1 var(--head-font);letter-spacing:-.02em;color:var(--head);font-variant-numeric:tabular-nums}
+@media (max-width:400px){.nums.wide{--cols:1}.nums.wide .num{flex-direction:row;align-items:center;min-height:64px}}
+.card{border-radius:var(--r-m);padding:14px 16px;margin:12px 0;display:flex;gap:14px;align-items:center;font-size:16px;line-height:1.5}
+.card .big{font:700 32px/1.05 var(--body-font);flex:none}
+.card.ok{background:var(--pine);color:var(--on-pine)}
+.card.ok .ie,.card.ok .en{color:var(--on-pine-2)}
+.card.q{background:var(--mist);color:var(--ink);border:2px dashed var(--slate)}
+.formula{display:block;font-size:15px;line-height:1.5;background:var(--surface);border-radius:var(--r-s);box-shadow:var(--shadow);padding:10px 14px;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);margin:8px 0;min-height:44px}
+.btn,.pg button{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;min-height:48px;border-radius:999px;border:1.5px solid var(--head);background:var(--surface);color:var(--head);padding:6px 16px;font-size:15px;font-weight:600;line-height:1.35;text-align:center}
+.pg button .ie,.pg button .en{display:block;margin:0;font-size:12px;font-weight:400;color:inherit}
+.pg button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
+.pg button:disabled{border-color:var(--stone);color:var(--slate);background:var(--mist)}
+.pg button.main{width:100%;min-height:56px;background:var(--acc-deep);border-color:var(--acc-deep);color:#fff;font-size:17px}
+.pg button.main .ie{color:var(--on-acc-2);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pg .status{font-size:15px;line-height:1.5;margin:8px 2px 0;min-height:1.5em}
+.status .ie{display:block;margin:2px 0 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc-deep);margin:0}
+/* learn-more panel: one list of show/hide rows */
+.more{margin:20px 0 0;padding:4px 8px}
+.more details.x>summary{padding-left:8px;padding-right:8px}
+.more details.x>.xb{padding-left:8px;padding-right:8px}
+.more>details.x+details.x{border-top:1px solid var(--line)}
+details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:16px;font-weight:600;color:var(--head);line-height:1.35}
 details.x>summary::-webkit-details-marker{display:none}
-details.x>summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
-details.x[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-details.x>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-details.x>.xb{padding:2px 14px 6px}
-details.x .en{margin-top:0}
-.try{font-weight:600;font-size:16px;margin:10px 0 8px}
-.try span{font-weight:400;font-size:14px;color:#4a5268}
-footer details.x{background:none}
-@media (prefers-reduced-motion:reduce){details.x>summary::after{transition:none}}
+details.x>summary .lbl{flex:1}
+details.x>summary .ie{display:block;margin:1px 0 0}
+details.x>summary>svg.i{width:18px;height:18px;color:var(--slate);transition:transform .3s var(--ease)}
+details.x[open]>summary>svg.i{transform:rotate(180deg)}
+details.x>summary:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+details.x>.xb{padding:0 16px 12px}
+/* drawings: colours come from the tokens, so they follow dark mode */
+.stage text{font-family:var(--body-font)}
+.stage [fill="#1E2A4A"]{fill:var(--head)}
+.stage [stroke="#1E2A4A"]{stroke:var(--head)}
+.stage [fill="#5A6270"],.stage [fill="#4a5268"]{fill:var(--slate)}
+.stage [stroke="#5A6270"]{stroke:var(--slate)}
+.stage [fill="#fff"],.stage [fill="#FFFFFF"]{fill:var(--surface)}
+.stage [stroke="#fff"]{stroke:var(--surface)}
+.stage [fill="#F8F6F1"]{fill:var(--bg)}
+.stage [stroke="#ece7dc"]{stroke:var(--plot-grid)}
+.stage [stroke="#b9b3a5"],.stage [stroke="#d9d4c8"]{stroke:var(--plot-frame)}
+.stage [stroke="#1F6E4A"]{stroke:var(--pine-bar)}
+.stage [fill="#7A5C2E"]{fill:var(--word-help)}
+.stage [fill="#e9d9c6"]{fill:var(--skin)}
+.stage text[fill="#C85A32"]{fill:var(--acc-text)}
+.stage .tsub{fill:var(--slate);font-weight:400}
+/* footer */
+.pgfoot{border-top:1px solid var(--line);margin-top:32px;padding:12px 0 calc(20px + env(safe-area-inset-bottom))}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pn a{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 12px;background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);text-decoration:none;color:var(--head);font-weight:600;line-height:1.3}
+.pn a[rel=next]{justify-content:flex-end;text-align:right}
+.pn a svg.i{width:20px;height:20px;color:var(--slate)}
+.pn small{display:block;font-size:13px;font-weight:400;color:var(--slate)}
+.pn small .ie{font-size:12px}
+.pn .ie{display:block;margin:0;font-size:12px}
+.disc{font-size:14px!important;color:var(--slate);margin:0 0 4px!important}
+.pgfoot details.x{background:none}
+.pgfoot details.x>summary{padding-left:0;padding-right:0}
+.pgfoot details.x>.xb{padding:0 0 8px}
+
+/* IMU */
+#pic text{font-size:16px}
+.pg .yaw{font-size:15px;line-height:1.5;margin:0 2px}
+.yaw .en{font-size:13px}
+.nums.ang .num b{font-size:28px}
+.try3{margin:0;padding:0;list-style:none;counter-reset:t}
+.try3 li{counter-increment:t;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 16px;font-size:16px;line-height:1.55}
+.try3 li+li{border-top:1px solid var(--line)}
+.try3 li::before{content:counter(t);display:grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--mist);color:var(--head);font:700 14px/1 var(--head-font)}
+.sl{padding:12px 16px}
+.sl label{display:block;font-weight:600;color:var(--head);margin-top:6px;font-size:15px}
+.sl label .ie{display:block;margin:0}
+.confirm{border:2px solid var(--acc-deep);background:var(--surface);border-radius:var(--r-m);padding:12px 14px;margin-top:8px}
+.confirm p{margin:0 0 10px;font-weight:600}
+.confirm .yes{background:var(--acc-deep);border-color:var(--acc-deep);color:#fff}
+.confirm .yes .ie{color:var(--on-acc-2)}
+
 </style>
 </head>
-<body>
-<main>
-<div class="top"><span>VoCare · หน้าลองเล่น 2 จาก 3 / Playground 2 of 3</span><span class="badge">จำลอง / simulation</span></div>
-<h1>มือเอียงแค่ไหน ดูได้จากแรงโน้มถ่วง<br><span style="font-size:22px">How tilted is the hand? Gravity tells us</span></h1>
-<p class="try">เอียงมือถือ แล้วดูมุมเอียงกับท่า "คุณ" และ "ฉัน" <span>/ tilt the phone and watch the angle to "you" and "me"</span></p>
+<body class="pg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 90 80"><rect x="10" y="29" width="10" height="22" rx="5" fill="currentColor"/><rect x="25" y="18" width="10" height="44" rx="5" fill="currentColor"/><rect x="40" y="10" width="10" height="60" rx="5" fill="currentColor"/><rect x="55" y="18" width="10" height="44" rx="5" fill="#C85A32"/><rect x="70" y="30" width="10" height="20" rx="5" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+</svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg class="i back" aria-hidden="true"><use href="#i-back"/></svg><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>ศูนย์ซ้อม</b><span class="en" lang="en">Practice hub</span></span></a>
+  <span class="pgno">หน้าลองเล่น 2 จาก 3<span class="en" lang="en">Playground 2 of 3</span></span>
+</div></header>
 
-<button class="main" id="start">กดเพื่อใช้เซนเซอร์ของมือถือ / Use my phone's motion sensor</button>
-<p class="status" id="status">ถ้าเปิดบนคอมพิวเตอร์ ให้ใช้แถบเลื่อนด้านล่างแทน · On a computer, use the sliders further down instead.</p>
-<details class="x" data-k="sensor"><summary>เซนเซอร์ไม่ทำงาน? / Sensor not working?</summary><div class="xb">
-<p class="small">บนมือถือ ให้เปิดหน้านี้ใน Safari หรือ Chrome ถ้าเปิดในแอป Claude หน้าเว็บจะอ่านเซนเซอร์ไม่ได้ · On a phone, open this page in Safari or Chrome. Inside the Claude app, the page cannot read the sensor.</p>
-</div></details>
+<main class="wrap">
+<span class="badge">จำลอง<span class="ie" lang="en">Simulation</span></span>
+<h1>มือเอียงแค่ไหน ดูได้จากแรงโน้มถ่วง<span class="en" lang="en">How tilted is the hand? Gravity tells us</span></h1>
+<p class="try">เอียงมือถือ แล้วดูมุมเอียงกับท่า "คุณ" และ "ฉัน"<span class="ie" lang="en">Tilt the phone and watch the angle to "you" and "me"</span></p>
 
-<div class="pic"><svg id="pic" viewBox="0 0 400 350" role="img" aria-label="มือถือกับลูกศรแรงโน้มถ่วง / Phone and gravity arrow"></svg></div>
+<button class="main" id="start">กดเพื่อใช้เซนเซอร์ของมือถือ<span class="ie" lang="en">Use my phone's motion sensor</span></button>
+<p class="status" id="status" aria-live="polite">ถ้าเปิดบนคอมพิวเตอร์ ให้ใช้แถบเลื่อนด้านล่างแทน<span class="ie" lang="en">On a computer, use the sliders further down instead.</span></p>
 
-<div class="nums">
-<div class="num"><span>มุมเอียงจากแนวราบ / Tilt from flat</span><b id="tilt">–</b></div>
-<div class="num"><span>มุมห่างจากท่า "คุณ" / Angle to "you"</span><b id="toYou">–</b></div>
-<div class="num"><span>มุมห่างจากท่า "ฉัน" / Angle to "me"</span><b id="toMe">–</b></div>
+<div class="stage" style="margin-top:12px"><svg id="pic" viewBox="0 0 400 310" role="img" aria-label="มือถือกับลูกศรแรงโน้มถ่วง, phone and gravity arrow"></svg></div>
+<p class="legend"><b>ลูกศรส้ม = ทิศแรงโน้มถ่วง</b> · วงนอก = ทิศเข็มทิศ ไม่ได้ใช้<span class="ie" lang="en">Orange arrow: the pull of gravity. Outer ring: compass, not used.</span></p>
+
+<div class="nums ang">
+<div class="num"><span>มุมเอียง<span class="en" lang="en">Tilt from flat</span></span><b id="tilt">–</b></div>
+<div class="num"><span>ห่างจาก "คุณ"<span class="en" lang="en">Angle to "you"</span></span><b id="toYou">–</b></div>
+<div class="num"><span>ห่างจาก "ฉัน"<span class="en" lang="en">Angle to "me"</span></span><b id="toMe">–</b></div>
 </div>
 <div id="card" class="card" aria-live="polite"></div>
-<div class="yaw" id="yaw">หันซ้ายขวา (yaw): – · Turning left or right (yaw): –</div>
-<p class="small" style="margin-top:8px">ยังไม่ได้วัดความแม่นยำของคำที่ใช้มุมเอียง / Tilt accuracy not measured yet</p>
-<details class="x" data-k="pic"><summary>วิธีอ่านภาพ / How to read the picture</summary><div class="xb">
-<p class="small" style="margin-top:6px">ภาพคือมือถือมองจากด้านบน ลูกศรสีส้มชี้ไปทางที่แรงโน้มถ่วงดึง เมื่อมองบนหน้าจอ ถ้ามือถือวางราบ แรงโน้มถ่วงจะดึงทะลุจอลงไปตรง ๆ จึงเห็นเป็นวงกลมมีกากบาทแทนลูกศร วงนอกที่มีตัวอักษร N E S W คือทิศเข็มทิศ ซึ่งไม่ได้ใช้คิดมุมเอียง · The picture shows the phone from above. The orange arrow points the way gravity pulls, as seen on the screen. When the phone lies flat, gravity pulls straight through the screen, so you see a circle with a cross instead of an arrow. The outer ring with N, E, S and W is the compass direction, which is not used to work out tilt.</p>
-</div></details>
-<details class="x" data-k="what"><summary>IMU คืออะไร / What an IMU is</summary><div class="xb">
-<p>IMU คือเซนเซอร์ที่วัดการเอียงและการหมุน ถุงมือ VoCare มี IMU ติดอยู่ที่หลังมือ และมือถือก็มีเซนเซอร์แบบเดียวกันอยู่ข้างใน หน้านี้ใช้เซนเซอร์ของมือถือให้ลองดูว่าการวัดมุมเอียงทำงานอย่างไร หน้านี้มีท่าตัวอย่าง 2 ท่า คือ "คุณ" (มือแบนขนานพื้น ชี้ไปข้างหน้า) กับ "ฉัน" (ชี้เข้าหาตัว มือจึงเอียงขึ้น) ถ้ามุมเอียงตอนนี้ห่างจากท่าไหนไม่เกิน 35° หน้านี้จะบอกว่าตรงกับท่านั้น</p>
-<p class="en">An IMU (inertial measurement unit) is a sensor that measures tilt and turning. The VoCare glove has one on the back of the hand, and your phone has the same kind of sensor inside. This page uses your phone's sensor to show how tilt is measured. There are two example poses: "you" (คุณ: hand level, pointing forward) and "me" (ฉัน: pointing at yourself, so the hand tilts up). If the current tilt is within 35° of a pose, the page shows that pose as a match.</p>
-</div></details>
-<details class="x" data-k="limit"><summary>ข้อจำกัด / The limit</summary><div class="xb">
-<div class="warn">เราเพิ่ม IMU ให้ถุงมือหลังจากส่งรายงานโครงงาน (paper) ไปแล้ว จึงยังไม่ได้วัดว่าถุงมือจำคำที่ต้องใช้มุมเอียงได้แม่นยำแค่ไหน<br>We added the IMU to the glove after submitting the project report (paper), so we have not yet measured how accurately the glove recognises words that depend on tilt.</div>
-</div></details>
+<p class="yaw" id="yaw">หันซ้ายขวา (yaw): –</p>
 
-<h2>บันทึกท่าของเธอเอง / Save your own poses</h2>
-<details class="x" data-k="save"><summary>บันทึกท่าทำงานอย่างไร / How saving works</summary><div class="xb">
-<p>ตอนเริ่ม ท่า "คุณ" และ "ฉัน" เป็นค่าสมมติ "คุณ" คือมือถือวางราบ ส่วน "ฉัน" คือเอียงขึ้น 80° ลองถือมือถือทำทีละท่า แล้วกดปุ่มบันทึกของท่านั้น หน้านี้จะจำท่าของเธอไว้ในเครื่องนี้</p>
-<p class="en">At the start, "you" and "me" are made-up poses: "you" is the phone lying flat, and "me" is tilted up 80°. Hold your phone in each pose and press that pose's save button. The page remembers your poses on this device.</p>
-</div></details>
-<div class="save">
-<button id="saveYou">บันทึกท่านี้เป็น "คุณ"<br>Save this pose as "you"</button>
-<button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<br>Save this pose as "me"</button>
-</div>
-<p class="small" id="between" style="margin-top:8px"></p>
-<button id="resetPoses" style="margin-top:4px">กลับไปใช้ท่าสมมติตอนเริ่ม / Go back to the starting poses</button>
+<h2>ลองทำ 3 อย่าง<span class="en" lang="en">Try 3 things</span></h2>
+<div class="panel"><ol class="try3">
+<li><span>วางมือถือบนหลังมือ ให้จอหงายขึ้น มือแบนขนานพื้น แล้วชี้นิ้วไปข้างหน้า นี่คือท่า "คุณ"<span class="en" lang="en">Put the phone on the back of your hand, screen up, with your hand level. Point forward. This is "you".</span></span></li>
+<li><span>หันนิ้วกลับมาชี้ที่ตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมของสองท่าห่างกันกี่องศา<span class="en" lang="en">Turn your finger to point at yourself. Your hand tilts up. This is "me". Check how many degrees apart the two poses are.</span></span></li>
+<li><span>ถือท่าใดท่าหนึ่งค้างไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หันซ้ายขวา" จะเปลี่ยน แต่มุมเอียงแทบไม่เปลี่ยน<span class="en" lang="en">Hold one pose and turn your whole body around. The yaw (turning) number changes, but the tilt numbers hardly move.</span></span></li>
+</ol></div>
 
-<div class="sliders" id="sliders">
-<b>ใช้แถบเลื่อนแทนเซนเซอร์ / Use sliders instead of the sensor</b>
-<label for="sb">เอียงไปหน้าหรือหลัง / Tilt forward or back (beta): <span id="sbv"></span></label>
+<div class="panel sl" id="sliders" style="margin-top:12px">
+<b>ใช้แถบเลื่อนแทนเซนเซอร์</b><span class="ie" lang="en">Use sliders instead of the sensor</span>
+<label for="sb">เอียงไปหน้าหรือหลัง (beta): <span id="sbv"></span><span class="ie" lang="en">Tilt forward or back</span></label>
 <input type="range" id="sb" min="-90" max="90" value="20">
-<label for="sg">เอียงไปซ้ายหรือขวา / Tilt left or right (gamma): <span id="sgv"></span></label>
+<label for="sg">เอียงไปซ้ายหรือขวา (gamma): <span id="sgv"></span><span class="ie" lang="en">Tilt left or right</span></label>
 <input type="range" id="sg" min="-90" max="90" value="0">
-<label for="sa">หันซ้ายขวา / Turn left or right (yaw, alpha): <span id="sav"></span></label>
+<label for="sa">หันซ้ายขวา (yaw, alpha): <span id="sav"></span><span class="ie" lang="en">Turn left or right</span></label>
 <input type="range" id="sa" min="0" max="359" value="0">
 </div>
 
-<details class="x" data-k="try3"><summary>ลองทำ 3 อย่าง / Try 3 things</summary><div class="xb">
-<p>1) วางมือถือบนหลังมือ ให้จอหงายขึ้น มือแบนขนานพื้น แล้วชี้นิ้วไปข้างหน้า นี่คือท่า "คุณ"<br>2) หันนิ้วกลับมาชี้ที่ตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมของสองท่าห่างกันกี่องศา<br>3) ถือท่าใดท่าหนึ่งค้างไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หันซ้ายขวา" จะเปลี่ยน แต่มุมเอียงแทบไม่เปลี่ยน</p>
-<p class="en">1) Put the phone on the back of your hand, screen up, with your hand level. Point forward. This is "you".<br>2) Turn your finger to point at yourself. Your hand tilts up. This is "me". Check how many degrees apart the two poses are.<br>3) Hold one pose and turn your whole body around. The yaw (turning) number changes, but the tilt numbers hardly move.</p>
-</div></details>
+<h2>บันทึกท่าของเธอเอง<span class="en" lang="en">Save your own poses</span></h2>
+<div class="two">
+<button id="saveYou">บันทึกท่านี้เป็น "คุณ"<span class="ie" lang="en">Save this pose as "you"</span></button>
+<button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<span class="ie" lang="en">Save this pose as "me"</span></button>
+</div>
+<p class="status" id="saveMsg" role="status"></p>
+<p class="status" id="between"></p>
+<button id="resetPoses">กลับไปใช้ท่าสมมติตอนเริ่ม<span class="ie" lang="en">Go back to the starting poses</span></button>
+<div class="confirm" id="resetBox" role="alertdialog" aria-labelledby="resetQ" hidden>
+<p id="resetQ">ท่าที่บันทึกไว้จะหาย กลับไปใช้ท่าสมมติไหม<span class="en" lang="en">Your saved poses will be replaced. Go back to the starting poses?</span></p>
+<div class="two" style="margin:0"><button id="resetNo">ไม่ เก็บไว้<span class="ie" lang="en">Keep mine</span></button><button class="yes" id="resetYes">กลับไปใช้ท่าสมมติ<span class="ie" lang="en">Reset</span></button></div>
+</div>
 
-<details class="x" data-k="how"><summary>ถุงมือใช้หลักเดียวกัน / How the glove does it</summary><div class="xb">
+<div class="panel more">
+<details class="x" data-k="sensor"><summary><span class="lbl">เซนเซอร์ไม่ทำงาน?<span class="ie" lang="en">Sensor not working?</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>บนมือถือ ให้เปิดหน้านี้ใน Safari หรือ Chrome ถ้าเปิดในแอป Claude หน้าเว็บจะอ่านเซนเซอร์ไม่ได้</p>
+<p class="en" lang="en">On a phone, open this page in Safari or Chrome. Inside the Claude app, the page cannot read the sensor.</p>
+</div></details>
+<details class="x" data-k="what"><summary><span class="lbl">IMU คืออะไร<span class="ie" lang="en">What an IMU is</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>IMU คือเซนเซอร์ที่วัดการเอียงและการหมุน ถุงมือ VoCare มี IMU ติดอยู่ที่หลังมือ และมือถือก็มีเซนเซอร์แบบเดียวกันอยู่ข้างใน หน้านี้ใช้เซนเซอร์ของมือถือให้ลองดูว่าการวัดมุมเอียงทำงานอย่างไร หน้านี้มีท่าตัวอย่าง 2 ท่า คือ "คุณ" (มือแบนขนานพื้น ชี้ไปข้างหน้า) กับ "ฉัน" (ชี้เข้าหาตัว มือจึงเอียงขึ้น) ถ้ามุมเอียงตอนนี้ห่างจากท่าไหนไม่เกิน 35° หน้านี้จะบอกว่าตรงกับท่านั้น</p>
+<p class="en" lang="en">An IMU (inertial measurement unit) is a sensor that measures tilt and turning. The VoCare glove has one on the back of the hand, and your phone has the same kind of sensor inside. This page uses your phone's sensor to show how tilt is measured. There are two example poses: "you" (คุณ: hand level, pointing forward) and "me" (ฉัน: pointing at yourself, so the hand tilts up). If the current tilt is within 35° of a pose, the page shows that pose as a match.</p>
+</div></details>
+<details class="x" data-k="pic"><summary><span class="lbl">วิธีอ่านภาพ<span class="ie" lang="en">How to read the picture</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ภาพคือมือถือมองจากด้านบน ลูกศรสีส้มชี้ไปทางที่แรงโน้มถ่วงดึง เมื่อมองบนหน้าจอ ถ้ามือถือวางราบ แรงโน้มถ่วงจะดึงทะลุจอลงไปตรง ๆ จึงเห็นเป็นวงกลมมีกากบาทแทนลูกศร วงนอกที่มีตัวอักษร N E S W คือทิศเข็มทิศ ซึ่งไม่ได้ใช้คิดมุมเอียง</p>
+<p class="en" lang="en">The picture shows the phone from above. The orange arrow points the way gravity pulls, as seen on the screen. When the phone lies flat, gravity pulls straight through the screen, so you see a circle with a cross instead of an arrow. The outer ring with N, E, S and W is the compass direction, which is not used to work out tilt.</p>
+</div></details>
+<details class="x" data-k="limit"><summary><span class="lbl">ข้อจำกัด: ยังไม่ได้วัดความแม่นยำ<span class="ie" lang="en">The limit: accuracy not measured yet</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>เราเพิ่ม IMU ให้ถุงมือหลังจากส่งรายงานโครงงาน (paper) ไปแล้ว จึงยังไม่ได้วัดว่าถุงมือจำคำที่ต้องใช้มุมเอียงได้แม่นยำแค่ไหน</p>
+<p class="en" lang="en">We added the IMU to the glove after submitting the project report (paper), so we have not yet measured how accurately the glove recognises words that depend on tilt.</p>
+</div></details>
+<details class="x" data-k="save"><summary><span class="lbl">บันทึกท่าทำงานอย่างไร<span class="ie" lang="en">How saving works</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>ตอนเริ่ม ท่า "คุณ" และ "ฉัน" เป็นค่าสมมติ "คุณ" คือมือถือวางราบ ส่วน "ฉัน" คือเอียงขึ้น 80° ลองถือมือถือทำทีละท่า แล้วกดปุ่มบันทึกของท่านั้น หน้านี้จะจำท่าของเธอไว้ในเครื่องนี้</p>
+<p class="en" lang="en">At the start, "you" and "me" are made-up poses: "you" is the phone lying flat, and "me" is tilted up 80°. Hold your phone in each pose and press that pose's save button. The page remembers your poses on this device.</p>
+</div></details>
+<details class="x" data-k="how"><summary><span class="lbl">ถุงมือใช้หลักเดียวกัน<span class="ie" lang="en">How the glove does it</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
 <p>IMU ของถุงมือคือเซนเซอร์ BNO086 ที่ติดอยู่ที่หลังมือ เซนเซอร์นี้วัดแรงโน้มถ่วงตามแกนทั้ง 3 ของมือ แบบเดียวกับที่มือถือกำลังวัดอยู่ตอนนี้ แรงโน้มถ่วงดึงลงพื้นเสมอ เมื่อรู้ว่าแรงนี้ดึงไปทางไหนเทียบกับมือ ถุงมือก็รู้ว่ามือเอียงอยู่อย่างไร ถุงมือใช้แค่ทิศของแรงโน้มถ่วง ไม่ใช้ทิศเข็มทิศ ผู้ใช้จะหันไปทางไหน มุมเอียงก็ยังเท่าเดิม</p>
-<p class="en">The glove's IMU is a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, the same way your phone is doing now. Gravity always pulls toward the ground, so the direction of that pull, compared with the hand, tells the glove how the hand is tilted. The glove uses only the direction of gravity, not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
+<p class="en" lang="en">The glove's IMU is a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, the same way your phone is doing now. Gravity always pulls toward the ground, so the direction of that pull, compared with the hand, tells the glove how the hand is tilted. The glove uses only the direction of gravity, not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
 </div></details>
-<details class="x" data-k="real"><summary>ตัวเลขจริงของเรา / Our real numbers</summary><div class="xb">
+<details class="x" data-k="real"><summary><span class="lbl">ตัวเลขจริงของเรา<span class="ie" lang="en">Our real numbers</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
 <p>ผลที่เราวัดบนถุงมือจริงเมื่อ 26/12/2026: ท่า "คุณ" กับ "ฉัน" ห่างกัน 79 ถึง 89° ทำท่าเดิมซ้ำแต่ละครั้งต่างกันไม่เกิน 10° และเมื่อผู้สวมหมุนตัวไป 90° มุมเอียงยังเท่าเดิม ถุงมือตั้งค่าไว้ว่าจะนำคำที่สอนไว้มาเทียบ ก็ต่อเมื่อมือเอียงต่างจากตอนสอนคำนั้นไม่เกิน 35°</p>
-<p class="en">What we measured on the real glove on 26/12/2026: "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10° of each other, and when the wearer turned 90° the tilt stayed the same. The glove is set to compare a taught word only when the hand's tilt is within 35° of the tilt it had when that word was taught.</p>
-<p class="small">บนถุงมือ มุมเอียงใช้คัดก่อนว่าจะเทียบกับคำไหนบ้าง จากนั้นถุงมือจึงเทียบตัวเลขของ 5 นิ้วด้วย kNN (หาตัวอย่างที่ใกล้ที่สุด ดูหน้าลองเล่นที่ 1) หน้านี้แสดงเฉพาะส่วนมุมเอียง · On the glove, tilt first narrows down which taught words to compare. Then the glove compares the 5 finger numbers with kNN (finding the closest taught example; see playground 1). This page shows only the tilt part.</p>
+<p class="en" lang="en">What we measured on the real glove on 26/12/2026: "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10° of each other, and when the wearer turned 90° the tilt stayed the same. The glove is set to compare a taught word only when the hand's tilt is within 35° of the tilt it had when that word was taught.</p>
+<p>บนถุงมือ มุมเอียงใช้คัดก่อนว่าจะเทียบกับคำไหนบ้าง จากนั้นถุงมือจึงเทียบตัวเลขของ 5 นิ้วด้วย kNN (หาตัวอย่างที่ใกล้ที่สุด ดูหน้าลองเล่นที่ 1) หน้านี้แสดงเฉพาะส่วนมุมเอียง</p>
+<p class="en" lang="en">On the glove, tilt first narrows down which taught words to compare. Then the glove compares the 5 finger numbers with kNN (finding the closest taught example; see playground 1). This page shows only the tilt part.</p>
 </div></details>
-
-<footer>
-VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์ · not a sign-language translator, not a medical device
-<details class="x" data-k="about"><summary>เกี่ยวกับหน้านี้ / About this page</summary><div class="xb">
-หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจากไฟล์โค้ดของถุงมือ (config.py และ orientation.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
-This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. The real numbers come from the glove's code files (config.py and orientation.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
-</div></details>
-</footer>
+</div>
 </main>
+
+<footer class="pgfoot"><div class="wrap">
+<nav class="pn" aria-label="หน้าลองเล่นอื่น">
+  <a href="knn.html" rel="prev"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span><small>ก่อนหน้า<span class="ie" lang="en">Previous</span></small>kNN<span class="ie" lang="en">Playground 1</span></span></a>
+  <a href="divider.html" rel="next"><span><small>ถัดไป<span class="ie" lang="en">Next</span></small>วงจรแบ่งแรงดัน<span class="ie" lang="en">Playground 3</span></span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></a>
+</nav>
+<p class="disc">VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์<span class="ie" lang="en">Not a sign-language translator, not a medical device</span></p>
+<details class="x" data-k="about"><summary><span class="lbl">เกี่ยวกับหน้านี้<span class="ie" lang="en">About this page</span></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><div class="xb">
+<p>หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจากไฟล์โค้ดของถุงมือ (config.py และ orientation.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์</p>
+<p class="en" lang="en">This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. The real numbers come from the glove's code files (config.py and orientation.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.</p>
+</div></details>
+</div></footer>
 
 <script>
 {
 const LIMIT = 35; // ORIENT_MAX_DEG in config.py
+// Thai first, English on its own small line. Text with " · " between them is split here.
+const THAI_RE = /[฀-๿]/;
+function biSet(el, s) {
+  const segs = String(s).split(' · ');
+  const th = segs.filter((x) => THAI_RE.test(x)).join(' · '), en = segs.filter((x) => x && !THAI_RE.test(x)).join(' ');
+  el.textContent = th;
+  if (en) { const e = document.createElement('span'); e.className = 'en'; e.lang = 'en'; e.textContent = en; el.append(e); }
+}
+
 const NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
@@ -173,12 +271,11 @@ el("circle", { cx: CX, cy: CY, r: 140, fill: "none", stroke: "#d9d4c8", "stroke-
   const x = CX + 128 * Math.sin(rad(a)), y = CY - 128 * Math.cos(rad(a)) + 5;
   const e = el("text", { x, y, "font-size": 14, "text-anchor": "middle", fill: "#5A6270", "font-weight": 700 }, ring); e.textContent = t;
 });
-el("text", { x: 8, y: 344, "font-size": 12, fill: "#5A6270" }).textContent = "วงนอก = ทิศเข็มทิศ (ไม่ได้ใช้) / outer ring = compass (not used)";
 // phone body
 el("rect", { x: CX - 58, y: CY - 104, width: 116, height: 208, rx: 18, fill: "#1E2A4A" });
 el("rect", { x: CX - 50, y: CY - 92, width: 100, height: 184, rx: 10, fill: "#F8F6F1" });
 el("rect", { x: CX - 14, y: CY - 100, width: 28, height: 4, rx: 2, fill: "#5A6270" });
-el("text", { x: CX, y: CY - 76, "font-size": 11, "text-anchor": "middle", fill: "#5A6270" }).textContent = "ด้านบน / top";
+el("text", { x: CX, y: CY - 70, "font-size": 11, "text-anchor": "middle", fill: "#5A6270" }).textContent = "ด้านบน";
 // gravity arrow
 el("defs", {}).innerHTML = '<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C85A32"/></marker>';
 const arrow = el("line", { x1: CX, y1: CY, x2: CX, y2: CY + 60, stroke: "#C85A32", "stroke-width": 7, "stroke-linecap": "round", "marker-end": "url(#ah)" });
@@ -186,8 +283,6 @@ const into = el("g", {});
 el("circle", { cx: CX, cy: CY, r: 13, fill: "#fff", stroke: "#C85A32", "stroke-width": 3 }, into);
 el("path", { d: `M${CX - 7} ${CY - 7}l14 14M${CX + 7} ${CY - 7}l-14 14`, stroke: "#C85A32", "stroke-width": 3 }, into);
 el("circle", { cx: CX, cy: CY, r: 4, fill: "#1E2A4A" });
-const glab = el("text", { x: CX, y: 322, "font-size": 13, "text-anchor": "middle", fill: "#C85A32", "font-weight": 700 });
-glab.textContent = "ลูกศร = ทิศแรงโน้มถ่วง / arrow = pull of gravity";
 
 function render() {
   const d = down(cur.b, cur.g);
@@ -207,13 +302,13 @@ function render() {
   const c = $("card");
   if (best[2] <= LIMIT) {
     c.className = "card ok"; c.dataset.state = "match-" + best[1];
-    c.innerHTML = `<div class="big">${best[0]}<br><span style="font-size:18px">${best[1]}</span></div><div><b>มุมเอียงตรงกับท่า "${best[0]}" / Tilt matches "${best[1]}"</b><br>${Math.round(best[2])}° ≤ ${LIMIT}°</div>`;
+    c.innerHTML = `<div class="big">${best[0]}<span class="en" lang="en" style="font-size:16px">${best[1]}</span></div><div><b>มุมเอียงตรงกับท่า "${best[0]}"</b><span class="en" lang="en">Tilt matches "${best[1]}"</span>${Math.round(best[2])}° ≤ ${LIMIT}°</div>`;
   } else {
     c.className = "card q"; c.dataset.state = "none";
-    c.innerHTML = `<div class="big">?</div><div><b>มุมเอียงไม่ตรงกับท่าไหน / No pose matches this tilt</b><br>ห่างจากทั้งสองท่าเกิน ${LIMIT}° · More than ${LIMIT}° away from both poses</div>`;
+    c.innerHTML = `<div class="big">?</div><div><b>มุมเอียงไม่ตรงกับท่าไหน</b><span class="en" lang="en">No pose matches this tilt</span>ห่างจากทั้งสองท่าเกิน ${LIMIT}°<span class="en" lang="en">More than ${LIMIT}° away from both poses</span></div>`;
   }
-  $("yaw").textContent = `หันซ้ายขวา (yaw): ${Math.round(cur.a)}° ไม่ใช้คิดมุมเอียง · Turning left or right (yaw, alpha): ${Math.round(cur.a)}°, not used for tilt`;
-  $("between").textContent = `ตอนนี้ท่า "คุณ" กับ "ฉัน" ที่บันทึกไว้ห่างกัน ${Math.round(angle(poses.you, poses.me))}° (บนถุงมือจริงวัดได้ 79 ถึง 89°) · Your saved "you" and "me" poses are ${Math.round(angle(poses.you, poses.me))}° apart. On the real glove they were 79 to 89° apart.`;
+  biSet($("yaw"), `หันซ้ายขวา (yaw): ${Math.round(cur.a)}° ไม่ใช้คิดมุมเอียง · Turning left or right (yaw, alpha): ${Math.round(cur.a)}°, not used for tilt`);
+  biSet($("between"), `ตอนนี้ท่า "คุณ" กับ "ฉัน" ที่บันทึกไว้ห่างกัน ${Math.round(angle(poses.you, poses.me))}° (บนถุงมือจริงวัดได้ 79 ถึง 89°) · Your saved "you" and "me" poses are ${Math.round(angle(poses.you, poses.me))}° apart. On the real glove they were 79 to 89° apart.`);
 }
 
 // ---- sliders ----
@@ -234,19 +329,19 @@ try {
 
 function onOrient(ev) {
   if (ev.beta == null || ev.gamma == null) return;
-  if (!got) { got = true; source = "sensor"; $("sliders").hidden = true; $("status").textContent = "กำลังอ่านค่าจากเซนเซอร์ของมือถือ ลองเอียงมือถือดู · Reading your phone's motion sensor. Try tilting the phone."; }
+  if (!got) { got = true; source = "sensor"; $("sliders").hidden = true; biSet($("status"), "กำลังอ่านค่าจากเซนเซอร์ของมือถือ ลองเอียงมือถือดู · Reading your phone's motion sensor. Try tilting the phone."); }
   cur = { a: ev.alpha || 0, b: ev.beta, g: ev.gamma };
   render();
 }
 function useSliders(msg) {
   if (!listening && window.DeviceOrientationEvent) { window.addEventListener("deviceorientation", onOrient); listening = true; } // if data still arrives, switch to it
   source = "sliders"; $("sliders").hidden = false;
-  $("status").textContent = msg;
+  biSet($("status"), msg);
   fromSliders();
 }
 function listen() {
   if (!listening) { window.addEventListener("deviceorientation", onOrient); listening = true; }
-  if (!got) $("status").textContent = "กำลังรอค่าจากเซนเซอร์… · Waiting for the sensor…";
+  if (!got) biSet($("status"), "กำลังรอค่าจากเซนเซอร์… · Waiting for the sensor…");
   setTimeout(() => { if (!got) useSliders("เครื่องนี้ไม่ส่งค่าจากเซนเซอร์มา ใช้แถบเลื่อนด้านล่างแทนนะ · This device is not sending any motion data. Use the sliders below instead."); }, 1500);
 }
 $("start").addEventListener("click", () => {
@@ -271,9 +366,16 @@ $("start").addEventListener("click", () => {
 });
 
 // ---- save poses ----
-$("saveYou").onclick = () => { poses.you = down(cur.b, cur.g); keep(); render(); };
-$("saveMe").onclick = () => { poses.me = down(cur.b, cur.g); keep(); render(); };
-$("resetPoses").onclick = () => { poses = { you: EXAMPLE.you.slice(), me: EXAMPLE.me.slice() }; keep(); render(); };
+const said = (s) => biSet($("saveMsg"), s);
+const isStart = () => angle(poses.you, EXAMPLE.you) < 0.01 && angle(poses.me, EXAMPLE.me) < 0.01;
+const syncReset = () => { $("resetPoses").disabled = isStart(); };
+$("saveYou").onclick = () => { poses.you = down(cur.b, cur.g); keep(); render(); syncReset(); said('บันทึกท่า "คุณ" แล้ว · Saved this pose as "you"'); };
+$("saveMe").onclick = () => { poses.me = down(cur.b, cur.g); keep(); render(); syncReset(); said('บันทึกท่า "ฉัน" แล้ว · Saved this pose as "me"'); };
+$("resetPoses").onclick = () => { $("resetBox").hidden = false; $("resetPoses").hidden = true; $("resetNo").focus(); };
+$("resetNo").onclick = () => { $("resetBox").hidden = true; $("resetPoses").hidden = false; $("resetPoses").focus(); };
+$("resetYes").onclick = () => { poses = { you: EXAMPLE.you.slice(), me: EXAMPLE.me.slice() }; keep(); render();
+  $("resetBox").hidden = true; $("resetPoses").hidden = false; syncReset(); $("resetPoses").focus(); said("กลับไปใช้ท่าสมมติตอนเริ่มแล้ว · Back to the starting poses"); };
+syncReset();
 
 window.__imu = { down, angle, get cur() { return cur; }, get poses() { return poses; } };
 fromSliders();
@@ -282,8 +384,8 @@ fromSliders();
 <script>
 // show/hide rows remember open or closed on this device
 (() => { const K = 'vocare-imu:v1:open'; let s = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
-  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k]) d.open = true;
-    d.addEventListener('toggle', () => { if (d.open) s[d.dataset.k] = 1; else delete s[d.dataset.k]; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
+  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k] !== undefined) d.open = !!s[d.dataset.k];
+    d.addEventListener('toggle', () => { s[d.dataset.k] = d.open ? 1 : 0; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
 </script>
 </body>
 </html>

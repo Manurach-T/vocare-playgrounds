@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ศูนย์ซ้อม VoCare / VoCare practice hub</title>
+<title>ศูนย์ซ้อม VoCare · Practice hub</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F8F6F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10172B" media="(prefers-color-scheme: dark)">
@@ -12,221 +12,206 @@
 <link rel="apple-touch-icon" href="cards-icon-180.png">
 <link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-/* Same self-hosted brand fonts and Five-Bar Voice tokens as cards.html, so the site reads as one product. */
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;font-display:swap;src:url("fonts/plus-jakarta-sans-400-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-
-:root{color-scheme:light;
-  --bg:#F8F6F1;--surface:#FFFFFF;--mist:#F2F0EB;--stone:#E6E2D8;--ink:#181A1F;--head:#1E2A4A;--slate:#5A6270;
-  --pine:#1F6E4A;--acc:#C85A32;--acc-deep:#A8492A;--link:#A8492A;
-  --solid:#1E2A4A;--on-solid:#FFFFFF;--on-solid-2:#C9CFDC;
-  --line:#E6E2D8;
-  --shadow:0 1px 2px rgba(16,23,43,.06),0 12px 32px -12px rgba(16,23,43,.18);
-  --av-oshi:#A8492A;--av-oshi-fg:#FFFFFF;--av-kin:#1E2A4A;--av-kin-fg:#FFFFFF;--av-idea:#E6E2D8;--av-idea-fg:#1E2A4A;
-  --head-font:"Plus Jakarta Sans","IBM Plex Sans Thai",system-ui,sans-serif;
-  --body-font:"IBM Plex Sans Thai","Plus Jakarta Sans",system-ui,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --r-s:10px;--r-m:18px;--r-l:28px;
-}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
-  --bg:#10172B;--surface:#1E2A4A;--mist:#27355A;--stone:#33426B;--ink:#F8F6F1;--head:#F8F6F1;--slate:#C9CFDC;
-  --pine:#3E9B6E;--link:#F0A07F;
-  --solid:#F8F6F1;--on-solid:#10172B;--on-solid-2:#3A4560;
-  --line:#2C3A60;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -14px rgba(0,0,0,.6);
-  --av-oshi:#F0A07F;--av-oshi-fg:#10172B;--av-kin:#C9CFDC;--av-kin-fg:#10172B;--av-idea:#3A4A78;--av-idea-fg:#F8F6F1;
-}}
-
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:var(--stone) var(--bg);scrollbar-width:thin;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body-font);overflow-x:clip;caret-color:var(--acc)}
-::selection{background:var(--head);color:var(--bg)}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--stone);border-radius:10px;border:2px solid var(--bg)}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-a{color:var(--head);text-underline-offset:3px;text-decoration-thickness:1px;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-[hidden]{display:none!important}
-svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.en{display:block;font-size:.84em;line-height:1.4;color:var(--slate);font-weight:400}
-.num{font-variant-numeric:tabular-nums}
-.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- header (same as cards.html) ---------- */
-header.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 0;min-height:48px;color:var(--head);text-decoration:none;border-radius:var(--r-s)}
-.brand .mark{width:30px;height:27px;flex:none}
-.brand h1{margin:0;font-weight:600;font-size:16px;line-height:1.2;color:var(--head)}
-.brand h1 .en{font-size:12px;font-family:var(--head-font)}
-.pchip{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px 4px 4px;font-size:15px;font-weight:600;line-height:1.1;color:var(--head)}
-.pchip:hover{border-color:var(--slate)}
-.pchip svg.i{width:18px;height:18px;color:var(--slate)}
-.av{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;font:800 17px/1 var(--head-font);letter-spacing:-.02em;background:var(--av-kin);color:var(--av-kin-fg)}
-.av[data-p=oshi]{background:var(--av-oshi);color:var(--av-oshi-fg)}
-.av[data-p=idea]{background:var(--av-idea);color:var(--av-idea-fg)}
-.av.sm{width:34px;height:34px;font-size:15px}
-.ie{display:inline;margin-left:6px;font-size:13px;font-weight:400;color:var(--slate);font-family:var(--body-font);letter-spacing:0}
-
-/* ---------- type ---------- */
-h2{font:700 22px/1.25 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:22px 0 12px}
-h3{font-size:16px;line-height:1.35;font-weight:600;color:var(--head);margin:18px 16px 6px}
+html{scroll-padding-top:76px}
+h1.pt{font:700 23px/1.3 var(--head-font);letter-spacing:-.02em;color:var(--head);margin:22px 0 12px}
+h1.pt .en{font-size:14px;font-weight:500;margin-top:2px;font-family:var(--head-font)}
+h3{font-size:16px;line-height:1.35;font-weight:600;color:var(--head);margin:16px 16px 4px}
+h3 .en{font-size:13px;font-weight:400;margin-top:1px}
 p{margin:0 0 10px}
 .countdown{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--slate);margin:16px 0 0}
 .countdown svg.i{width:20px;height:20px}
 .countdown b{color:var(--ink);font-weight:600}
+#todayBody>.panel{margin-top:12px}
+.note{display:block;font-size:13px;line-height:1.5;color:var(--slate);margin:0;padding:6px 16px 12px}
+.note svg.i{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
 
-/* ---------- surfaces ---------- */
-.panel{background:var(--surface);border-radius:var(--r-m);box-shadow:var(--shadow);overflow:hidden}
-.panel+.panel{margin-top:12px}
+/* who */
+.who{padding:12px 16px}
+.who .row1{display:flex;align-items:center;gap:12px;min-height:44px}
+.who .hi{flex:1;font-size:18px;font-weight:600;color:var(--head);line-height:1.3}
+.who .part{font-size:15px;line-height:1.5;margin:6px 0 0}
+.who .part .en{font-size:13px}
+.who .part b{font-weight:600;color:var(--head)}
+.pickq{font-size:18px;font-weight:600;color:var(--head);line-height:1.35;margin:0 0 10px}
+.pickq .en{font-size:14px}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-m);padding:8px 12px;min-height:60px;color:var(--ink)}
+.prow:hover{border-color:var(--slate)}
+.prow .pname{display:block;font-size:17px;font-weight:600;line-height:1.25;color:var(--head)}
+.prow .ppart{display:block;font-size:14px;line-height:1.4;color:var(--slate)}
+.prow>svg.i{color:var(--slate)}
+.prow[aria-current=true]{border-color:var(--head)}
+.sheetin{padding:8px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.grab{width:40px;height:5px;border-radius:999px;background:var(--stone);margin:2px auto 6px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sheethead h2{margin:0;font-size:19px;font-weight:600;color:var(--head)}
+.sheethead h2 .en{font-size:13px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:0;background:none;border-radius:999px;color:var(--head);padding:0}
+.iconbtn:hover{background:var(--mist)}
 
-/* row disclosure: a one-line summary with a chevron; the details open below it */
-details.x>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:var(--r-s)}
-details.x>summary::-webkit-details-marker{display:none}
-details.x>summary .lbl{flex:1;line-height:1.4}
-details.x>summary>svg.i{width:18px;height:18px;color:var(--slate);transition:transform .3s var(--ease)}
-details.x[open]>summary>svg.i{transform:rotate(180deg)}
-details.x>summary:focus-visible{outline-offset:0}
-.xb{font-size:15px;line-height:1.55;padding:0 26px 8px 0}
+/* day card */
+.dayhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px 16px 6px}
+.dbadge{display:grid;place-items:center;width:54px;height:58px;border-radius:var(--r-s);background:var(--solid);color:var(--on-solid);text-align:center;line-height:1}
+.dbadge span{font:700 12px/1 var(--head-font);letter-spacing:.06em;color:var(--on-solid-2);margin-bottom:-8px}
+.dbadge b{font:800 24px/1 var(--head-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dstate{font-size:14px;color:var(--slate);line-height:1.4}
+.dstate .prog{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.dtitle{font-size:19px;font-weight:600;line-height:1.3;color:var(--head)}
+.dtitle .en{font-size:13px;font-weight:400}
+.note1{margin:6px 16px 0;font-size:15px;line-height:1.5;background:var(--mist);border-radius:var(--r-s);padding:10px 12px}
+
+/* checklist rows: the label (box + text) ticks, the round i-button opens the explanation */
+.tasks{list-style:none;margin:2px 0 0;padding:0 8px}
+.task{display:grid;grid-template-columns:1fr 44px;column-gap:2px;padding:2px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.tk{display:grid;grid-template-columns:44px 1fr;gap:4px;align-items:center;min-height:52px;padding:4px 8px 4px 0;cursor:pointer;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
+/* the box is 28 px to the eye; the input itself is a 44 px target */
+.tk input{appearance:none;-webkit-appearance:none;margin:0;width:44px;height:44px;border:0;border-radius:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23FFFFFF' stroke='%235A6270' stroke-width='2'/%3E%3C/svg%3E") center/28px no-repeat;cursor:pointer}
+.tk input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='0' y='0' width='28' height='28' rx='8' fill='%231F6E4A'/%3E%3Cpath d='M7.5 14.5l4.2 4.2 8.8-9.2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){.tk input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%231E2A4A' stroke='%23C9CFDC' stroke-width='2'/%3E%3C/svg%3E")}.tk input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='0' y='0' width='28' height='28' rx='8' fill='%231F6E4A'/%3E%3Cpath d='M7.5 14.5l4.2 4.2 8.8-9.2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+.tk input:focus-visible{outline:3px solid var(--acc);outline-offset:-2px}
+.tk .lbl{font-size:16px;line-height:1.4}
+.task.done .tk .lbl{color:var(--slate);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--slate)}
+.task.done .links{opacity:.55}
+.task.plain{grid-template-columns:1fr 44px}
+.task.plain .tk{grid-template-columns:1fr;cursor:default;padding-left:8px}
+.info{display:inline-grid;place-items:center;width:44px;height:44px;margin-top:4px;border:0;background:none;border-radius:999px;color:var(--slate);padding:0}
+.info:hover{background:var(--mist)}
+.info[aria-expanded=true]{color:var(--head);background:var(--mist)}
+.info svg.i{width:20px;height:20px}
+.xb{grid-column:1/-1;font-size:15px;line-height:1.55;padding:0 8px 10px 48px}
 .xb p{margin:0 0 6px}
 .xb .en{font-size:13px}
 .xb dt{font-size:13px;font-weight:600;color:var(--slate);margin-top:6px}
 .xb dt:first-child{margin-top:0}
 .xb dd{margin:0}
 .xb ul{margin:2px 0 6px;padding-left:18px}
-
-/* today */
-.who{padding:10px 16px 8px}
-.who .row1{display:flex;align-items:center;gap:12px;min-height:48px}
-.who .hi{flex:1;font-size:18px;font-weight:600;color:var(--head);line-height:1.3}
-.who .part{font-size:15px;line-height:1.5;margin:4px 0 0}
-.linkbtn{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 2px;color:var(--head);text-decoration:underline;text-underline-offset:3px;font-size:15px}
-.pickq{font-size:17px;font-weight:600;color:var(--head);line-height:1.35;margin:6px 0 10px}
-.plist{display:grid;gap:8px;padding-bottom:6px}
-.prow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-m);padding:8px 12px;min-height:56px;color:var(--ink)}
-.prow:hover{border-color:var(--slate)}
-.prow .pname{display:block;font-size:17px;font-weight:600;line-height:1.25;color:var(--head)}
-.prow .ppart{display:block;font-size:14px;line-height:1.4;color:var(--slate)}
-.prow>svg.i{color:var(--slate)}
-.prow[aria-current=true]{border-color:var(--head)}
-.dayhead{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px 16px 6px}
-.dbadge{display:grid;place-items:center;width:54px;height:58px;border-radius:var(--r-s);background:var(--solid);color:var(--on-solid);text-align:center;line-height:1}
-.dbadge span{font:700 11px/1 var(--head-font);letter-spacing:.08em;color:var(--on-solid-2);margin-bottom:-8px}
-.dbadge b{font:800 24px/1 var(--head-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dstate{font-size:14px;color:var(--slate);line-height:1.4}
-.dtitle{font-size:19px;font-weight:600;line-height:1.3;color:var(--head)}
-.note1{margin:6px 16px 0;font-size:15px;line-height:1.5;background:var(--mist);border-radius:var(--r-s);padding:4px 12px}
-.tasks{list-style:none;margin:4px 0 0;padding:0 16px}
-.task{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:8px 0;border-top:1px solid var(--line)}
-.task:first-child{border-top:0}
-.task input{appearance:none;-webkit-appearance:none;margin:8px 0 0;width:28px;height:28px;border:2px solid var(--slate);border-radius:8px;background:var(--surface);cursor:pointer}
-.task input:checked{background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.2'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--pine)}
-.task input:checked+details .lbl{color:var(--slate)}
-.task .lbl{font-size:16px}
-.task.plain{grid-template-columns:1fr}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
-.task .links,.step .links{grid-column:2}
-.lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px 4px 10px;color:var(--head);text-decoration:none;font-size:15px;font-weight:600;line-height:1.15;white-space:nowrap}
+.task .links,.xb .links{grid-column:1/-1;padding-left:48px}
+.xb .links{padding-left:0}
+.task.plain .links{grid-column:1/-1;padding-left:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px 4px 10px;color:var(--head);text-decoration:none;font-size:15px;font-weight:600;line-height:1.15}
 .lk:hover{border-color:var(--slate)}
 .lk>svg.i{width:19px;height:19px;color:var(--slate)}
-.lk .dv{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--link)}
-.lk .dv svg.i{width:14px;height:14px;color:inherit}
-.send{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:6px 16px 16px;background:var(--mist);border-radius:var(--r-s);padding:12px 14px;font-size:15px;line-height:1.5}
+.lk>svg.x{width:15px;height:15px;color:var(--slate)}
+.send{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:6px 16px 6px;background:var(--mist);border-radius:var(--r-s);padding:12px 14px;font-size:15px;line-height:1.5}
 .send>svg.i{color:var(--head);margin-top:1px}
 .send b{font-weight:600;color:var(--head)}
 .send ul{margin:4px 0 0;padding-left:18px}
 .send li{margin:2px 0}
+.send.ready{background:var(--pine);color:var(--on-pine)}
+.send.ready b,.send.ready>svg.i{color:var(--on-pine)}
+.send.ready .ie,.send.ready .tbd{color:var(--on-pine-2)}
 .tbd{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;line-height:1.45}
-.tbd svg.i{width:18px;height:18px;color:var(--head)}
+.tbd svg.i{width:18px;height:18px}
 
-/* collapsible sections */
+/* collapsible sections: a real heading with a button inside it */
 .sec{margin-top:12px}
-details.s>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-details.s>summary::-webkit-details-marker{display:none}
-details.s>summary h2{flex:1;margin:0;font-size:18px;line-height:1.3}
-details.s>summary h2 .ie{display:block;margin:2px 0 0;font-size:13px}
-details.s>summary .cnt{font:600 14px/1 var(--head-font);color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
-details.s>summary>svg.i{color:var(--slate);transition:transform .3s var(--ease)}
-details.s[open]>summary>svg.i{transform:rotate(180deg)}
-details.s>summary:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
-details.s[open]>summary{border-bottom:1px solid var(--line)}
-details.s[open]+.cur{display:none}
-.cur{border-top:1px solid var(--line)}
-.cur .tag{display:inline-block;margin:10px 16px 0;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
-
+h2.sh{margin:0;font-size:inherit}
+.sec.flat>h2.sh{display:none}
+.sec.flat .ckh{margin-top:16px}
+h2.sh button{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 16px;border:0;background:none;text-align:left;color:var(--head)}
+h2.sh button:focus-visible{outline-offset:-3px;border-radius:var(--r-m)}
+h2.sh .t{flex:1;font:700 18px/1.3 var(--head-font);letter-spacing:-.01em}
+h2.sh .t .en{font-size:13px;font-weight:500;margin-top:2px}
+h2.sh .cnt{font:600 15px/1 var(--head-font);color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+h2.sh svg.i{color:var(--slate);transition:transform .3s var(--ease)}
+h2.sh button[aria-expanded=true] svg.i{transform:rotate(180deg)}
+h2.sh button[aria-expanded=true]{border-bottom:1px solid var(--line)}
+.cur{border-top:1px solid var(--line);padding-top:4px}
+.cur .tag{display:inline-block;margin:8px 16px 0;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
 .rows{list-style:none;margin:0;padding:0}
 .rows>li+li{border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:8px 16px}
-.step .n{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--mist);color:var(--head);font:700 14px/1 var(--head-font);font-variant-numeric:tabular-nums;margin-top:6px}
-.step.now .n{background:var(--solid);color:var(--on-solid)}
-.step .lbl{font-size:16px;font-weight:600;color:var(--head)}
 
-.pday{display:grid;grid-template-columns:58px 1fr;column-gap:12px;padding:6px 16px}
-.pday .pd{line-height:1.15;color:var(--head);padding-top:9px}
+.step{display:grid;grid-template-columns:34px 1fr 44px;column-gap:12px;align-items:center;padding:6px 8px 6px 16px}
+.step .n{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--mist);color:var(--head);font:700 14px/1 var(--head-font);font-variant-numeric:tabular-nums}
+.step.now .n{background:var(--solid);color:var(--on-solid)}
+.step.past .n{background:none;color:var(--pine-bar)}
+.step.past .n svg.i{width:20px;height:20px}
+.step .lbl{font-size:16px;font-weight:600;color:var(--head);line-height:1.4;padding:8px 0}
+.step.past .lbl{color:var(--slate)}
+.step .links{grid-column:2/-1;margin-bottom:6px}
+.step .xb{padding-left:46px}
+
+.pday{display:grid;grid-template-columns:58px 1fr 44px;column-gap:10px;align-items:center;padding:6px 8px 6px 16px}
+.pday .pd{line-height:1.15;color:var(--head)}
 .pday .pd b{display:block;font:800 17px/1.1 var(--head-font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pday .pd span{font-size:12px;color:var(--slate)}
-.pday .lbl{font-size:16px;font-weight:600;color:var(--head)}
+.pday .lbl{font-size:16px;font-weight:600;color:var(--head);line-height:1.4;padding:8px 0}
+.pday .lbl .en{font-size:13px;font-weight:400}
 .pday .tg{display:inline-block;margin-left:6px;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;vertical-align:1px}
-.pday .dn{display:inline-flex;vertical-align:-3px;margin-left:4px;color:var(--pine)}
+.pday .dn{display:inline-flex;vertical-align:-3px;margin-left:4px;color:var(--pine-bar)}
 .pday .dn svg.i{width:16px;height:16px}
 .pday[aria-current=date]{background:color-mix(in srgb,var(--mist) 70%,transparent)}
+.pday .xb{padding-left:68px}
 
-/* file groups */
-details.g>summary{padding:6px 16px;min-height:52px;font-size:16px;font-weight:600;color:var(--head)}
-details.g>summary .cnt{font:600 13px/1 var(--head-font);color:var(--slate);font-variant-numeric:tabular-nums}
-details.g+details.g{border-top:1px solid var(--line)}
-details.g[open]>summary{border-bottom:1px solid var(--line)}
-details.g>.rows{background:color-mix(in srgb,var(--mist) 35%,transparent)}
-.gline{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:14px;line-height:1.45;border-bottom:1px solid var(--line)}
-.gline svg.i{width:18px;height:18px;color:var(--head)}
+/* file rows: the row is the link; the i-button holds what it's for and when */
+.fgroup h3{margin:14px 16px 4px}
+.frow{display:grid;grid-template-columns:1fr 44px;column-gap:4px;align-items:center;padding:2px 8px 2px 8px}
+.fa{display:grid;grid-template-columns:36px 1fr 18px;gap:10px;align-items:center;min-height:56px;padding:6px 8px;border-radius:var(--r-s);color:var(--ink);text-decoration:none}
+.fa:hover{background:var(--mist)}
+.fa:focus-visible{outline-offset:-2px}
+.fa .ic,.line1 .ic,.srow .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--mist);color:var(--head)}
+.fa .ic svg.i,.line1 .ic svg.i,.srow .ic svg.i{width:19px;height:19px}
+.fa b{display:block;font-size:16px;font-weight:600;color:var(--head);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa small{display:block;font-size:13px;color:var(--slate);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa>svg.i{width:18px;height:18px;color:var(--slate)}
+.fa .mine{display:inline-block;margin-left:6px;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:0 7px;font-size:12px;font-weight:600;vertical-align:1px}
+.frow .xb{padding-left:62px}
+.sub{font-size:14px;font-weight:600;color:var(--slate);margin:6px 16px 0}
+.gline{display:flex;align-items:flex-start;gap:8px;padding:6px 16px;font-size:14px;line-height:1.45;margin:0}
+.gline svg.i{width:18px;height:18px;color:var(--head);flex:none;margin-top:1px}
 .gline b{font-weight:600}
-.frow{position:relative;padding:4px 12px 4px 16px}
-.frow>details>summary{padding-right:100px;min-height:52px;gap:10px}
-.frow.nolink>details>summary{padding-right:0}
-.frow .ic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--mist);color:var(--head)}
-.frow .ic svg.i{width:19px;height:19px}
-.frow .lbl b{display:block;font-size:16px;font-weight:600;color:var(--head);line-height:1.3}
-.frow .lbl small{display:block;font-size:13px;color:var(--slate);line-height:1.35}
-.frow .mine{display:inline-block;margin-left:6px;background:var(--solid);color:var(--on-solid);border-radius:999px;padding:0 7px;font-size:11px;font-weight:600;vertical-align:2px}
-.frow>.lk{position:absolute;top:8px;right:12px}
-.frow .xb{padding-left:46px}
-.more>summary{padding:6px 16px;font-size:15px;font-weight:600;color:var(--head);border-top:1px solid var(--line)}
-.line1{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:15px;line-height:1.45;min-height:52px}
-.line1 .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--mist);color:var(--head);flex:none}
-.line1 .ic svg.i{width:19px;height:19px}
+.line1{display:flex;align-items:flex-start;gap:10px;padding:8px 16px;font-size:15px;line-height:1.45}
+
+/* send and help rows */
+.srow{display:grid;grid-template-columns:36px 1fr 44px;column-gap:10px;align-items:center;padding:6px 8px 6px 16px}
+.srow .st{font-size:16px;font-weight:600;color:var(--head);line-height:1.35;padding:8px 0}
+.srow .st .ie{font-weight:400}
+.srow .links{grid-column:2/-1;margin-bottom:6px}
+.srow .xb{padding-left:46px}
+.srow.plain{grid-template-columns:36px 1fr}
 
 /* competition day */
-.where{display:flex;align-items:center;gap:8px;padding:12px 16px 4px;font-size:15px;margin:0}
-.where svg.i{width:20px;height:20px;color:var(--head)}
-.sched{list-style:none;margin:0;padding:0 16px}
-.sched li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:7px 0;font-size:15px;line-height:1.45;border-top:1px solid var(--line)}
-.sched li:first-child{border-top:0}
-.sched time{font:700 14px/1.6 var(--head-font);color:var(--head);font-variant-numeric:tabular-nums}
-.tbdl{list-style:none;margin:6px 16px 0;padding:0}
-.tbdl li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:15px;line-height:1.45}
-.tbdl svg.i{width:18px;height:18px;color:var(--head);flex:none}
-.tbdl b{font-weight:600}
-.ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1.5px solid var(--line);background:none;color:var(--head);border-radius:999px;padding:4px 16px;font-size:15px;margin:8px 16px 0}
-.honest{margin:14px 16px 0;font-size:15px;line-height:1.5}
-.quote{margin:10px 16px 16px;padding:14px 16px;background:var(--solid);color:var(--on-solid);border-radius:var(--r-m);font:700 17px/1.4 var(--head-font);letter-spacing:-.01em}
+.ckh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 16px 2px}
+.ckh h3,.ckh h2{margin:0;font-size:16px;line-height:1.35;font-weight:600;color:var(--head)}
+.ckh h2 .en{font-size:13px;font-weight:400;margin-top:1px}
+.ckh .prog{font:600 15px/1 var(--head-font);color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.shared{font-size:13px;color:var(--slate);margin:0 16px 4px}
+.sched1{display:flex;align-items:flex-start;gap:8px;margin:12px 16px 0;font-size:15px;line-height:1.5}
+.sched1 svg.i{width:18px;height:18px;color:var(--head);flex:none;margin-top:2px}
+.sched1 time{font-weight:600;font-variant-numeric:tabular-nums}
+.packd>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 16px;cursor:pointer;border-top:1px solid var(--line);margin-top:12px}
+.packd>summary::-webkit-details-marker{display:none}
+.packd>summary .t{flex:1;font-size:16px;font-weight:600;color:var(--head)}
+.packd>summary .prog{font:600 15px/1 var(--head-font);color:var(--slate)}
+.packd>summary>svg.i{color:var(--slate);transition:transform .3s var(--ease)}
+.packd[open]>summary>svg.i{transform:rotate(180deg)}
+.packd>summary:focus-visible{outline-offset:-3px}
+.ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1.5px solid var(--line);background:none;color:var(--head);border-radius:999px;padding:4px 16px;font-size:15px}
+.clearrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 16px 0}
+.undo{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.undo button{min-height:44px;border:0;background:none;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.honest{margin:12px 16px 0;font-size:15px;line-height:1.5}
+.quote{margin:12px 16px 16px;padding:14px 16px;background:var(--solid);color:var(--on-solid);border-radius:var(--r-m);font:700 17px/1.4 var(--head-font);letter-spacing:-.01em}
+.quote::before{content:"";display:block;width:32px;height:4px;border-radius:2px;background:var(--acc);margin-bottom:10px}
 .quote span{display:block;font:400 14px/1.55 var(--body-font);letter-spacing:0;color:var(--on-solid-2);margin-top:6px}
+@media (prefers-color-scheme:dark){
+  .quote{background:var(--mist);color:var(--ink)}
+  .quote::before{background:#F0A07F}
+  .quote span{color:var(--slate)}
+}
 .thanks{padding:18px 16px}
 .thanks p{font-size:16px;line-height:1.55}
 .thanks .big{font:700 20px/1.3 var(--head-font);color:var(--head);letter-spacing:-.02em;margin-bottom:8px}
 
 footer{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:32px;padding:14px 0 calc(20px + env(safe-area-inset-bottom))}
 footer p{margin:0 0 6px}
-footer nav{display:flex;flex-wrap:wrap;gap:0 18px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--head);font-size:15px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+footer .en{font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 6px;margin-left:-12px}
+footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;color:var(--head);font-size:15px}
 </style>
 </head>
 <body>
@@ -254,81 +239,79 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
   <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6h6.3a3.3 3.3 0 0 1 0 6.6h-5a3.3 3.3 0 0 0 0 6.6h6.3"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3L9 18H6v-3z"/><path d="M13.5 7.5l3 3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 </svg>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h1>ศูนย์ซ้อม VoCare<span class="en">VoCare practice hub</span></h1></a>
-  <button class="pchip" id="playerChip" type="button" hidden></button>
+  <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>ศูนย์ซ้อม VoCare</b><span class="en" lang="en">VoCare practice hub</span></span></a>
+  <button class="pchip" id="playerChip" type="button" aria-haspopup="dialog" hidden></button>
 </div></header>
 
 <main class="wrap" id="top">
   <p class="countdown" id="countdown" hidden></p>
 
   <section id="today" aria-labelledby="todayH">
-    <h2 id="todayH">วันนี้ต้องทำ<span class="ie">Today</span></h2>
+    <h1 class="pt" id="todayH"></h1>
     <div class="panel who" id="who"></div>
     <div id="todayBody"></div>
   </section>
 
-  <section class="panel sec" id="path">
-    <details class="s" data-sec="path"><summary><h2>เรียนอะไรก่อนหลัง<span class="ie">Study order</span></h2><span class="cnt">12 ขั้น</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <ol class="rows" id="pathList"></ol>
-    </details>
-    <div class="cur" id="pathNow"></div>
+  <section class="panel sec" id="path" data-sec="path">
+    <h2 class="sh"><button type="button" aria-expanded="false" aria-controls="path-b"><span class="t">เรียนอะไรก่อนหลัง<span class="en" lang="en">Study order</span></span><span class="cnt" id="pathCnt">12</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="path-b" hidden><ol class="rows" id="pathList"></ol><p class="note"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg>ลิงก์ที่มีลูกศรนี้เปิดใน Google Drive<span class="ie" lang="en">opens Google Drive</span></p></div>
+    <div class="cur" id="pathNow" hidden></div>
   </section>
 
-  <section class="panel sec" id="plan">
-    <details class="s" data-sec="plan"><summary><h2>แผน 30/12 ถึง 04/01<span class="ie">The plan</span></h2><span class="cnt">6 วัน</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <ol class="rows" id="planList"></ol>
-    </details>
+  <section class="panel sec" id="plan" data-sec="plan">
+    <h2 class="sh"><button type="button" aria-expanded="false" aria-controls="plan-b"><span class="t">แผน 30/12 ถึง 04/01<span class="en" lang="en">The plan</span></span><span class="cnt" id="planCnt">6</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="plan-b" hidden><ol class="rows" id="planList"></ol></div>
   </section>
 
-  <section class="panel sec" id="files">
-    <details class="s" data-sec="files"><summary><h2>ไฟล์ทั้งหมด<span class="ie">Every file and tool</span></h2><span class="cnt" id="fileCount"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <div id="fileGroups"></div>
-    </details>
+  <section class="panel sec" id="files" data-sec="files">
+    <h2 class="sh"><button type="button" aria-expanded="false" aria-controls="files-b"><span class="t">ไฟล์ทั้งหมด<span class="en" lang="en">Every file and tool</span></span><span class="cnt" id="fileCount"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="files-b" hidden><p class="note" style="padding-top:12px"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg>ลิงก์ที่มีลูกศรนี้เปิดใน Google Drive<span class="ie" lang="en">opens Google Drive</span></p><div id="fileGroups"></div></div>
   </section>
 
-  <section class="panel sec" id="send">
-    <details class="s" data-sec="send"><summary><h2>ส่งอะไรให้ครู<span class="ie">What to send</span></h2><span class="cnt">6 อย่าง</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <ul class="rows" id="sendList"></ul>
-    </details>
+  <section class="panel sec" id="send" data-sec="send">
+    <h2 class="sh"><button type="button" aria-expanded="false" aria-controls="send-b"><span class="t">ส่งอะไรให้ครู<span class="en" lang="en">What to send</span></span><span class="cnt">6</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="send-b" hidden><ul class="rows" id="sendList"></ul><p class="note"><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg>ลิงก์ที่มีลูกศรนี้เปิดใน Google Drive<span class="ie" lang="en">opens Google Drive</span></p></div>
   </section>
 
-  <section class="panel sec" id="day">
-    <details class="s" data-sec="day"><summary><h2>วันแข่ง จันทร์ 04/01<span class="ie">Competition day</span></h2><span class="cnt">14 ข้อ</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <p class="where"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>TIESF 2027 · รังสิต ปทุมธานี<span class="ie">Rangsit, Pathum Thani</span></span></p>
-      <ul class="sched">
-        <li><time>08:00–09:00</time><span>ติดตั้งบูธ<span class="ie">Booth set-up</span></span></li>
-        <li><time>09:00–10:00</time><span>พิธีเปิด<span class="ie">Opening</span></span></li>
-        <li><time>10:00–16:30</time><span>กรรมการตัดสิน: พูด 7 นาที ถาม 8 นาที<span class="ie">Judging, in English</span></span></li>
-        <li><time>พุธ 06/01</time><span>ประกาศผล<span class="ie">Awards, 06/01/2027</span></span></li>
-      </ul>
-      <ul class="tbdl">
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>เวลาและจุดนัดเจอ:</b> ครูจะแจ้งในกลุ่ม LINE<span class="ie">Meeting time and place: the teacher will post this in LINE</span></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>ใครเก็บถุงมือและเอาไป:</b> ครูจะแจ้งในกลุ่ม LINE<span class="ie">Who keeps and brings the glove: the teacher will post this in LINE</span></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span><b>แต่งกาย:</b> ครูจะแจ้งในกลุ่ม LINE<span class="ie">What to wear: the teacher will post this in LINE</span></span></li>
-      </ul>
-      <h3>ของที่ต้องเอาไป<span class="ie">Pack the night before · 6</span></h3>
-      <ul class="tasks" id="packList"></ul>
-      <h3>10 นาทีก่อนกรรมการมา<span class="ie">Before the judges arrive · 8</span></h3>
+  <section class="panel sec" id="day" data-sec="day">
+    <h2 class="sh" id="dayH"><button type="button" aria-expanded="false" aria-controls="day-b"><span class="t">วันแข่ง จันทร์ 04/01<span class="en" lang="en">Competition day</span></span><span class="cnt" id="dayCnt"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="day-b" hidden>
+      <div class="ckh"><h3>ก่อนกรรมการมา<span class="en" lang="en">Before the judges arrive</span></h3><span class="prog" id="setupProg"></span></div>
+      <p class="shared">เช็กลิสต์นี้ใช้ร่วมกันทั้งทีมในมือถือเครื่องนี้<span class="ie" lang="en">Shared by the whole team on this phone</span></p>
       <ul class="tasks" id="setupList"></ul>
-      <button class="ghost" type="button" id="clearTicks">ล้างเครื่องหมายถูก<span class="ie">Clear the ticks</span></button>
-      <p class="honest">ยังไม่ได้วัด ตอบว่า "We did not measure that yet."<span class="ie">Answer honestly.</span></p>
+      <div class="clearrow"><button class="ghost" type="button" id="clearTicks">ล้างการติ๊ก<span class="ie" lang="en">Clear the ticks</span></button><span class="undo" id="undoBox" role="status" hidden>ล้างแล้ว<button type="button" id="undoBtn">เลิกทำ<span class="ie" lang="en">Undo</span></button></span></div>
+      <p class="honest">ยังไม่ได้วัด ตอบว่า "We did not measure that yet."<span class="ie" lang="en">Answer honestly.</span></p>
       <p class="quote" lang="en">VoCare lets patients use their own words. And when it is not sure, it stays quiet.<span lang="th">ประโยคปิดท้าย: VoCare ให้ผู้ป่วยใช้คำของตัวเองได้ และเมื่อถุงมือไม่แน่ใจ ก็จะเงียบไว้</span></p>
-    </details>
+      <p class="sched1"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>รังสิต ปทุมธานี · บูธ <time>08:00</time> · พิธีเปิด <time>09:00</time> · ตัดสิน <time>10:00–16:30</time> (พูด 7 นาที ถาม 8 นาที) · ประกาศผล พุธ 06/01<span class="en" lang="en">Rangsit, Pathum Thani. Booth set-up 08:00–09:00, opening 09:00–10:00, judging 10:00–16:30 in English, awards on 06/01/2027.</span></span></p>
+      <p class="sched1"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>ครูจะแจ้งในกลุ่ม LINE: เวลาและจุดนัดเจอ · ใครเก็บถุงมือและเอาไป · การแต่งกาย<span class="en" lang="en">The teacher will post in LINE: meeting time and place, who keeps and brings the glove, what to wear.</span></span></p>
+      <details class="packd" id="packD"><summary><span class="t">ของที่ต้องเอาไป<span class="ie" lang="en">Pack the night before</span></span><span class="prog" id="packProg"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <ul class="tasks" id="packList"></ul>
+      </details>
+    </div>
   </section>
 
-  <section class="panel sec" id="help">
-    <details class="s" data-sec="help"><summary><h2>ติดปัญหา<span class="ie">Stuck?</span></h2><span class="cnt">3</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
-      <ul class="rows" id="helpList"></ul>
-    </details>
+  <section class="panel sec" id="help" data-sec="help">
+    <h2 class="sh"><button type="button" aria-expanded="false" aria-controls="help-b"><span class="t">ติดปัญหา<span class="en" lang="en">Stuck?</span></span><span class="cnt">3</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></h2>
+    <div class="sb" id="help-b" hidden><ul class="rows" id="helpList"></ul></div>
   </section>
 </main>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheetin">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheethead"><h2 id="sheetTitle">ใครกำลังซ้อม?<span class="en" lang="en">Who's practising?</span></h2><button class="iconbtn" type="button" id="sheetClose" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="plist" id="sheetList"></div>
+  </div>
+</dialog>
+
 <footer><div class="wrap">
-  <p>ต้นแบบของนักเรียน ไม่ใช่อุปกรณ์การแพทย์ ไม่ได้แปลภาษามือไทย<span class="en">A student prototype, not a medical device. It does not translate Thai Sign Language; users choose what each gesture means.</span></p>
-  <nav aria-label="หน้าอื่นในเว็บนี้ / Other pages">
+  <p>ต้นแบบของนักเรียน ไม่ใช่อุปกรณ์การแพทย์ ไม่ได้แปลภาษามือไทย<span class="en" lang="en">A student prototype, not a medical device. It does not translate Thai Sign Language; users choose what each gesture means.</span></p>
+  <nav aria-label="หน้าอื่นในเว็บนี้">
     <a href="cards.html">การ์ดซ้อมตอบ</a>
     <a href="knn.html">kNN</a>
     <a href="imu.html">IMU</a>
@@ -537,7 +520,7 @@ const PATH = [
   { th: 'เช็กลิสต์วันแข่ง', en: 'The competition-day checklist', why: ['เตรียมของคืนก่อนแข่ง แล้วไล่เช็กอีกครั้ง 10 นาทีก่อนกรรมการมา', 'Pack the night before, then go through it again 10 minutes before the judges come.'], when: '03/01 และ 04/01', links: ['checklist'] },
 ];
 
-// short labels for the one-line rows (the long text lives in each row's details)
+// short labels for the one-line rows (the long text sits behind each row's i-button)
 const SH = {
   folder: 'ทุกไฟล์ในชุด', keysFolder: 'เฉลยและไฟล์ครู', start: 'ภาพรวมและตาราง', lessons: '7 บท พร้อมแบบฝึก', roles: 'สไลด์และจุดเช็กเวลา',
   audioFolder: 'MP3 ทุกส่วน', questions: 'คำถามกรรมการ 40 ใบ', scoring: 'ให้คะแนนตอนซ้อม', trouble: 'แก้ถุงมือและเดโม', quiz: 'เช็กความเข้าใจ',
@@ -545,8 +528,11 @@ const SH = {
   runsheet: 'แผนคาบ 29/12', linemsg: 'ข้อความในกลุ่ม', cards: 'ซ้อมทุกวัน ใช้ออฟไลน์ได้', divider: 'คู่กับบทที่ 2', knn: 'คู่กับบทที่ 3–4', imu: 'คู่กับบทที่ 6',
 };
 for (const [k, v] of Object.entries(SH)) F[k].sh = v;
-const PSHORT = { p1: 'ถุงมือ ชาร์จเต็ม', p2: 'power bank + สาย USB', p3: 'iPhone 1 + Android 1', p4: 'โน้ตบุ๊กที่มีสไลด์', p5: 'วิดีโอเดโมสำรอง (เปิดออฟไลน์)', p6: 'โปสเตอร์ที่พิมพ์แล้ว',
-  b1: 'ไฟ LED บนบอร์ดกะพริบ', b2: 'สไลด์เปิดไว้ที่หน้า 1', b3: 'คินใส่ถุงมือ สอนคำเดโมใหม่', b4: 'ลบคำ "ช่วยด้วย"', b5: 'เช็กระยะ: ท่าที่สอน < 450', b6: 'มือถือ A, B ต่อ SmartGlove', b7: 'จุดเขียว "ต่อถุงมือแล้ว"', b8: 'ยืนตามตำแหน่ง' };
+// names short enough for one line at 360 px
+Object.assign(F.divider, { th: 'ลองเล่น วงจรแบ่งแรงดัน' }); Object.assign(F.knn, { th: 'ลองเล่น kNN' }); Object.assign(F.imu, { th: 'ลองเล่น IMU' });
+Object.assign(F.exp, { th: '09 ทดลองผู้สวมเพิ่ม' }); Object.assign(F.linemsg, { th: '10 ข้อความ LINE ครู' }); Object.assign(F.cards, { th: 'แอปการ์ดซ้อมตอบ' });
+const PSHORT = { p1: 'ถุงมือ ชาร์จเต็ม', p2: 'power bank และสาย USB', p3: 'iPhone 1 และ Android 1', p4: 'โน้ตบุ๊กที่มีสไลด์', p5: 'วิดีโอเดโมสำรอง (เปิดออฟไลน์)', p6: 'โปสเตอร์ที่พิมพ์แล้ว',
+  b1: 'ไฟ LED บนบอร์ดกะพริบ', b2: 'สไลด์เปิดไว้ที่หน้า 1', b3: 'คินใส่ถุงมือ สอนคำเดโมใหม่', b4: 'ลบคำ "ช่วยด้วย"', b5: 'เช็กระยะ: ท่าที่สอนต่ำกว่า 450', b6: 'มือถือ A และ B ต่อ SmartGlove', b7: 'จุดเขียว "ต่อถุงมือแล้ว"', b8: 'ยืนตามตำแหน่ง' };
 
 // ---------- DOM helpers ----------
 function h(tag, attrs, ...kids) {
@@ -560,18 +546,25 @@ function h(tag, attrs, ...kids) {
   return e;
 }
 const SVGNS = 'http://www.w3.org/2000/svg';
-function icon(name) {
-  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+function icon(name, cls) {
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'i' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true');
   const u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
 }
-const en = (text) => h('span', { class: 'en', text });
-const ie = (text) => h('span', { class: 'ie', text });
+const en = (text) => h('span', { class: 'en', lang: 'en', text });
+const ie = (text) => h('span', { class: 'ie', lang: 'en', text });
 const avatar = (p, size) => h('span', { class: 'av' + (size ? ' ' + size : ''), 'data-p': p.id, 'aria-hidden': 'true', text: p.en[0] });
 const ext = (f) => f.site ? {} : { target: '_blank', rel: 'noopener' };
-// one-line row with its own disclosure: summary = short label + chevron, body = the long text
-const xrow = (label, ...body) => h('details', { class: 'x' }, h('summary', {}, h('span', { class: 'lbl' }, label), icon('down')), h('div', { class: 'xb' }, ...body));
+let uid = 0;
+// a round i-button and the explanation it opens; the explanation spans the row below
+function info(label, ...body) {
+  const id = 'x' + (++uid);
+  const box = h('div', { class: 'xb', id, hidden: '' }, ...body);
+  const btn = h('button', { class: 'info', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': `รายละเอียด: ${label}`,
+    onclick: () => { const o = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(o)); box.hidden = !o; } }, icon('info'));
+  return [btn, box];
+}
 
-// pill links; a Drive link carries a small "Drive" mark and says so to screen readers
+// pill links; a Drive link carries a small slate arrow (each section says once what the arrow means)
 function pill(key) {
   if (key === 'audioMine') {
     const p = byId(player);
@@ -580,10 +573,9 @@ function pill(key) {
   }
   return [pillOf(F[key])];
 }
-function pillOf(f, label, name, bare) {
-  const lab = label || f.lk, nm = name || lab;
-  return h('a', Object.assign({ class: 'lk', href: f.url, 'aria-label': f.site ? (name || null) : `${nm} (เปิดใน Drive / opens Drive)`, title: f.site ? null : 'เปิดใน Drive / opens Drive' }, ext(f)),
-    bare ? null : icon(f.icon), h('span', { text: lab }), f.site ? null : h('span', { class: 'dv', 'aria-hidden': 'true' }, 'Drive', icon('ext')));
+function pillOf(f) {
+  return h('a', Object.assign({ class: 'lk', href: f.url, 'aria-label': f.site ? null : `${f.lk}, เปิดใน Google Drive` }, ext(f)),
+    icon(f.icon), h('span', { text: f.lk }), f.site ? null : icon('ext', 'x'));
 }
 const pills = (keys) => keys.length ? h('div', { class: 'links' }, keys.flatMap(pill)) : null;
 
@@ -594,31 +586,78 @@ function daysTo(y, m, d) {
   return Math.round((Date.UTC(y, m, d) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
 }
 
-// ---------- section open/closed state ----------
+// ---------- ticks: today's tasks per player; the competition checklist per team ----------
+const TEAM = TICKS;   // 'vocare-hub:v1:ticks' keeps the shared competition-day ticks (ids c-…)
+const pTicks = (p) => `vocare-hub:v1:p:${p}:ticks`;
+// once: the task ticks from before players had their own move to the player on this phone
+function migrateTicks() {
+  if (!player || ls.get('vocare-hub:v1:ticksMoved', null)) return;
+  const shared = ls.get(TEAM, {}), mine = ls.get(pTicks(player), {});
+  let moved = 0;
+  for (const k of Object.keys(shared)) if (k.startsWith('t')) { mine[k] = shared[k]; delete shared[k]; moved++; }
+  ls.set(pTicks(player), mine); ls.set(TEAM, shared);
+  ls.set('vocare-hub:v1:ticksMoved', { to: player, n: moved });
+}
+const keyFor = (id) => id.startsWith('c-') ? TEAM : pTicks(player);
+const isTicked = (id) => !!ls.get(keyFor(id), {})[id];
+function setTick(id, on) { const k = keyFor(id), t = ls.get(k, {}); if (on) t[id] = 1; else delete t[id]; ls.set(k, t); }
+
+// a checklist row: the label (box + text) ticks; the i-button opens the long text
+function tickRow(id, short, body, links, tickable = true) {
+  const row = h('li', { class: 'task' + (tickable ? '' : ' plain') });
+  const [btn, box] = info(short, ...body);
+  if (tickable) {
+    const cb = h('input', { type: 'checkbox', id, 'data-tick': id });
+    cb.checked = isTicked(id); row.classList.toggle('done', cb.checked);
+    row.append(h('label', { class: 'tk', for: id }, cb, h('span', { class: 'lbl', text: short })));
+  } else row.append(h('div', { class: 'tk' }, h('span', { class: 'lbl', text: short })));
+  row.append(...[btn, links, box].filter(Boolean));
+  return row;
+}
+document.addEventListener('change', (e) => {
+  const id = e.target && e.target.dataset && e.target.dataset.tick; if (!id) return;
+  setTick(id, e.target.checked); e.target.closest('.task').classList.toggle('done', e.target.checked);
+  renderProgress();
+});
+
+// ---------- sections: open/closed kept on this phone ----------
 const OPEN = 'vocare-hub:v1:open';
+function setSec(sec, open, save) {
+  const b = sec.querySelector('h2.sh button'), body = $(b.getAttribute('aria-controls'));
+  b.setAttribute('aria-expanded', String(open)); body.hidden = !open;
+  const cur = sec.querySelector('.cur'); if (cur && cur.dataset.show) cur.hidden = open;
+  if (save) { const s = ls.get(OPEN, {}); if (open) s[sec.dataset.sec] = 1; else delete s[sec.dataset.sec]; ls.set(OPEN, s); }
+}
 function initSections() {
   const st = ls.get(OPEN, {}), comp = todayKey() === COMP;
-  document.querySelectorAll('details.s').forEach((d) => {
-    const k = d.dataset.sec;
-    d.open = (k === 'day' && comp) ? true : !!st[k];
-    d.addEventListener('toggle', () => { const s = ls.get(OPEN, {}); if (d.open) s[k] = 1; else delete s[k]; ls.set(OPEN, s); });
+  document.querySelectorAll('section.sec').forEach((sec) => {
+    const k = sec.dataset.sec;
+    setSec(sec, (k === 'day' && comp) ? true : !!st[k], false);
+    sec.querySelector('h2.sh button').addEventListener('click', (e) => setSec(sec, e.currentTarget.getAttribute('aria-expanded') !== 'true', !(k === 'day' && comp)));
   });
 }
 // in-page links (#day from a task) open the section they point at
 document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-  const t = document.querySelector(a.getAttribute('href')); const d = t && t.querySelector('details.s');
-  if (d && !d.open) d.open = true;
+  const t = document.querySelector(a.getAttribute('href')); if (t && t.classList.contains('sec')) setSec(t, true, true);
 });
 
-// ---------- header chip + countdown ----------
+// ---------- header chip, player sheet, countdown ----------
+const sheet = $('sheet');
 function renderChip() {
   const p = byId(player), chip = $('playerChip');
   chip.hidden = !p;
   if (!p) return;
   chip.replaceChildren(avatar(p, 'sm'), h('span', { text: p.th }), icon('down'));
-  chip.setAttribute('aria-label', `ผู้ซ้อม: ${p.th} แตะเพื่อเปลี่ยน / Player: ${p.en}, tap to switch`);
+  chip.setAttribute('aria-label', `ผู้ซ้อม: ${p.th} แตะเพื่อเปลี่ยน`);
 }
+const playerRows = (onPick) => PLAYERS.map((q) => h('button', { class: 'prow', type: 'button', 'data-player': q.id, 'aria-current': q.id === player ? 'true' : null, onclick: () => onPick(q.id) },
+  avatar(q), h('span', {}, h('span', { class: 'pname' }, q.th, ie(q.en)), h('span', { class: 'ppart', text: q.partTh })), icon(q.id === player ? 'check' : 'chev')));
+function pick(id) { setPlayer(id); migrateTicks(); if (sheet.open) sheet.close(); renderAll(); $('playerChip').focus({ preventScroll: true }); }
+function openSheet() { $('sheetList').replaceChildren(...playerRows(pick)); sheet.showModal(); sheet.querySelector('.prow[aria-current=true], .prow')?.focus(); }
+$('playerChip').onclick = openSheet;
+$('sheetClose').onclick = () => sheet.close();
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 function renderCountdown() {
   const n = daysTo(2027, 0, 4), cd = $('countdown');
   cd.hidden = n < 0;
@@ -626,135 +665,142 @@ function renderCountdown() {
   else if (n === 0) cd.replaceChildren(icon('cal'), h('span', {}, h('b', { text: 'วันนี้วันแข่ง TIESF' }), ie('Competition day')));
 }
 
-// ---------- today: who ----------
-let picking = false;
+// ---------- today ----------
 function renderWho() {
   const box = $('who'), p = byId(player);
-  if (p && !picking) {
+  if (p) {
     box.replaceChildren(
-      h('div', { class: 'row1' }, avatar(p), h('span', { class: 'hi' }, `สวัสดี ${p.th}`, ie(`Hi, ${p.en}`)),
-        h('button', { class: 'linkbtn', type: 'button', onclick: () => { picking = true; renderWho(); box.querySelector('.prow')?.focus(); } }, 'เปลี่ยนคน')),
-      h('p', { class: 'part' }, `พูด ${p.time} · ${p.partTh}`),
-      xrow('รายละเอียด / details',
-        h('p', {}, `Your part: ${p.partEn} (${p.time}).`),
-        h('p', {}, 'เรื่องที่ต้องรู้ลึก: ' + p.deepTh, en(`Know in depth: ${p.deepEn}. Everyone still needs the basics of every lesson.`))));
+      h('div', { class: 'row1' }, avatar(p), h('span', { class: 'hi' }, `สวัสดี ${p.th}`, ie(`Hi, ${p.en}`))),
+      // on the day itself and after it, the greeting is enough
+      ...(todayKey() >= COMP ? [] : [
+        h('p', { class: 'part' }, `พูด ${p.time} · ${p.partTh}`, en(`Your part: ${p.partEn}`)),
+        h('p', { class: 'part' }, h('b', { text: 'รู้ลึก: ' }), p.deepTh, en(`Know in depth: ${p.deepEn}`))]));
     return;
   }
-  box.replaceChildren(...[
-    h('p', { class: 'pickq' }, 'ใครใช้มือถือเครื่องนี้?', ie("Who's using this phone?")),
-    h('div', { class: 'plist' }, PLAYERS.map((q) => h('button', { class: 'prow', type: 'button', 'data-player': q.id, 'aria-current': q.id === player ? 'true' : null,
-      onclick: () => { setPlayer(q.id); picking = false; renderAll(); } },
-      avatar(q), h('span', {}, h('span', { class: 'pname' }, q.th, ie(q.en)), h('span', { class: 'ppart', text: q.partTh })),
-      icon(q.id === player ? 'check' : 'chev')))),
-    p ? h('button', { class: 'linkbtn', type: 'button', onclick: () => { picking = false; renderWho(); } }, 'ยกเลิก / Cancel') : null,
-  ].filter(Boolean));
-}
-
-// ---------- today: the day ----------
-function taskRows(day, tickable) {
-  const ticks = ls.get(TICKS, {});
-  return h('ul', { class: 'tasks' }, day.tasks.map((t, i) => {
-    const id = `t${day.key}-${i}`, body = [h('p', {}, t.th, en(t.en))];
-    if (!tickable) return h('li', { class: 'task plain' }, xrow(t.s[0], ...body), pills(t.links));
-    const cb = h('input', { type: 'checkbox', id, 'data-tick': id, 'aria-label': t.s[0] });
-    cb.checked = !!ticks[id];
-    return h('li', { class: 'task' }, cb, xrow(t.s[0], ...body), pills(t.links));
-  }));
-}
-function sendBox(day) {
-  return h('div', { class: 'send' }, icon('send'), h('div', {},
-    h('b', {}, 'ส่งครูวันนี้'),
-    h('ul', {}, day.send.map(([t, e]) => h('li', {}, t, ie(e)))),
-    day.due ? h('div', { class: 'tbd' }, icon('chat'), h('span', {}, 'เวลาส่งคลิป: ครูจะแจ้งในกลุ่ม LINE')) : null));
+  box.replaceChildren(h('p', { class: 'pickq' }, 'ใครกำลังซ้อม?', en("Who's practising?")), h('div', { class: 'plist' }, playerRows(pick)));
 }
 const mm = (day) => day.key > 20270000 ? '01' : '12';
-function dayHead(day, stTh, stEn) {
+function dayHead(day, stTh, stEn, progId) {
   return h('div', { class: 'dayhead' },
     h('div', { class: 'dbadge', 'aria-hidden': 'true' }, h('span', { text: day.mon }), h('b', { text: day.dd })),
-    h('div', {}, h('div', { class: 'dstate' }, `${stTh} · ${day.wTh} ${day.dd}/${mm(day)}`, ie(stEn)),
-      h('div', { class: 'dtitle' }, day.th, ie(day.en))));
+    h('div', {}, h('div', { class: 'dstate' }, `${stTh} · ${day.wTh} ${day.dd}/${mm(day)}`, ie(stEn), progId ? h('span', { class: 'prog', id: progId, style: 'margin-left:8px' }) : null),
+      h('div', { class: 'dtitle' }, day.th, en(day.en))));
 }
+const NOTE = () => h('p', { class: 'note' }, icon('ext'), 'ลิงก์ที่มีลูกศรนี้เปิดใน Google Drive', ie('opens Google Drive'));
+let todayDay = null;
 function renderToday() {
-  const k = todayKey(), body = $('todayBody'), compSec = $('day'), help = $('help');
-  body.replaceChildren();
-  if (k === COMP) body.append(compSec);
-  else if (compSec.nextElementSibling !== help) help.before(compSec);
-  if (k === COMP) {
-    body.prepend(h('div', { class: 'panel' }, dayHead(DAYS[5], 'วันนี้', 'Today'),
-      h('p', { class: 'note1' }, 'ทำตามเช็กลิสต์ข้างล่าง แตะเพื่อติ๊ก'), h('div', { style: 'height:14px' })));
-    return;
-  }
+  const k = todayKey(), body = $('todayBody'), compSec = $('day'), help = $('help'), path = $('path');
+  const H = $('todayH');
+  body.replaceChildren(); todayDay = null;
+  // on 04/01 the competition card and help come up to Today
+  compSec.classList.toggle('flat', k === COMP);   // on the day itself the card needs no second "วันแข่ง" heading
+  // with the section heading gone on 04/01, the checklist heading steps up a level (h1 > h2 > h3 stays in order)
+  const ch = compSec.querySelector('.ckh > :first-child'), want = k === COMP ? 'H2' : 'H3';
+  if (ch.tagName !== want) { const n = document.createElement(want); n.innerHTML = ch.innerHTML; ch.replaceWith(n); }
+  if (k === COMP) { body.append(compSec, help); }
+  else { if (help.parentNode !== path.parentNode || compSec.nextElementSibling !== help) { path.parentNode.append(compSec, help); } }
+  if (k === COMP) { H.replaceChildren('วันแข่ง', en('Competition day')); return; }
   if (k > COMP) {
+    H.replaceChildren('ขอบคุณ', en('Thank you'));
     body.append(h('div', { class: 'panel thanks' },
       h('p', { class: 'big' }, 'ขอบคุณที่ซ้อมกันมาตลอดนะ', ie('Thank you for all the practice.')),
       k <= AWARDS ? h('p', {}, 'ประกาศผลวันพุธที่ 06/01/2027', ie('Awards on 06/01/2027')) : null,
       h('p', { style: 'margin:0;color:var(--slate);font-size:14px' }, 'ไฟล์ทั้งหมดยังอยู่ข้างล่าง', ie('All the files are below.'))));
     return;
   }
+  H.replaceChildren('วันนี้ต้องทำ', en('Today'));
   let day, stTh, stEn, pre = null;
-  if (k < FIRST) {
+  const before = k < FIRST;
+  if (before) {
     day = DAYS[0]; const eve = k === 20261229;
-    stTh = eve ? 'พรุ่งนี้' : 'แผนแรก'; stEn = eve ? 'Next: tomorrow' : 'Next: the plan starts';
+    stTh = eve ? 'พรุ่งนี้' : 'แผนแรก'; stEn = eve ? 'next, tomorrow' : 'next, the plan starts';
     pre = eve
-      ? h('div', { class: 'note1' }, xrow('คืนนี้: เขียน P1/P2 แล้วส่งในกลุ่ม',
-          h('p', {}, 'วันนี้มีคาบกับครูแล้ว ถ้ายังไม่ได้เขียนคำตอบ P1/P2 ของตัวเอง (คำถามส่วนตัวในไฟล์ 05) ให้เขียนแล้วส่งในกลุ่ม พรุ่งนี้เริ่มซ้อมเองตามนี้', en('Class was today. If you have not written your P1 and P2 answers yet (the personal questions in file 05), write them and post them in the group. Tomorrow you start on your own with this plan.')), pills(['questions'])))
-      : h('p', { class: 'note1' }, 'ยังไม่ถึงวันเริ่มแผน เริ่มจากไฟล์ 01');
-  } else {
-    day = DAYS.find((d) => d.key === k); stTh = 'วันนี้'; stEn = 'Today';
-  }
-  body.append(h('div', { class: 'panel' }, dayHead(day, stTh, stEn), pre, taskRows(day, k >= FIRST), sendBox(day)));
+      ? [h('div', { class: 'note1' }, 'คืนนี้: เขียนคำตอบ P1/P2 ของตัวเอง (คำถามส่วนตัวในไฟล์ 05) แล้วส่งในกลุ่ม', en('Tonight: write your own P1 and P2 answers (the personal questions in file 05) and post them in the group. Tomorrow you start on your own with this plan.')),
+         h('div', { style: 'padding:8px 16px 0' }, pills(['questions']))]
+      : h('p', { class: 'note1' }, 'ยังไม่ถึงวันเริ่มแผน เริ่มจากไฟล์ 01', ie('Start with file 01'));
+  } else { day = DAYS.find((d) => d.key === k); stTh = 'วันนี้'; stEn = 'today'; todayDay = day; }
+  const tickable = !before && !!player;
+  const list = h('ul', { class: 'tasks' }, day.tasks.map((t, i) => {
+    const [first, ...rest] = t.links.flatMap(pill);
+    return tickRow(`t${day.key}-${i}`, t.s[0], [h('p', {}, t.th, en(t.en)), rest.length ? h('div', { class: 'links' }, rest) : null],
+      first ? h('div', { class: 'links' }, first) : null, tickable);
+  }));
+  body.append(h('div', { class: 'panel' }, dayHead(day, stTh, stEn, tickable ? 'todayProg' : null),
+    pre, (!before && !player) ? h('p', { class: 'note1' }, 'เลือกชื่อก่อน แล้วติ๊กงานที่ทำแล้วได้', ie('Pick your name to tick tasks')) : null,
+    list, h('div', { id: 'sendBox' }), NOTE()));
+  renderSendBox();
+}
+function renderSendBox() {
+  const box = $('sendBox'); if (!box) return;
+  const day = todayDay || DAYS[0], done = todayDay && player && tickCount(day) === day.tasks.length;
+  box.replaceChildren(h('div', { class: 'send' + (done ? ' ready' : '') }, icon(done ? 'check' : 'send'), h('div', {},
+    h('b', {}, done ? 'ครบแล้ว ส่งครู:' : 'ส่งครูวันนี้', done ? ie('All done. Send the teacher:') : ie('Send the teacher')),
+    h('ul', {}, day.send.map(([t, e]) => h('li', {}, t, ie(e)))),
+    day.due ? h('div', { class: 'tbd' }, icon('chat'), h('span', {}, 'เวลาส่งคลิป: ครูจะแจ้งในกลุ่ม LINE', ie('the teacher posts the clip deadline'))) : null)));
+}
+const tickCount = (day) => day.tasks.filter((_, i) => isTicked(`t${day.key}-${i}`)).length;
+function renderProgress() {
+  if (todayDay && $('todayProg')) $('todayProg').textContent = `ติ๊กแล้ว ${tickCount(todayDay)}/${todayDay.tasks.length}`;
+  renderSendBox();
+  const s = SETUP.filter(([k]) => isTicked('c-' + k)).length, p = PACK.filter(([k]) => isTicked('c-' + k)).length;
+  $('setupProg').textContent = `ติ๊กแล้ว ${s}/${SETUP.length}`;
+  $('packProg').textContent = `${p}/${PACK.length}`;
+  $('dayCnt').textContent = `${s + p}/${SETUP.length + PACK.length}`;
 }
 
 // ---------- study path ----------
 function curStep() {
   const k = todayKey();
-  if (k > COMP) return -1;
+  if (k > COMP) return 12;
   const map = { 20261229: 3, 20261230: 4, 20261231: 7, 20270101: 8, 20270102: 7, 20270103: 10, 20270104: 11 };
-  return k in map ? map[k] : (k < 20261229 ? 0 : -1);
+  return k in map ? map[k] : (k < 20261229 ? 0 : 0);
 }
-function stepRow(s, i, now) {
-  return h('li', { class: 'step' + (now ? ' now' : '') },
-    h('span', { class: 'n', 'aria-hidden': 'true', text: String(i + 1) }),
-    xrow(h('span', {}, h('span', { class: 'sr', text: `ขั้นที่ ${i + 1}: ` }), s.th),
-      h('p', {}, s.en), h('p', {}, s.why[0], en(s.why[1])), h('p', { style: 'color:var(--slate);font-size:14px' }, 'ใช้เมื่อไร / When: ' + s.when)),
-    pills(s.links));
+function stepRow(s, i, c) {
+  const past = i < c, now = i === c;
+  const [btn, box] = info(s.th, h('p', {}, s.en), h('p', {}, s.why[0], en(s.why[1])), h('p', { style: 'color:var(--slate);font-size:14px' }, 'ใช้เมื่อไร: ' + s.when));
+  return h('li', { class: 'step' + (now ? ' now' : '') + (past ? ' past' : '') },
+    h('span', { class: 'n' }, past ? icon('check') : String(i + 1), h('span', { class: 'sr', text: past ? `ขั้นที่ ${i + 1} ผ่านแล้ว` : `ขั้นที่ ${i + 1}` })),
+    h('span', { class: 'lbl', text: s.th }), btn, pills(s.links), box);
 }
 function renderPath() {
-  const c = curStep();
-  $('pathList').replaceChildren(...PATH.map((s, i) => stepRow(s, i, i === c)),
-    h('li', { class: 'step' }, h('span', { class: 'n', 'aria-hidden': 'true' }, icon('pen')),
-      xrow('ใช้ได้ทุกเมื่อ: 12 ตัวอย่าง · เฉลยแบบฝึก', h('p', {}, 'ไม่แน่ใจว่าจะกรอกแบบฟอร์มยังไง เปิดไฟล์ 12 ทำแบบฝึกท้ายบทเสร็จแล้วค่อยเปิดเฉลยแบบฝึก', en('Not sure how to fill a form? Open file 12. Finished a lesson\'s exercises? Then open the lesson answer key.'))),
-      pills(['examples', 'lessonsKey'])));
-  $('pathNow').hidden = c < 0;
-  $('pathNow').replaceChildren(...(c < 0 ? [] : [h('span', { class: 'tag', text: 'ขั้นตอนตอนนี้ / Now' }), h('ol', { class: 'rows' }, stepRow(PATH[c], c, true))]));
+  const c = curStep(), k = todayKey();
+  const [btn, box] = info('ใช้ได้ทุกเมื่อ', h('p', {}, 'ไม่แน่ใจว่าจะกรอกแบบฟอร์มยังไง เปิดไฟล์ 12 ทำแบบฝึกท้ายบทเสร็จแล้วค่อยเปิดเฉลยแบบฝึก', en('Not sure how to fill a form? Open file 12. Finished a lesson\'s exercises? Then open the lesson answer key.')));
+  $('pathList').replaceChildren(...PATH.map((s, i) => stepRow(s, i, c)),
+    h('li', { class: 'step' }, h('span', { class: 'n', 'aria-hidden': 'true' }, icon('pen')), h('span', { class: 'lbl', text: 'ใช้ได้ทุกเมื่อ: ตัวอย่างและเฉลยแบบฝึก' }), btn, pills(['examples', 'lessonsKey']), box));
+  $('pathCnt').textContent = c >= 12 ? '12/12' : `${c + 1}/12`;
+  // the "now" preview only when Today does not already show it (before the plan starts)
+  const show = k < FIRST && c < 12, cur = $('pathNow');
+  cur.dataset.show = show ? '1' : '';
+  cur.hidden = !show || $('path').querySelector('h2.sh button').getAttribute('aria-expanded') === 'true';
+  cur.replaceChildren(...(show ? [h('span', { class: 'tag', text: 'ขั้นตอนตอนนี้' }), h('ol', { class: 'rows' }, stepRow(PATH[c], c, c))] : []));
 }
 
 // ---------- whole plan ----------
 function renderPlan() {
-  const k = todayKey();
-  $('planList').replaceChildren(...DAYS.map((d) => {
-    const isToday = d.key === k, past = k > d.key;
+  const k = todayKey(); let idx = 0;
+  $('planList').replaceChildren(...DAYS.map((d, n) => {
+    const isToday = d.key === k, past = k > d.key; if (isToday) idx = n + 1;
+    const [btn, box] = info(d.th, h('ul', {}, d.tasks.map((t) => h('li', {}, t.s[0], ie(t.s[1])))),
+      h('p', {}, 'ส่งครู: ' + d.send.map((x) => x[0]).join(' · '), en('Send: ' + d.send.map((x) => x[1]).join(', '))));
     return h('li', { class: 'pday', 'aria-current': isToday ? 'date' : null },
       h('div', { class: 'pd' }, h('b', { text: `${d.dd}/${mm(d)}` }), h('span', { text: d.wTh })),
-      xrow(h('span', {}, d.th, isToday ? h('span', { class: 'tg', text: 'วันนี้' }) : null,
-          past ? h('span', { class: 'dn' }, icon('check'), h('span', { class: 'sr', text: 'ผ่านแล้ว / Done' })) : null),
-        h('p', {}, d.en),
-        h('ul', {}, d.tasks.map((t) => h('li', {}, t.s[0], ie(t.s[1])))),
-        h('p', {}, 'ส่งครู: ' + d.send.map((x) => x[0]).join(' · '), en('Send: ' + d.send.map((x) => x[1]).join(' · ')))));
+      h('span', { class: 'lbl' }, d.th, isToday ? h('span', { class: 'tg', text: 'วันนี้' }) : null,
+        past ? h('span', { class: 'dn' }, icon('check'), h('span', { class: 'sr', text: 'ผ่านแล้ว' })) : null, en(d.en)),
+      btn, box);
   }));
+  $('planCnt').textContent = idx ? `${idx}/6` : (k > COMP ? '6/6' : '6');
 }
 
-// ---------- files ----------
-// a file row: the summary holds icon + name + short label; the open button sits at the top right
-const xrowI = (ic, label, ...body) => h('details', { class: 'x' }, h('summary', {}, h('span', { class: 'ic' }, icon(ic)), h('span', { class: 'lbl' }, label), icon('down')), h('div', { class: 'xb' }, ...body));
-function frow(f, mine) {
+// ---------- files: groups are subheadings; each row is the link ----------
+function frow(f) {
+  const [btn, box] = info(f.th, h('p', {}, f.en),
+    h('dl', {}, h('dt', { text: 'ใช้ทำอะไร' }), h('dd', {}, f.for[0], en(f.for[1])), h('dt', { text: 'ใช้เมื่อไร' }), h('dd', {}, f.when[0], en(f.when[1]))));
   return h('li', { class: 'frow' },
-    xrowI(f.icon, h('span', {}, h('b', {}, f.th, mine ? h('span', { class: 'mine', text: 'ของเธอ' }) : null), h('small', { text: f.sh })),
-      h('p', {}, f.en),
-      h('dl', {},
-        h('dt', { text: 'ใช้ทำอะไร / What it\'s for' }), h('dd', {}, f.for[0], en(f.for[1])),
-        h('dt', { text: 'ใช้เมื่อไร / When' }), h('dd', {}, f.when[0], en(f.when[1])))),
-    pillOf(f, 'เปิด', `เปิด ${f.th}`, true));
+    h('a', Object.assign({ class: 'fa', href: f.url, 'aria-label': `${f.th}${f.site ? '' : ', เปิดใน Google Drive'}` }, ext(f)),
+      h('span', { class: 'ic' }, icon(f.icon)),
+      h('span', {}, h('b', {}, f.th, f.mine ? h('span', { class: 'mine', text: 'ของเธอ' }) : null), h('small', { text: f.sh })),
+      icon(f.site ? 'chev' : 'ext')),
+    btn, box);
 }
 function audioList() {
   const p = byId(player);
@@ -766,94 +812,91 @@ function audioList() {
   if (!p) return { top: [full, ...PLAYERS.flatMap((q) => [mk(q, 100), mk(q, 125)])], rest: [] };
   return { top: [Object.assign(mk(p, 100), { mine: 1 }), Object.assign(mk(p, 125), { mine: 1 }), full], rest: PLAYERS.filter((q) => q.id !== p.id).flatMap((q) => [mk(q, 100), mk(q, 125)]) };
 }
-const rows = (list) => h('ul', { class: 'rows' }, list.map((f) => frow(f, f.mine)));
-function group(th, e, n, ...kids) {
-  return h('details', { class: 'x g' }, h('summary', {}, h('span', { class: 'lbl' }, th, ie(e)), h('span', { class: 'cnt', text: String(n) }), icon('down')), ...kids);
-}
+const rows = (list) => h('ul', { class: 'rows' }, list.map(frow));
 function renderFiles() {
   const a = audioList();
-  const talk = [F.roles, F.audioFolder, ...a.top, F.scoring];
-  const talkKids = [rows(talk)];
-  if (a.rest.length) talkKids.push(h('details', { class: 'x more' }, h('summary', {}, h('span', { class: 'lbl' }, 'ไฟล์เสียงของเพื่อน', ie("Teammates' audio")), h('span', { class: 'cnt', style: 'font-size:13px;color:var(--slate)', text: String(a.rest.length) }), icon('down')), rows(a.rest)));
-  talkKids.push(h('div', { class: 'line1', style: 'border-top:1px solid var(--line)' }, h('span', { class: 'ic' }, icon('chat')),
-    h('span', {}, 'สไลด์และบทพูด: ครูส่งในกลุ่ม LINE', ie('Slides and script: the teacher posts them in LINE'))));
+  const talk = [rows([F.roles, F.audioFolder, ...a.top])];
+  if (a.rest.length) talk.push(h('p', { class: 'sub' }, 'ไฟล์เสียงของเพื่อน', ie("Teammates' audio")), rows(a.rest));
+  talk.push(rows([F.scoring]), h('p', { class: 'line1' }, h('span', { class: 'ic' }, icon('chat')), h('span', {}, 'สไลด์และบทพูด: ครูส่งในกลุ่ม LINE', ie('Slides and script: the teacher posts them in LINE'))));
   const G = [
-    ['เริ่มและเรียน', 'Start and learn', [F.start, F.lessons, F.divider, F.knn, F.imu]],
-    ['ซ้อมพูด', 'Practise the talk', talk.concat(a.rest), talkKids],
-    ['ซ้อมตอบกรรมการ', 'Judge questions', [F.questions, F.cards, F.explain]],
-    ['เช็กตัวเอง', 'Check yourself', [F.quiz]],
-    ['เฉลย', 'Answer keys', [F.lessonsKey, F.quizKey], [
+    ['เริ่มและเรียน', 'Start and learn', 5, [rows([F.start, F.lessons, F.divider, F.knn, F.imu])]],
+    ['ซ้อมพูด', 'Practise the talk', 3 + a.top.length + a.rest.length, talk],
+    ['ซ้อมตอบกรรมการ', 'Judge questions', 3, [rows([F.questions, F.cards, F.explain])]],
+    ['เช็กตัวเอง', 'Check yourself', 1, [rows([F.quiz])]],
+    ['เฉลย', 'Answer keys', 2, [
       h('p', { class: 'gline' }, icon('key'), h('span', {}, 'ทำแบบฝึกหรือ quiz เองก่อน แล้วค่อยเปิดเฉลย', ie('Try it yourself first, then open the key.'))),
       h('p', { class: 'gline' }, icon('lock'), h('span', {}, h('b', { text: 'อย่าเปิดเฉลย Quiz B ก่อนวันที่ 03/01' }), ie("Don't open the Quiz B key before 03/01."))),
       rows([F.lessonsKey, F.quizKey])]],
-    ['เดโมและแบบฟอร์ม', 'Demo and forms', [F.trouble, F.examples, F.exp]],
-    ['ไฟล์ครู', 'Teacher files', [F.runsheet, F.linemsg]],
-    ['โฟลเดอร์', 'Folders', [F.folder, F.keysFolder]],
+    ['เดโมและแบบฟอร์ม', 'Demo and forms', 3, [rows([F.trouble, F.examples, F.exp])]],
+    ['ไฟล์ครู', 'Teacher files', 2, [rows([F.runsheet, F.linemsg])]],
+    ['โฟลเดอร์', 'Folders', 2, [rows([F.folder, F.keysFolder])]],
   ];
   let total = 0;
-  $('fileGroups').replaceChildren(...G.map(([th, e, list, kids]) => { total += list.length; return group(th, e, list.length, ...(kids || [rows(list)])); }));
-  $('fileCount').textContent = `${total} รายการ`;
+  $('fileGroups').replaceChildren(...G.map(([th, e, n, kids]) => { total += n; return h('div', { class: 'fgroup' }, h('h3', {}, th, en(e)), ...kids); }));
+  $('fileCount').textContent = String(total);
 }
 
 // ---------- what to send ----------
+function srow(ic, th, e, body, link) {
+  const [btn, box] = info(th, h('p', {}, e), ...body);
+  return h('li', { class: 'srow' }, h('span', { class: 'ic' }, icon(ic)), h('span', { class: 'st', text: th }), btn, link ? pills([link]) : null, box);
+}
 function renderSend() {
-  const item = (ic, th, e, body, links, tbd) => h('li', { class: 'frow' + (links ? '' : ' nolink') },
-    xrowI(ic, h('span', {}, h('b', { text: th })), h('p', {}, e), ...body.map(([t, x]) => h('p', {}, t, en(x))),
-      tbd ? h('p', { class: 'tbd' }, icon('chat'), h('span', {}, tbd[0], en(tbd[1]))) : null),
-    links ? pillOf(F[links], 'เปิด', `เปิด ${F[links].th}`, true) : null);
+  const P2 = (rowsTh) => rowsTh.map(([t, x]) => h('p', {}, t, en(x)));
   $('sendList').replaceChildren(
-    item('video', 'คลิปซ้อมเต็มรอบ 31/12, 02/01', 'Rehearsal clips', [
+    srow('video', 'คลิปซ้อมเต็มรอบ 31/12 และ 02/01', 'Rehearsal clips', P2([
       ['พฤหัส 31/12: ซ้อม 7 นาทีพร้อมเดโม 1 คลิป (ทั้งทีม) และรูปแบบให้คะแนน', 'Thu 31/12: one 7-minute run with the demo (whole team) and a photo of the scoring sheet'],
       ['เสาร์ 02/01: ซ้อมเต็มรอบต่อด้วยถามตอบ 8 นาที 1 คลิป', 'Sat 02/01: one full run followed by 8 minutes of Q&A'],
-      ['ตั้งมือถือแนวนอน ให้เห็นทั้ง 3 คนและจอมือถือที่ใช้เดโม อัดรวดเดียวจนจบ ไม่ต้องตัดต่อ', 'Phone sideways, all three of you and the demo phone screen in frame, one take, no editing']],
-      'scoring', ['ส่งภายในกี่โมง: ครูจะแจ้งในกลุ่ม LINE', 'The deadline: the teacher will post this in LINE']),
-    item('video', 'คลิปอธิบายกลับ วันละ 2', 'Explain-back clips', [
-      ['คนละ 2 คลิปต่อวัน ตั้งแต่ 30/12 ถึง 02/01 คลิปละไม่เกิน 30 วินาที พูดอังกฤษโดยไม่อ่าน ถึง 02/01 ควรมี 8 คลิปขึ้นไป', '2 clips each per day from 30/12 to 02/01, up to 30 seconds, in English, without reading. 8 or more each by 02/01']], 'explain'),
-    item('quiz', 'คำตอบ Quiz A และ B', 'Quiz A and Quiz B answers', [
+      ['ตั้งมือถือแนวนอน ให้เห็นทั้ง 3 คนและจอมือถือที่ใช้เดโม อัดรวดเดียวจนจบ ไม่ต้องตัดต่อ', 'Phone sideways, all three of you and the demo phone screen in frame, one take, no editing'],
+      ['ส่งภายในกี่โมง: ครูจะแจ้งในกลุ่ม LINE', 'The deadline: the teacher will post this in LINE']]), 'scoring'),
+    srow('video', 'คลิปอธิบายกลับ วันละ 2 คลิป', 'Explain-back clips', P2([
+      ['คนละ 2 คลิปต่อวัน ตั้งแต่ 30/12 ถึง 02/01 คลิปละไม่เกิน 30 วินาที พูดอังกฤษโดยไม่อ่าน ถึง 02/01 ควรมี 8 คลิปขึ้นไป', '2 clips each per day from 30/12 to 02/01, up to 30 seconds, in English, without reading. 8 or more each by 02/01']]), 'explain'),
+    srow('quiz', 'คำตอบ Quiz A และ B', 'Quiz A and Quiz B answers', P2([
       ['โพสต์ในกลุ่มแบบ 1-3, 2-1, … (ข้อ 1 ตอบ 3 ข้อ 2 ตอบ 1) ส่งแล้วค่อยเปิดเฉลย', 'Post them in the group like 1-3, 2-1, … (question 1, answer 3). Then open the key'],
-      ['Quiz A: ถ้ายังไม่ได้ส่ง ส่งได้เลย · Quiz B: อาทิตย์ 03/01 พร้อมคะแนนของแต่ละคน', "Quiz A: if you haven't posted yet, post now · Quiz B: Sunday 03/01, with each person's score"]], 'quiz'),
-    item('pen', 'คำตอบ P1/P2', 'P1 and P2 answers', [
-      ['คำถามส่วนตัว P1 และ P2 ในไฟล์ 05 เขียนคำตอบของตัวเองแล้วโพสต์ในกลุ่ม', 'The personal questions P1 and P2 in file 05. Write your own answers and post them in the group']], 'questions'),
-    item('image', 'แคปแอปการ์ด ทุกคืน', 'A cards-app screenshot every night', [
-      ['ก่อนนอนทุกคืน 30/12 ถึง 03/01 แคปหน้าแรกของแอปการ์ด หน้าที่เห็น "จำได้ X/N" ของแต่ละชุด แล้วส่งในกลุ่ม', 'Every night from 30/12 to 03/01, screenshot the cards-app home, where each deck shows "Got it X/N", and post it']], 'cards'),
-    item('doc', 'ผลทดลองเพิ่ม (ถ้าครูสั่ง)', 'Optional: extra test results', [
-      ['เฉพาะเมื่อครูบอกให้ทดลองตามไฟล์ 09: ส่งไฟล์ CSV กับรูปใบบันทึก', 'Only if the teacher asks for the file 09 test: send the CSV file and a photo of the record sheet']], 'exp'),
+      ['Quiz A: ถ้ายังไม่ได้ส่ง ส่งได้เลย · Quiz B: อาทิตย์ 03/01 พร้อมคะแนนของแต่ละคน', "Quiz A: if you haven't posted yet, post now. Quiz B: Sunday 03/01, with each person's score"]]), 'quiz'),
+    srow('pen', 'คำตอบ P1/P2', 'P1 and P2 answers', P2([
+      ['คำถามส่วนตัว P1 และ P2 ในไฟล์ 05 เขียนคำตอบของตัวเองแล้วโพสต์ในกลุ่ม', 'The personal questions P1 and P2 in file 05. Write your own answers and post them in the group']]), 'questions'),
+    srow('image', 'แคปแอปการ์ด ทุกคืน', 'A cards-app screenshot every night', P2([
+      ['ก่อนนอนทุกคืน 30/12 ถึง 03/01 แคปหน้าแรกของแอปการ์ด หน้าที่เห็น "จำได้ X/N" ของแต่ละชุด แล้วส่งในกลุ่ม', 'Every night from 30/12 to 03/01, screenshot the cards-app home, where each deck shows "Got it X/N", and post it']]), 'cards'),
+    srow('doc', 'ผลทดลองเพิ่ม (ถ้าครูสั่ง)', 'Optional: extra test results', P2([
+      ['เฉพาะเมื่อครูบอกให้ทดลองตามไฟล์ 09: ส่งไฟล์ CSV กับรูปใบบันทึก', 'Only if the teacher asks for the file 09 test: send the CSV file and a photo of the record sheet']]), 'exp'),
   );
 }
 
-// ---------- competition-day checklist ----------
+// ---------- competition-day checklist (one card) ----------
 function renderChecks() {
-  const ticks = ls.get(TICKS, {});
-  const fill = (id, list) => $(id).replaceChildren(...list.map(([k, t, e]) => {
-    const cb = h('input', { type: 'checkbox', id: 'c-' + k, 'data-tick': 'c-' + k, 'aria-label': PSHORT[k] }); cb.checked = !!ticks['c-' + k];
-    return h('li', { class: 'task' }, cb, xrow(PSHORT[k], h('p', {}, t, en(e))));
-  }));
-  fill('packList', PACK); fill('setupList', SETUP);
+  const fill = (id, list) => $(id).replaceChildren(...list.map(([k, t, e]) => tickRow('c-' + k, PSHORT[k], [h('p', {}, t, en(e))], null, true)));
+  fill('setupList', SETUP); fill('packList', PACK);
+  // the day before, the pack list is the job: open it
+  if (todayKey() === 20270103) $('packD').open = true;
 }
-document.addEventListener('change', (e) => {
-  const id = e.target && e.target.dataset && e.target.dataset.tick; if (!id) return;
-  const ticks = ls.get(TICKS, {}); if (e.target.checked) ticks[id] = 1; else delete ticks[id]; ls.set(TICKS, ticks);
-});
+let undoT = 0, undoData = null;
 $('clearTicks').onclick = () => {
-  const ticks = ls.get(TICKS, {}); for (const k of Object.keys(ticks)) if (k.startsWith('c-')) delete ticks[k]; ls.set(TICKS, ticks);
-  document.querySelectorAll('#packList input, #setupList input').forEach((c) => { c.checked = false; });
+  const t = ls.get(TEAM, {}); undoData = {};
+  for (const k of Object.keys(t)) if (k.startsWith('c-')) { undoData[k] = t[k]; delete t[k]; }
+  ls.set(TEAM, t); renderChecks(); renderProgress();
+  $('undoBox').hidden = false; clearTimeout(undoT); undoT = setTimeout(() => { $('undoBox').hidden = true; undoData = null; }, 5000);
+};
+$('undoBtn').onclick = () => {
+  if (!undoData) return;
+  const t = ls.get(TEAM, {}); Object.assign(t, undoData); ls.set(TEAM, t); undoData = null;
+  clearTimeout(undoT); $('undoBox').hidden = true; renderChecks(); renderProgress(); $('clearTicks').focus();
 };
 
 // ---------- help ----------
 function renderHelp() {
-  const row = (ic, th, e, link) => h('li', { class: 'frow' + (link ? '' : ' nolink') }, xrowI(ic, h('span', {}, h('b', { text: th })), h('p', {}, e)), link ? pillOf(F[link], 'เปิด', 'เปิด 07 แก้ปัญหา', true) : null);
+  const row = (ic, th, e, link) => h('li', { class: 'srow' + (link ? '' : ' plain') }, h('span', { class: 'ic' }, icon(ic)), h('span', { class: 'st' }, th, ie(e)), link ? h('span') : null, link ? pills([link]) : null);
   $('helpList').replaceChildren(
-    row('wrench', 'ถุงมือมีปัญหา → เปิด 07 ก่อน', 'Glove problem? Open file 07, troubleshooting, first.', 'trouble'),
+    row('wrench', 'ถุงมือมีปัญหา เปิด 07 ก่อน', 'Glove problem? Open file 07 first.', 'trouble'),
     row('chat', 'ยังไม่ได้ ทักครูในกลุ่ม', 'Still stuck: message the teacher in the group.'),
     row('lock', 'ลืมรหัส WiFi: ทักครูแชตส่วนตัว', "Forgot the glove's WiFi password? Message the teacher privately. Never post it in the group."),
   );
 }
 
-function renderAll() { player = readPlayer(); renderChip(); renderCountdown(); renderWho(); renderToday(); renderPath(); renderPlan(); renderFiles(); renderSend(); renderChecks(); renderHelp(); }
-$('playerChip').onclick = () => { picking = true; renderWho(); $('today').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('who').querySelector('.prow')?.focus({ preventScroll: true }); };
+function renderAll() { player = readPlayer(); migrateTicks(); renderChip(); renderCountdown(); renderWho(); renderToday(); renderPath(); renderPlan(); renderFiles(); renderSend(); renderChecks(); renderHelp(); renderProgress(); }
 // keep in step with cards.html: back/forward cache and other tabs
 window.addEventListener('pageshow', (e) => { if (e.persisted) renderAll(); });
-window.addEventListener('storage', (e) => { if (e.key === KEY) { picking = false; renderAll(); } });
+window.addEventListener('storage', (e) => { if (e.key === KEY) renderAll(); });
 initSections();
 renderAll();
 })();

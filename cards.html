@@ -18,39 +18,9 @@
 <link rel="apple-touch-icon" href="cards-icon-180.png">
 <link rel="preload" href="fonts/ibm-plex-sans-thai-400-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-/* Brand webfonts, self-hosted from the VoCare brand kit (reference/tiesf-prototype/brand/fonts). */
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-thai-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-thai-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-thai.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/ibm-plex-sans-thai-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;font-display:swap;src:url("fonts/plus-jakarta-sans-400-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-
-/* Five-Bar Voice tokens. Light is the default; dark follows the phone and uses Night and Indigo. */
-:root{color-scheme:light;
-  --bg:#F8F6F1;--surface:#FFFFFF;--mist:#F2F0EB;--stone:#E6E2D8;--ink:#181A1F;--head:#1E2A4A;--slate:#5A6270;
-  --pine:#1F6E4A;--pine-bar:#1F6E4A;--on-pine:#FFFFFF;--on-pine-2:#D5EBDF;
-  --acc:#C85A32;--acc-deep:#A8492A;--on-acc-2:#F9E3D9;
-  --solid:#1E2A4A;--on-solid:#FFFFFF;--on-solid-2:#C9CFDC;
-  --track:#E6E2D8;--line:#E6E2D8;--scrim:rgba(16,23,43,.42);
-  --shadow:0 1px 2px rgba(16,23,43,.06),0 12px 32px -12px rgba(16,23,43,.18);
-  --av-oshi:#A8492A;--av-oshi-fg:#FFFFFF;--av-kin:#1E2A4A;--av-kin-fg:#FFFFFF;--av-idea:#E6E2D8;--av-idea-fg:#1E2A4A;
-  --head-font:"Plus Jakarta Sans","IBM Plex Sans Thai",system-ui,sans-serif;
-  --body-font:"IBM Plex Sans Thai","Plus Jakarta Sans",system-ui,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --r-s:10px;--r-m:18px;--r-l:28px;
-}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
-  --bg:#10172B;--surface:#1E2A4A;--mist:#27355A;--stone:#33426B;--ink:#F8F6F1;--head:#F8F6F1;--slate:#C9CFDC;
-  --pine-bar:#3E9B6E;--on-acc-2:#F9E3D9;
-  --solid:#F8F6F1;--on-solid:#10172B;--on-solid-2:#3A4560;
-  --track:#33426B;--line:#2C3A60;--scrim:rgba(5,8,18,.62);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -14px rgba(0,0,0,.6);
-  --av-oshi:#F0A07F;--av-oshi-fg:#10172B;--av-kin:#C9CFDC;--av-kin-fg:#10172B;--av-idea:#3A4A78;--av-idea-fg:#F8F6F1;
-}}
-
+/* Fonts, tokens and base styles: site.css (shared with the hub and the playgrounds). */
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:var(--stone) var(--bg);scrollbar-width:thin}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body-font);overflow-x:clip;caret-color:var(--acc)}
@@ -67,12 +37,16 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .en{display:block;font-size:.8em;line-height:1.35;color:var(--slate);font-weight:400}
 .legacy .en,.notice .en,.countdown .en,.hint .en{font-size:13px}
 .num{font-variant-numeric:tabular-nums}
-.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- header ---------- */
+.hubl{flex:none;margin-left:-12px;color:var(--head)}
+.sbr{display:flex;align-items:center;gap:2px;justify-self:end}
+.sbr .hubl{margin:0 -8px 0 0}
+.pickhead .hubl{margin-right:-4px}
 header.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+header.top .brand{margin-right:auto}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 6px 6px 0;min-height:48px;text-align:left;color:var(--head);border-radius:var(--r-s)}
 .brand .mark{width:30px;height:27px;flex:none}
 .brand b{display:block;font-weight:600;font-size:16px;line-height:1.2}
@@ -204,7 +178,7 @@ p{margin:0 0 10px}
 /* ---------- study ---------- */
 #v-study{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .sbar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
-.sbar .wrap{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;min-height:60px}
+.sbar .wrap{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;min-height:60px}
 .sbar .iconbtn{margin-left:-8px}
 .spos{text-align:center;line-height:1.2}
 .spos b{display:block;font:700 18px/1.2 var(--head-font);color:var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -310,11 +284,13 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2v.1"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6"/><path d="M10 3.5h4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 11L12 4.5 19.5 11"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
 </svg>
 
 <header class="top"><div class="wrap">
-  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก / Home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>การ์ดซ้อมตอบ</b><span class="en">Practice cards</span></span></button>
+  <a class="iconbtn hubl" href="./" aria-label="ศูนย์ซ้อม VoCare"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></a>
+  <button class="brand" id="homeBtn" type="button" aria-label="หน้าแรก / Home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span><b>การ์ดซ้อมตอบ</b><span class="en" lang="en">Practice cards</span></span></button>
   <div class="tr">
     <button class="iconbtn" id="helpBtn" type="button" aria-label="วิธีใช้ / Help"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
     <button class="pchip" id="playerChip" type="button" aria-haspopup="dialog"></button>
@@ -323,9 +299,9 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
 
 <main>
   <section id="v-pick" class="wrap" hidden aria-labelledby="pickTitle">
-    <div class="pickhead"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>VoCare · การ์ดซ้อมตอบ</div>
-    <h1 id="pickTitle">ใครกำลังซ้อม?<span class="en">Who's practising?</span></h1>
-    <p class="legacy" id="legacyNote" hidden>เครื่องนี้มีความคืบหน้าเดิมอยู่ จะย้ายไปให้คนแรกที่เลือก<span class="en">This phone has earlier progress. It goes to the first person you pick.</span></p>
+    <div class="pickhead"><a class="iconbtn hubl" href="./" aria-label="ศูนย์ซ้อม VoCare"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></a><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>VoCare · การ์ดซ้อมตอบ</div>
+    <h1 id="pickTitle">ใครกำลังซ้อม?<span class="en" lang="en">Who's practising?</span></h1>
+    <p class="legacy" id="legacyNote" hidden>เครื่องนี้มีความคืบหน้าเดิมอยู่ จะย้ายไปให้คนแรกที่เลือก<span class="en" lang="en">This phone has earlier progress. It goes to the first person you pick.</span></p>
     <div class="plist" id="pickList"></div>
     <div class="pickfoot"><p class="hint">แต่ละคนมีความคืบหน้าของตัวเอง ใช้มือถือเครื่องเดียวกันได้<br>Each player keeps their own progress, so you can share one phone.</p></div>
   </section>
@@ -345,22 +321,22 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
     <h1 id="setupTitle"></h1>
     <div class="setprog" id="setupProg"></div>
     <div id="personBlock">
-      <h2>การ์ดที่จะซ้อม<span class="en">Cards to practise</span></h2>
+      <h2>การ์ดที่จะซ้อม<span class="en" lang="en">Cards to practise</span></h2>
       <div class="seg" id="scopeSeg"></div>
       <p class="hint" id="personHint"></p>
     </div>
-    <h2>กลุ่ม<span class="en">Group</span></h2>
+    <h2>กลุ่ม<span class="en" lang="en">Group</span></h2>
     <div class="chips" id="groupChips"></div>
     <div class="toggles">
-      <button class="toggle" type="button" role="switch" id="shuffleT" aria-checked="false"><span>สลับลำดับการ์ด<span class="en">Shuffle</span></span><span class="sw" aria-hidden="true"></span></button>
-      <button class="toggle" type="button" role="switch" id="timerT" aria-checked="false"><span>จับเวลาตอบ 30 วินาที<span class="en">30-second answer timer</span></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="toggle" type="button" role="switch" id="shuffleT" aria-checked="false"><span>สลับลำดับการ์ด<span class="en" lang="en">Shuffle</span></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="toggle" type="button" role="switch" id="timerT" aria-checked="false"><span>จับเวลาตอบ 30 วินาที<span class="en" lang="en">30-second answer timer</span></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <p class="note" id="deckNote" hidden></p>
     <div class="resetzone">
       <button class="ghost" type="button" id="resetBtn"><span id="resetLabel"></span></button>
       <div class="confirm" id="resetBox" role="alertdialog" aria-labelledby="resetQ" hidden>
         <p id="resetQ"></p>
-        <div class="row"><button class="no" type="button" id="resetNo">ไม่ล้าง<span class="en">Keep it</span></button><button class="yes" type="button" id="resetYes">ล้างเลย<span class="en">Clear</span></button></div>
+        <div class="row"><button class="no" type="button" id="resetNo">ไม่ล้าง<span class="en" lang="en">Keep it</span></button><button class="yes" type="button" id="resetYes">ล้างเลย<span class="en" lang="en">Clear</span></button></div>
       </div>
       <p class="status" id="resetStatus" role="status"></p>
     </div>
@@ -372,59 +348,59 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
       <div class="wrap">
         <button class="iconbtn" type="button" id="stopBtn" aria-label="เลิกรอบนี้ / Stop this round"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
         <div class="spos" id="spos" aria-live="polite"></div>
-        <span id="studyAv"></span>
+        <span class="sbr"><span id="studyAv"></span><a class="iconbtn hubl" href="./" aria-label="ศูนย์ซ้อม VoCare"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></a></span>
       </div>
       <div class="bar" id="sbarFill" role="progressbar" aria-valuemin="0" aria-label="ผ่านแล้วในรอบนี้ / Cleared this round"><i></i></div>
     </div>
     <div class="stage wrap">
       <div class="card" id="card" tabindex="0" role="group" aria-roledescription="การ์ด / card"></div>
       <div class="actions" id="actions">
-        <button class="flip" type="button" id="flipBtn">พลิกการ์ด<span class="en">Flip</span></button>
-        <button class="again" type="button" id="againBtn" hidden>ยังไม่ได้<span class="en">Again</span></button>
-        <button class="got" type="button" id="gotBtn" hidden>จำได้แล้ว<span class="en">Got it</span></button>
+        <button class="flip" type="button" id="flipBtn">พลิกการ์ด<span class="en" lang="en">Flip</span></button>
+        <button class="again" type="button" id="againBtn" hidden>ยังไม่ได้<span class="en" lang="en">Again</span></button>
+        <button class="got" type="button" id="gotBtn" hidden>จำได้แล้ว<span class="en" lang="en">Got it</span></button>
       </div>
     </div>
   </section>
 
   <section id="v-done" class="wrap" hidden>
-    <h1 id="doneTitle">ครบรอบนี้แล้ว<span class="en">Round done</span></h1>
+    <h1 id="doneTitle">ครบรอบนี้แล้ว<span class="en" lang="en">Round done</span></h1>
     <div class="tally">
-      <div class="t-got"><b id="doneGot"></b><span>จำได้เลย<span class="en">Got it first time</span></span></div>
-      <div class="t-again"><b id="doneAgainN"></b><span>ต้องซ้อมอีก<span class="en">To repeat</span></span></div>
+      <div class="t-got"><b id="doneGot"></b><span>จำได้เลย<span class="en" lang="en">Got it first time</span></span></div>
+      <div class="t-again"><b id="doneAgainN"></b><span>ต้องซ้อมอีก<span class="en" lang="en">To repeat</span></span></div>
     </div>
     <div id="repBlock">
-      <h2>ใบที่ต้องซ้อมอีก<span class="en">Cards to repeat</span></h2>
+      <h2>ใบที่ต้องซ้อมอีก<span class="en" lang="en">Cards to repeat</span></h2>
       <ul class="replist" id="repList"></ul>
     </div>
     <p class="hint" id="doneNone"></p>
     <div class="donemeter" id="doneProg"></div>
     <div class="dock doneacts">
-      <button class="primary" type="button" id="nextBtn">ซ้อมอีกรอบ<span class="en">Again</span></button>
-      <button class="secondary" type="button" data-go="">เลือกชุดอื่น<span class="en">Other deck</span></button>
+      <button class="primary" type="button" id="nextBtn">ซ้อมอีกรอบ<span class="en" lang="en">Again</span></button>
+      <button class="secondary" type="button" data-go="">เลือกชุดอื่น<span class="en" lang="en">Other deck</span></button>
     </div>
   </section>
 
   <section id="v-help" class="wrap" hidden>
     <button class="backlink" type="button" id="helpBack"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>กลับ / Back</button>
-    <h1>วิธีใช้<span class="en">How to use</span></h1>
+    <h1>วิธีใช้<span class="en" lang="en">How to use</span></h1>
     <ol>
-      <li>เลือกชื่อตัวเอง แล้วเลือกชุดการ์ด<span class="en">Pick your name, then pick a deck.</span></li>
-      <li>อ่านด้านหน้า แล้วตอบออกเสียงเป็นภาษาอังกฤษ<span class="en">Read the front and answer out loud in English.</span></li>
-      <li>แตะการ์ดเพื่อดูคำตอบ แล้วกดตามจริงว่าจำได้หรือยัง<span class="en">Tap the card to see the answer, then be honest: Got it or Again.</span></li>
+      <li>เลือกชื่อตัวเอง แล้วเลือกชุดการ์ด<span class="en" lang="en">Pick your name, then pick a deck.</span></li>
+      <li>อ่านด้านหน้า แล้วตอบออกเสียงเป็นภาษาอังกฤษ<span class="en" lang="en">Read the front and answer out loud in English.</span></li>
+      <li>แตะการ์ดเพื่อดูคำตอบ แล้วกดตามจริงว่าจำได้หรือยัง<span class="en" lang="en">Tap the card to see the answer, then be honest: Got it or Again.</span></li>
     </ol>
-    <h2>ใช้มือถือเครื่องเดียวกัน<span class="en">Sharing one phone</span></h2>
-    <p>ความคืบหน้าแยกตามคน กดชื่อที่มุมขวาบนเพื่อเปลี่ยนคนซ้อม ปกติจะเห็นเฉพาะการ์ดที่ตัวเองต้องตอบ เปลี่ยนเป็น “ทุกคน” ได้ในหน้าชุดการ์ด<span class="en">Progress is kept per person. Tap the name at the top right to switch. You see your own cards first; switch to Everyone on the deck page.</span></p>
-    <h2>ระบบกล่อง<span class="en">The box system (Leitner)</span></h2>
+    <h2>ใช้มือถือเครื่องเดียวกัน<span class="en" lang="en">Sharing one phone</span></h2>
+    <p>ความคืบหน้าแยกตามคน กดชื่อที่มุมขวาบนเพื่อเปลี่ยนคนซ้อม ปกติจะเห็นเฉพาะการ์ดที่ตัวเองต้องตอบ เปลี่ยนเป็น “ทุกคน” ได้ในหน้าชุดการ์ด<span class="en" lang="en">Progress is kept per person. Tap the name at the top right to switch. You see your own cards first; switch to Everyone on the deck page.</span></p>
+    <h2>ระบบกล่อง<span class="en" lang="en">The box system (Leitner)</span></h2>
     <div class="box5" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-    <p>กด “จำได้แล้ว” การ์ดขึ้นไปกล่องถัดไปและจะโผล่ห่างขึ้น กด “ยังไม่ได้” การ์ดกลับไปกล่อง 1 และจะวนกลับมาอีกหลังจากนี้ 3 ใบ<span class="en">Got it moves a card up one box, so it comes back less often. Again sends it back to box 1, and you see it again after 3 more cards.</span></p>
+    <p>กด “จำได้แล้ว” การ์ดขึ้นไปกล่องถัดไปและจะโผล่ห่างขึ้น กด “ยังไม่ได้” การ์ดกลับไปกล่อง 1 และจะวนกลับมาอีกหลังจากนี้ 3 ใบ<span class="en" lang="en">Got it moves a card up one box, so it comes back less often. Again sends it back to box 1, and you see it again after 3 more cards.</span></p>
     <p class="hint">กล่อง 1 มาทุกรอบ กล่อง 2 มาทุก 2 รอบ กล่อง 3 ทุก 4 รอบ / Box 1 comes every round, box 2 every 2 rounds, box 3 every 4.</p>
-    <h2>ปุ่มเสริมของคำถามกรรมการ<span class="en">Judge-question extras</span></h2>
-    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-speaker"/></svg></span> ฟังคำถาม: มือถืออ่านคำถามเป็นภาษาอังกฤษให้ฟัง ซ้อมฟังเหมือนตอนกรรมการถามจริง<span class="en">Hear the question: the phone reads it aloud in English, so you practise listening like at the real judging.</span></p>
-    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span> จับเวลา: นับตั้งแต่เห็นคำถาม ครบ 30 วินาทีจะเปลี่ยนสี<span class="en">Timer: it starts when the question appears and changes colour at 30 seconds.</span></p>
-    <h2>ใช้แบบไม่มีเน็ต<span class="en">Offline</span></h2>
-    <p>เปิดหน้านี้ครั้งแรกตอนมีเน็ต ครั้งต่อไปใช้ได้แม้ไม่มีเน็ต ความคืบหน้าเก็บไว้ในเครื่องนี้เท่านั้น<span class="en">Open it once while online. After that it works offline. Progress is saved on this device only.</span></p>
-    <p><b>iPhone (Safari):</b> กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<span class="en">Tap Share, then Add to Home Screen.</span></p>
-    <p><b>Android (Chrome):</b> กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”<span class="en">Tap the ⋮ menu, then Add to Home screen or Install app.</span></p>
+    <h2>ปุ่มเสริมของคำถามกรรมการ<span class="en" lang="en">Judge-question extras</span></h2>
+    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-speaker"/></svg></span> ฟังคำถาม: มือถืออ่านคำถามเป็นภาษาอังกฤษให้ฟัง ซ้อมฟังเหมือนตอนกรรมการถามจริง<span class="en" lang="en">Hear the question: the phone reads it aloud in English, so you practise listening like at the real judging.</span></p>
+    <p><span class="inl"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span> จับเวลา: นับตั้งแต่เห็นคำถาม ครบ 30 วินาทีจะเปลี่ยนสี<span class="en" lang="en">Timer: it starts when the question appears and changes colour at 30 seconds.</span></p>
+    <h2>ใช้แบบไม่มีเน็ต<span class="en" lang="en">Offline</span></h2>
+    <p>เปิดหน้านี้ครั้งแรกตอนมีเน็ต ครั้งต่อไปใช้ได้แม้ไม่มีเน็ต ความคืบหน้าเก็บไว้ในเครื่องนี้เท่านั้น<span class="en" lang="en">Open it once while online. After that it works offline. Progress is saved on this device only.</span></p>
+    <p><b>iPhone (Safari):</b> กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”<span class="en" lang="en">Tap Share, then Add to Home Screen.</span></p>
+    <p><b>Android (Chrome):</b> กดเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก” หรือ “ติดตั้งแอป”<span class="en" lang="en">Tap the ⋮ menu, then Add to Home screen or Install app.</span></p>
     <p class="hint">บนคอมพิวเตอร์: Space = พลิก, → = จำได้แล้ว, ← = ยังไม่ได้ / On a computer: Space flips, → is Got it, ← is Again.</p>
     <p class="note">VoCare ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>VoCare does not translate Thai Sign Language or any official sign language, and it is not a medical device.</p>
   </section>
@@ -435,7 +411,7 @@ body[data-view=pick] footer,body[data-view=pick] header.top,body[data-view=study
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheetin">
     <div class="grab" aria-hidden="true"></div>
-    <div class="sheethead"><h2 id="sheetTitle">เปลี่ยนคนซ้อม<span class="en">Switch player</span></h2><button class="iconbtn" type="button" id="sheetClose" aria-label="ปิด / Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="sheethead"><h2 id="sheetTitle">ใครกำลังซ้อม?<span class="en" lang="en">Who's practising?</span></h2><button class="iconbtn" type="button" id="sheetClose" aria-label="ปิด / Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="plist" id="sheetList"></div>
     <p class="hint">ความคืบหน้าของแต่ละคนแยกกัน / Each player keeps their own progress.</p>
   </div>
@@ -547,7 +523,7 @@ function icon(name) {
   const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
   const u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
 }
-const en = (text, extra) => h('span', Object.assign({ class: 'en', text }, extra || {}));
+const en = (text, extra) => h('span', Object.assign({ class: 'en', lang: 'en', text }, extra || {}));
 const bi = (th, e) => [th, en(e)];
 const avatar = (p, size) => h('span', { class: 'av' + (size ? ' ' + size : ''), 'data-p': p.id, 'aria-hidden': 'true', text: p.en[0] });
 function meter(known, total) {
@@ -618,7 +594,7 @@ function renderHome() {
       h('span', { class: 'dname' }, d.th, en(d.en)),
       h('span', { class: 'dcount' }, String(cards.length), en('ใบ · cards')),
       meter(knownCount(p, cards), cards.length),
-      h('span', { class: 'go' }, started ? 'ซ้อมต่อ' : 'เริ่มซ้อม', en(started ? 'Continue' : 'Start'), icon('chev'))));
+      h('span', { class: 'go' }, ...((left) => left ? [`ซ้อมต่อ · เหลือ ${left} ใบ`, en(`Continue · ${left} left`)] : [started ? 'ซ้อมต่อ' : 'เริ่มซ้อม', en(started ? 'Continue' : 'Start')])((ls.get(pk(player, 'round:' + k), { queue: [] }).queue || []).length), icon('chev'))));
   }
   renderChip();
   show('home');
@@ -652,7 +628,9 @@ function renderSetup() {
   $('timerT').setAttribute('aria-checked', String(settings.timer));
   $('timerT').hidden = deck !== 'judge';
   const set = filtered();
-  $('startBtn').replaceChildren(set.length ? `เริ่มซ้อม ${set.length} ใบ` : 'ไม่มีการ์ดในตัวเลือกนี้', en(set.length ? `Start · ${set.length} cards` : 'No cards match these choices'));
+  const sv = savedRound();
+  $('startBtn').replaceChildren(...(sv ? [`ซ้อมต่อ · เหลือ ${sv.queue.length} ใบ`, en(`Continue · ${sv.queue.length} left`)]
+    : [set.length ? `เริ่มซ้อม ${set.length} ใบ` : 'ไม่มีการ์ดในตัวเลือกนี้', en(set.length ? `Start · ${set.length} cards` : 'No cards match these choices')]));
   $('startBtn').dataset.count = set.length;
   $('startBtn').disabled = !set.length;
   $('deckNote').hidden = !data.note; $('deckNote').textContent = data.note || '';
@@ -673,7 +651,26 @@ function setScope(scope) {
 let queue = [], set = [], flipped = false, busy = false, againIds = new Set(), cleared = new Set(), roundSize = 0, roundNo = 1;
 const due = (b, round) => round % Math.pow(2, b - 1) === 0; // box 1 every round, box 2 every 2nd, box 3 every 4th ...
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// The round in progress is saved per player and deck: vocare-cards:v2:p:<player>:round:<deck>.
+// It is only resumed when the deck choices (scope, group, shuffle) are the same as when it started.
+const roundKey = () => pk(player, 'round:' + deck);
+const roundSig = () => JSON.stringify([filt(), !!settings.shuffle]);
+function savedRound(d = deck) {
+  const r = ls.get(pk(player, 'round:' + d), null);
+  if (!r || !Array.isArray(r.queue) || !r.queue.length) return null;
+  if (d === deck && r.sig !== roundSig()) return null;
+  if (!r.queue.every((id) => DATA[d].cards.some((c) => c.id === id))) return null;
+  return r;
+}
+const saveRound = () => ls.set(roundKey(), { queue, again: [...againIds], cleared: [...cleared], size: roundSize, no: roundNo, sig: roundSig() });
 function startRound() {
+  const sv = savedRound();
+  if (sv) {
+    set = filtered(); queue = sv.queue.slice(); againIds = new Set(sv.again); cleared = new Set(sv.cleared); roundSize = sv.size; roundNo = sv.no;
+    const pl0 = playerById(player);
+    $('studyAv').replaceChildren(h('span', { class: 'av sm', 'data-p': pl0.id, role: 'img', 'aria-label': `${pl0.th} / ${pl0.en}`, text: pl0.en[0] }));
+    showCard(); return;
+  }
   const p = prog(deck);
   set = filtered();
   let list = [], tries = 0;
@@ -681,6 +678,7 @@ function startRound() {
   saveProg(deck, p);
   list = settings.shuffle ? shuffle(list.slice()) : list.slice().sort((a, b) => boxOf(p, a.id) - boxOf(p, b.id));
   queue = list.map((c) => c.id); againIds = new Set(); cleared = new Set(); roundSize = queue.length; roundNo = p.round;
+  saveRound();
   const pl = playerById(player);
   $('studyAv').replaceChildren(h('span', { class: 'av sm', 'data-p': pl.id, role: 'img', 'aria-label': `${pl.th} / ${pl.en}`, text: pl.en[0] }));
   showCard();
@@ -805,10 +803,12 @@ function answer(gotIt) {
   if (gotIt) { p.box[id] = Math.min(MAXBOX, boxOf(p, id) + 1); cleared.add(id); }
   else { p.box[id] = 1; againIds.add(id); queue.splice(Math.min(AGAIN_GAP, queue.length), 0, id); }
   saveProg(deck, p);
+  saveRound();
   showCard();
 }
 
 function finishRound() {
+  ls.del(roundKey());
   const p = prog(deck);
   p.round++; saveProg(deck, p);
   const k = knownCount(p, DATA[deck].cards);
@@ -905,7 +905,7 @@ $('resetBtn').onclick = () => { $('resetBox').hidden = false; $('resetBtn').hidd
 $('resetNo').onclick = () => { $('resetBox').hidden = true; $('resetBtn').hidden = false; $('resetBtn').focus(); };
 $('resetYes').onclick = () => {
   const p = playerById(player);
-  ls.del(pk(player, 'progress:' + deck)); renderSetup();
+  ls.del(pk(player, 'progress:' + deck)); ls.del(roundKey()); renderSetup();
   $('resetStatus').textContent = `ล้างความคืบหน้าของ${p.th}ในชุดนี้แล้ว / ${p.en}'s progress on this deck is cleared`;
   $('resetBtn').focus({ preventScroll: true });
 };
