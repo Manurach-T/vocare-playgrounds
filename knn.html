@@ -59,14 +59,28 @@ button .small{color:inherit}
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* show/hide rows: one short label, the long text inside (state kept per page in localStorage) */
+h1{font-size:25px;line-height:1.15}
+h1 span{font-size:16px!important;font-weight:500;display:block;margin-top:4px}
+details.x{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent;border-radius:12px}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+details.x[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.x>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.x>.xb{padding:2px 14px 6px}
+details.x .en{margin-top:0}
+.try{font-weight:600;font-size:16px;margin:10px 0 8px}
+.try span{font-weight:400;font-size:14px;color:#4a5268}
+footer details.x{background:none}
+@media (prefers-reduced-motion:reduce){details.x>summary::after{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><span>VoCare · หน้าลองเล่น 1 จาก 3 / Playground 1 of 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<div class="top"><span>VoCare · หน้าลองเล่น 1 จาก 3 / Playground 1 of 3</span><span class="badge">จำลอง / simulation</span></div>
 <h1>kNN: ท่ามือนี้ใกล้ท่าที่สอนไว้ท่าไหนที่สุด<br><span style="font-size:22px">kNN: which taught gesture is this hand closest to?</span></h1>
-<p>ถุงมือ VoCare มี flex sensor ที่นิ้วทั้ง 5 แต่ละนิ้วให้ตัวเลข 0 ถึง 4095 ยิ่งงอนิ้วมาก ตัวเลขยิ่งสูง เวลาสอนคำใหม่ ผู้ใช้ทำท่ามือของคำนั้น แล้วถุงมือเก็บตัวเลขไว้เป็นตัวอย่าง kNN (k-nearest neighbours) คือวิธีที่ถุงมือใช้ตัดสินว่าท่าตอนนี้คือคำอะไร ถุงมือเทียบท่ามือตอนนี้กับตัวอย่างทุกตัว แล้วเลือกตัวอย่างที่ใกล้ที่สุด ความห่างระหว่างสองท่าเรียกว่าระยะ d ยิ่ง d น้อย สองท่ายิ่งเหมือนกัน</p>
-<p class="en">The VoCare glove has a flex sensor on each of the 5 fingers. Each finger gives a number from 0 to 4095, and the more the finger bends, the higher the number. To teach the glove a word, the user makes the hand shape for it, and the glove stores the numbers as examples. kNN (k-nearest neighbours) is how the glove decides which word a hand shape is: it compares the hand right now with every stored example and picks the closest one. How far apart two hand shapes are is called the distance d. The smaller d is, the more alike they are.</p>
 
 <div class="tabs" role="group" aria-label="โหมด / Mode">
 <button id="tabDrag" aria-pressed="true">ลากจุดดู / Drag the point</button>
@@ -74,11 +88,9 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </div>
 
 <section id="paneDrag">
-<p>จอแสดงได้แค่ 2 มิติ ภาพด้านล่างจึงวาดแค่ 2 นิ้ว คือนิ้วที่ 1 (โป้ง) เป็นแกนนอน และนิ้วที่ 2 (ชี้) เป็นแกนตั้ง ถุงมือจริงคิดครบทั้ง 5 นิ้ว จุดสีต่าง ๆ คือตัวอย่างที่สอนไว้ คำละ 5 จุด ลองลากจุด "มือตอนนี้" (วงกลมขอบสีส้ม) ไปที่ต่าง ๆ เส้นสีส้มจะลากไปหาตัวอย่างที่ใกล้ที่สุด วงเส้นประรอบตัวอย่างนั้นมีรัศมี 450 ตัวเลข 450 นี้คือเกณฑ์ (threshold) หรือระยะไกลที่สุดที่ถุงมือยังนับว่าเป็นท่าเดียวกัน ถ้า "มือตอนนี้" อยู่ในวง ถุงมือจะพูดคำนั้น</p>
-<p class="en">A screen can only show 2 dimensions, so the chart below uses just 2 fingers: finger 1 (thumb) across and finger 2 (index) up. The real glove uses all 5. The coloured marks are taught examples, 5 for each word. Drag the "hand now" point (the circle with the orange edge) around. The orange line goes to the closest example, and the dashed circle around that example has a radius of 450. This 450 is the threshold: the farthest a hand shape can be and still count as the same gesture. If "hand now" is inside the circle, the glove speaks that word.</p>
+<p class="try">ลากจุด "มือตอนนี้" แล้วดูว่าใกล้คำไหน <span>/ drag the "hand now" dot and see the nearest word</span></p>
 
 <div class="plot"><svg id="plot" viewBox="0 0 400 400" role="img" aria-label="กราฟ 2 นิ้ว / Two-finger chart"></svg></div>
-<p class="small">ตัวอย่างทั้ง 15 จุดเป็นตัวเลขสมมติเพื่อการเรียน กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยตอนกำมือที่วัดจากถุงมือจริง (รายงานโครงงาน ตาราง 4.2) แกนทั้งสองแสดงแค่ช่วง 800 ถึง 3200 จากช่วงเต็ม 0 ถึง 4095 · All 15 examples are made-up numbers for learning. The "pain" (ปวด) group is placed around the real glove's average fist reading (project report, Table 4.2). Both axes show only 800 to 3200 of the full 0 to 4095 range.</p>
 
 <div class="res">
 <div class="num"><span>คำของตัวอย่างที่ใกล้ที่สุด / Word of the closest example</span><b id="outWord">–</b></div>
@@ -91,6 +103,17 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 <button id="goTaught">ย้ายไปใกล้ท่าที่สอนไว้ / Move near a taught gesture</button>
 <button id="goUntaught">ย้ายไปท่าที่ไม่ได้สอน / Move to an untaught gesture</button>
 </div>
+<details class="x" data-k="sim"><summary>จุดตัวอย่างเป็นค่าสมมติ / About these examples</summary><div class="xb">
+<p class="small">ตัวอย่างทั้ง 15 จุดเป็นตัวเลขสมมติเพื่อการเรียน กลุ่ม "ปวด" วางไว้รอบค่าเฉลี่ยตอนกำมือที่วัดจากถุงมือจริง (รายงานโครงงาน ตาราง 4.2) แกนทั้งสองแสดงแค่ช่วง 800 ถึง 3200 จากช่วงเต็ม 0 ถึง 4095 · All 15 examples are made-up numbers for learning. The "pain" (ปวด) group is placed around the real glove's average fist reading (project report, Table 4.2). Both axes show only 800 to 3200 of the full 0 to 4095 range.</p>
+</div></details>
+<details class="x" data-k="what"><summary>kNN คืออะไร / What kNN is</summary><div class="xb">
+<p>ถุงมือ VoCare มี flex sensor ที่นิ้วทั้ง 5 แต่ละนิ้วให้ตัวเลข 0 ถึง 4095 ยิ่งงอนิ้วมาก ตัวเลขยิ่งสูง เวลาสอนคำใหม่ ผู้ใช้ทำท่ามือของคำนั้น แล้วถุงมือเก็บตัวเลขไว้เป็นตัวอย่าง kNN (k-nearest neighbours) คือวิธีที่ถุงมือใช้ตัดสินว่าท่าตอนนี้คือคำอะไร ถุงมือเทียบท่ามือตอนนี้กับตัวอย่างทุกตัว แล้วเลือกตัวอย่างที่ใกล้ที่สุด ความห่างระหว่างสองท่าเรียกว่าระยะ d ยิ่ง d น้อย สองท่ายิ่งเหมือนกัน</p>
+<p class="en">The VoCare glove has a flex sensor on each of the 5 fingers. Each finger gives a number from 0 to 4095, and the more the finger bends, the higher the number. To teach the glove a word, the user makes the hand shape for it, and the glove stores the numbers as examples. kNN (k-nearest neighbours) is how the glove decides which word a hand shape is: it compares the hand right now with every stored example and picks the closest one. How far apart two hand shapes are is called the distance d. The smaller d is, the more alike they are.</p>
+</div></details>
+<details class="x" data-k="chart"><summary>วิธีอ่านกราฟ / How the chart works</summary><div class="xb">
+<p>จอแสดงได้แค่ 2 มิติ ภาพด้านล่างจึงวาดแค่ 2 นิ้ว คือนิ้วที่ 1 (โป้ง) เป็นแกนนอน และนิ้วที่ 2 (ชี้) เป็นแกนตั้ง ถุงมือจริงคิดครบทั้ง 5 นิ้ว จุดสีต่าง ๆ คือตัวอย่างที่สอนไว้ คำละ 5 จุด ลองลากจุด "มือตอนนี้" (วงกลมขอบสีส้ม) ไปที่ต่าง ๆ เส้นสีส้มจะลากไปหาตัวอย่างที่ใกล้ที่สุด วงเส้นประรอบตัวอย่างนั้นมีรัศมี 450 ตัวเลข 450 นี้คือเกณฑ์ (threshold) หรือระยะไกลที่สุดที่ถุงมือยังนับว่าเป็นท่าเดียวกัน ถ้า "มือตอนนี้" อยู่ในวง ถุงมือจะพูดคำนั้น</p>
+<p class="en">A screen can only show 2 dimensions, so the chart below uses just 2 fingers: finger 1 (thumb) across and finger 2 (index) up. The real glove uses all 5. The coloured marks are taught examples, 5 for each word. Drag the "hand now" point (the circle with the orange edge) around. The orange line goes to the closest example, and the dashed circle around that example has a radius of 450. This 450 is the threshold: the farthest a hand shape can be and still count as the same gesture. If "hand now" is inside the circle, the glove speaks that word.</p>
+</div></details>
 
 <h2>ระยะ d ตอนนี้ เทียบกับเกณฑ์ 450 / Your d compared with the 450 threshold</h2>
 <div class="scale" id="scale">
@@ -100,15 +123,21 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 <div class="tick" style="left:69.3%"></div><div class="tl" style="left:69.3%"><b>693</b><br>ไม่ได้สอน<br>untaught</div>
 <div class="dmark" id="dmark" style="left:30%">d</div>
 </div>
+<details class="x" data-k="real"><summary>ตัวเลขจริงของเรา: ทำไมเกณฑ์ 450 / Our real numbers: why 450</summary><div class="xb">
 <p class="small" style="margin-top:6px">เส้นนี้แสดงระยะ 0 ถึง 1000 ลูกศรด้านบนคือระยะ d ของจุด "มือตอนนี้" ส่วนขีด 207 และ 693 มาจากการทดสอบจริงที่อธิบายไว้ด้านล่าง<br>The line shows distances from 0 to 1000. The arrow above it marks the d of the "hand now" point. The 207 and 693 marks come from the real test described below.</p>
 <p>เราทดสอบกับถุงมือจริงเมื่อ 12/12/2026 โดยมีผู้สวมคนเดียว เมื่อทำท่าที่สอนไว้แล้ว ระยะ d ถึงตัวอย่างที่ใกล้ที่สุดไม่เกิน 207 เมื่อทำท่าที่ไม่ได้สอน ระยะ d อย่างน้อย 693 เราจึงตั้งเกณฑ์ไว้ตรงกลาง คือ (207 + 693) ÷ 2 = 450 ถ้าแม้แต่ตัวอย่างที่ใกล้ที่สุดยังห่างเกิน 450 ถุงมือจะขึ้นเครื่องหมาย "?" และไม่พูดอะไร</p>
 <p class="en">We tested the real glove on 12/12/2026 with one wearer. When the wearer made a taught gesture, d to the closest example was at most 207. When the wearer made an untaught hand shape, d was at least 693. So we put the threshold halfway between: (207 + 693) ÷ 2 = 450. If even the closest example is farther than 450, the glove shows "?" and says nothing.</p>
 <p class="small">ตัวเลข 207 และ 693 คิดจากนิ้วครบทั้ง 5 นิ้ว ส่วน d ในภาพด้านบนคิดจากแค่ 2 นิ้ว · The 207 and 693 values use all 5 fingers. The d in the chart above uses only 2.</p>
+</div></details>
 </section>
 
 <section id="paneCalc" class="calc" hidden>
+<p class="try">คิด d ทีละขั้น แล้วกดตรวจคำตอบ <span>/ work out d step by step, then check</span></p>
+<p class="formula">d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²]</p>
+<details class="x" data-k="formula"><summary>สูตรนี้มาจากไหน / About the formula</summary><div class="xb">
 <p>ลองคิดระยะ d เองทีละขั้น ใช้เครื่องคิดเลขได้ สูตรคือ d = √[(a₁−b₁)² + (a₂−b₂)² + (a₃−b₃)² + (a₄−b₄)² + (a₅−b₅)²] โดย a คือตัวเลขของท่าใหม่ b คือตัวเลขของตัวอย่างที่สอนไว้ และเลข 1 ถึง 5 ที่ห้อยท้ายคือนิ้วที่ 1 ถึง 5 สูตรนี้คือทฤษฎีบทพีทาโกรัส แต่ใช้ผลต่าง 5 ค่าแทน 2 ค่า</p>
 <p class="en">Work out the distance d yourself, step by step. You can use a calculator. The formula is d = √[(a₁−b₁)² + (a₂−b₂)² + … + (a₅−b₅)²], where a is the new gesture's number, b is the taught example's number, and the small 1 to 5 stand for fingers 1 to 5. It is Pythagoras' theorem with 5 differences instead of 2.</p>
+</div></details>
 <div class="presets">
 <button id="p1" aria-pressed="true">ข้อ 1: ท่า A เทียบกับ "ปวด"<br><span class="small">Question 1: gesture A vs "pain"</span></button>
 <button id="p2" aria-pressed="false">ข้อ 2: ท่า B เทียบกับ "สบายดี"<br><span class="small">Question 2: gesture B vs "fine"</span></button>
@@ -117,7 +146,10 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 
 <div class="step">
 <h3>ขั้น 1 และ 2: หาผลต่าง a − b แล้วยกกำลังสอง / Steps 1 and 2: find a − b, then square it</h3>
+<p class="small">เติมช่องผลต่างและยกกำลังสอง / Fill in Difference and Squared</p>
+<details class="x" data-k="fill"><summary>วิธีกรอก / How to fill it in</summary><div class="xb">
 <p class="small">ช่อง a และ b เติมไว้ให้แล้ว ให้เติมคำตอบในช่องผลต่างและช่องยกกำลังสอง ถ้าอยากลองตัวเลขของตัวเอง แก้ช่อง a และ b ได้ · The a and b boxes are filled in for you. Write your answers in the Difference and Squared boxes. To try your own numbers, change a and b.</p>
+</div></details>
 <table>
 <thead><tr><th>นิ้ว<br>Finger</th><th>a (ท่าใหม่)<br>a (new)</th><th>b (ตัวอย่าง)<br>b (example)</th><th>ผลต่าง a − b<br>Difference</th><th>ยกกำลังสอง<br>Squared</th></tr></thead>
 <tbody id="rows"></tbody>
@@ -141,8 +173,11 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </section>
 
 <footer>
+VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์ · not a sign-language translator, not a medical device
+<details class="x" data-k="about"><summary>เกี่ยวกับหน้านี้ / About this page</summary><div class="xb">
 หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ตัวเลขที่บอกว่าเป็นค่าจริงมาจากรายงานโครงงาน (paper) และไฟล์ตั้งค่าในโค้ดของถุงมือ (config.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
 This page is a simulation for learning. The numbers marked as real come from the project report (paper) and the glove's settings file (config.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+</div></details>
 </footer>
 </main>
 
@@ -394,6 +429,12 @@ $("ans4").onclick = () => { const d = Math.round(Math.sqrt(total())); $("root").
 window.__calc = { total, load };
 load("p1");
 }
+</script>
+<script>
+// show/hide rows remember open or closed on this device
+(() => { const K = 'vocare-knn:v1:open'; let s = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k]) d.open = true;
+    d.addEventListener('toggle', () => { if (d.open) s[d.dataset.k] = 1; else delete s[d.dataset.k]; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
 </script>
 </body>
 </html>

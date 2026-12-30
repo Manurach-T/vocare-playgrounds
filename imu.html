@@ -41,22 +41,37 @@ svg{display:block;width:100%;height:auto}
 input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .yaw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
 footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--line);padding-top:12px}
+
+/* show/hide rows: one short label, the long text inside (state kept per page in localStorage) */
+h1{font-size:25px;line-height:1.15}
+h1 span{font-size:16px!important;font-weight:500;display:block;margin-top:4px}
+details.x{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.x>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent;border-radius:12px}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+details.x[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.x>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details.x>.xb{padding:2px 14px 6px}
+details.x .en{margin-top:0}
+.try{font-weight:600;font-size:16px;margin:10px 0 8px}
+.try span{font-weight:400;font-size:14px;color:#4a5268}
+footer details.x{background:none}
+@media (prefers-reduced-motion:reduce){details.x>summary::after{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><span>VoCare · หน้าลองเล่น 2 จาก 3 / Playground 2 of 3</span><span class="badge">การจำลองเพื่อการเรียนรู้ / A simulation for learning</span></div>
+<div class="top"><span>VoCare · หน้าลองเล่น 2 จาก 3 / Playground 2 of 3</span><span class="badge">จำลอง / simulation</span></div>
 <h1>มือเอียงแค่ไหน ดูได้จากแรงโน้มถ่วง<br><span style="font-size:22px">How tilted is the hand? Gravity tells us</span></h1>
-<p>IMU คือเซนเซอร์ที่วัดการเอียงและการหมุน ถุงมือ VoCare มี IMU ติดอยู่ที่หลังมือ และมือถือก็มีเซนเซอร์แบบเดียวกันอยู่ข้างใน หน้านี้ใช้เซนเซอร์ของมือถือให้ลองดูว่าการวัดมุมเอียงทำงานอย่างไร หน้านี้มีท่าตัวอย่าง 2 ท่า คือ "คุณ" (มือแบนขนานพื้น ชี้ไปข้างหน้า) กับ "ฉัน" (ชี้เข้าหาตัว มือจึงเอียงขึ้น) ถ้ามุมเอียงตอนนี้ห่างจากท่าไหนไม่เกิน 35° หน้านี้จะบอกว่าตรงกับท่านั้น</p>
-<p class="en">An IMU (inertial measurement unit) is a sensor that measures tilt and turning. The VoCare glove has one on the back of the hand, and your phone has the same kind of sensor inside. This page uses your phone's sensor to show how tilt is measured. There are two example poses: "you" (คุณ: hand level, pointing forward) and "me" (ฉัน: pointing at yourself, so the hand tilts up). If the current tilt is within 35° of a pose, the page shows that pose as a match.</p>
-<div class="warn">เราเพิ่ม IMU ให้ถุงมือหลังจากส่งรายงานโครงงาน (paper) ไปแล้ว จึงยังไม่ได้วัดว่าถุงมือจำคำที่ต้องใช้มุมเอียงได้แม่นยำแค่ไหน<br>We added the IMU to the glove after submitting the project report (paper), so we have not yet measured how accurately the glove recognises words that depend on tilt.</div>
+<p class="try">เอียงมือถือ แล้วดูมุมเอียงกับท่า "คุณ" และ "ฉัน" <span>/ tilt the phone and watch the angle to "you" and "me"</span></p>
 
 <button class="main" id="start">กดเพื่อใช้เซนเซอร์ของมือถือ / Use my phone's motion sensor</button>
 <p class="status" id="status">ถ้าเปิดบนคอมพิวเตอร์ ให้ใช้แถบเลื่อนด้านล่างแทน · On a computer, use the sliders further down instead.</p>
+<details class="x" data-k="sensor"><summary>เซนเซอร์ไม่ทำงาน? / Sensor not working?</summary><div class="xb">
 <p class="small">บนมือถือ ให้เปิดหน้านี้ใน Safari หรือ Chrome ถ้าเปิดในแอป Claude หน้าเว็บจะอ่านเซนเซอร์ไม่ได้ · On a phone, open this page in Safari or Chrome. Inside the Claude app, the page cannot read the sensor.</p>
+</div></details>
 
 <div class="pic"><svg id="pic" viewBox="0 0 400 350" role="img" aria-label="มือถือกับลูกศรแรงโน้มถ่วง / Phone and gravity arrow"></svg></div>
-<p class="small" style="margin-top:6px">ภาพคือมือถือมองจากด้านบน ลูกศรสีส้มชี้ไปทางที่แรงโน้มถ่วงดึง เมื่อมองบนหน้าจอ ถ้ามือถือวางราบ แรงโน้มถ่วงจะดึงทะลุจอลงไปตรง ๆ จึงเห็นเป็นวงกลมมีกากบาทแทนลูกศร วงนอกที่มีตัวอักษร N E S W คือทิศเข็มทิศ ซึ่งไม่ได้ใช้คิดมุมเอียง · The picture shows the phone from above. The orange arrow points the way gravity pulls, as seen on the screen. When the phone lies flat, gravity pulls straight through the screen, so you see a circle with a cross instead of an arrow. The outer ring with N, E, S and W is the compass direction, which is not used to work out tilt.</p>
 
 <div class="nums">
 <div class="num"><span>มุมเอียงจากแนวราบ / Tilt from flat</span><b id="tilt">–</b></div>
@@ -65,10 +80,23 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 </div>
 <div id="card" class="card" aria-live="polite"></div>
 <div class="yaw" id="yaw">หันซ้ายขวา (yaw): – · Turning left or right (yaw): –</div>
+<p class="small" style="margin-top:8px">ยังไม่ได้วัดความแม่นยำของคำที่ใช้มุมเอียง / Tilt accuracy not measured yet</p>
+<details class="x" data-k="pic"><summary>วิธีอ่านภาพ / How to read the picture</summary><div class="xb">
+<p class="small" style="margin-top:6px">ภาพคือมือถือมองจากด้านบน ลูกศรสีส้มชี้ไปทางที่แรงโน้มถ่วงดึง เมื่อมองบนหน้าจอ ถ้ามือถือวางราบ แรงโน้มถ่วงจะดึงทะลุจอลงไปตรง ๆ จึงเห็นเป็นวงกลมมีกากบาทแทนลูกศร วงนอกที่มีตัวอักษร N E S W คือทิศเข็มทิศ ซึ่งไม่ได้ใช้คิดมุมเอียง · The picture shows the phone from above. The orange arrow points the way gravity pulls, as seen on the screen. When the phone lies flat, gravity pulls straight through the screen, so you see a circle with a cross instead of an arrow. The outer ring with N, E, S and W is the compass direction, which is not used to work out tilt.</p>
+</div></details>
+<details class="x" data-k="what"><summary>IMU คืออะไร / What an IMU is</summary><div class="xb">
+<p>IMU คือเซนเซอร์ที่วัดการเอียงและการหมุน ถุงมือ VoCare มี IMU ติดอยู่ที่หลังมือ และมือถือก็มีเซนเซอร์แบบเดียวกันอยู่ข้างใน หน้านี้ใช้เซนเซอร์ของมือถือให้ลองดูว่าการวัดมุมเอียงทำงานอย่างไร หน้านี้มีท่าตัวอย่าง 2 ท่า คือ "คุณ" (มือแบนขนานพื้น ชี้ไปข้างหน้า) กับ "ฉัน" (ชี้เข้าหาตัว มือจึงเอียงขึ้น) ถ้ามุมเอียงตอนนี้ห่างจากท่าไหนไม่เกิน 35° หน้านี้จะบอกว่าตรงกับท่านั้น</p>
+<p class="en">An IMU (inertial measurement unit) is a sensor that measures tilt and turning. The VoCare glove has one on the back of the hand, and your phone has the same kind of sensor inside. This page uses your phone's sensor to show how tilt is measured. There are two example poses: "you" (คุณ: hand level, pointing forward) and "me" (ฉัน: pointing at yourself, so the hand tilts up). If the current tilt is within 35° of a pose, the page shows that pose as a match.</p>
+</div></details>
+<details class="x" data-k="limit"><summary>ข้อจำกัด / The limit</summary><div class="xb">
+<div class="warn">เราเพิ่ม IMU ให้ถุงมือหลังจากส่งรายงานโครงงาน (paper) ไปแล้ว จึงยังไม่ได้วัดว่าถุงมือจำคำที่ต้องใช้มุมเอียงได้แม่นยำแค่ไหน<br>We added the IMU to the glove after submitting the project report (paper), so we have not yet measured how accurately the glove recognises words that depend on tilt.</div>
+</div></details>
 
 <h2>บันทึกท่าของเธอเอง / Save your own poses</h2>
+<details class="x" data-k="save"><summary>บันทึกท่าทำงานอย่างไร / How saving works</summary><div class="xb">
 <p>ตอนเริ่ม ท่า "คุณ" และ "ฉัน" เป็นค่าสมมติ "คุณ" คือมือถือวางราบ ส่วน "ฉัน" คือเอียงขึ้น 80° ลองถือมือถือทำทีละท่า แล้วกดปุ่มบันทึกของท่านั้น หน้านี้จะจำท่าของเธอไว้ในเครื่องนี้</p>
 <p class="en">At the start, "you" and "me" are made-up poses: "you" is the phone lying flat, and "me" is tilted up 80°. Hold your phone in each pose and press that pose's save button. The page remembers your poses on this device.</p>
+</div></details>
 <div class="save">
 <button id="saveYou">บันทึกท่านี้เป็น "คุณ"<br>Save this pose as "you"</button>
 <button id="saveMe">บันทึกท่านี้เป็น "ฉัน"<br>Save this pose as "me"</button>
@@ -86,20 +114,27 @@ footer{margin-top:30px;font-size:13px;color:#4a5268;border-top:1px solid var(--l
 <input type="range" id="sa" min="0" max="359" value="0">
 </div>
 
-<h2>ลองทำ 3 อย่าง / Try 3 things</h2>
+<details class="x" data-k="try3"><summary>ลองทำ 3 อย่าง / Try 3 things</summary><div class="xb">
 <p>1) วางมือถือบนหลังมือ ให้จอหงายขึ้น มือแบนขนานพื้น แล้วชี้นิ้วไปข้างหน้า นี่คือท่า "คุณ"<br>2) หันนิ้วกลับมาชี้ที่ตัวเอง มือจะเอียงขึ้น นี่คือท่า "ฉัน" ดูว่ามุมของสองท่าห่างกันกี่องศา<br>3) ถือท่าใดท่าหนึ่งค้างไว้ แล้วหมุนตัวไปรอบ ๆ ค่า "หันซ้ายขวา" จะเปลี่ยน แต่มุมเอียงแทบไม่เปลี่ยน</p>
 <p class="en">1) Put the phone on the back of your hand, screen up, with your hand level. Point forward. This is "you".<br>2) Turn your finger to point at yourself. Your hand tilts up. This is "me". Check how many degrees apart the two poses are.<br>3) Hold one pose and turn your whole body around. The yaw (turning) number changes, but the tilt numbers hardly move.</p>
+</div></details>
 
-<h2>ถุงมือใช้หลักเดียวกัน / The glove works the same way</h2>
+<details class="x" data-k="how"><summary>ถุงมือใช้หลักเดียวกัน / How the glove does it</summary><div class="xb">
 <p>IMU ของถุงมือคือเซนเซอร์ BNO086 ที่ติดอยู่ที่หลังมือ เซนเซอร์นี้วัดแรงโน้มถ่วงตามแกนทั้ง 3 ของมือ แบบเดียวกับที่มือถือกำลังวัดอยู่ตอนนี้ แรงโน้มถ่วงดึงลงพื้นเสมอ เมื่อรู้ว่าแรงนี้ดึงไปทางไหนเทียบกับมือ ถุงมือก็รู้ว่ามือเอียงอยู่อย่างไร ถุงมือใช้แค่ทิศของแรงโน้มถ่วง ไม่ใช้ทิศเข็มทิศ ผู้ใช้จะหันไปทางไหน มุมเอียงก็ยังเท่าเดิม</p>
 <p class="en">The glove's IMU is a BNO086 sensor on the back of the hand. It measures gravity along the hand's 3 axes, the same way your phone is doing now. Gravity always pulls toward the ground, so the direction of that pull, compared with the hand, tells the glove how the hand is tilted. The glove uses only the direction of gravity, not the compass direction, so the tilt stays the same whichever way the wearer faces.</p>
+</div></details>
+<details class="x" data-k="real"><summary>ตัวเลขจริงของเรา / Our real numbers</summary><div class="xb">
 <p>ผลที่เราวัดบนถุงมือจริงเมื่อ 26/12/2026: ท่า "คุณ" กับ "ฉัน" ห่างกัน 79 ถึง 89° ทำท่าเดิมซ้ำแต่ละครั้งต่างกันไม่เกิน 10° และเมื่อผู้สวมหมุนตัวไป 90° มุมเอียงยังเท่าเดิม ถุงมือตั้งค่าไว้ว่าจะนำคำที่สอนไว้มาเทียบ ก็ต่อเมื่อมือเอียงต่างจากตอนสอนคำนั้นไม่เกิน 35°</p>
 <p class="en">What we measured on the real glove on 26/12/2026: "you" and "me" were 79 to 89° apart, repeats of the same pose stayed within 10° of each other, and when the wearer turned 90° the tilt stayed the same. The glove is set to compare a taught word only when the hand's tilt is within 35° of the tilt it had when that word was taught.</p>
 <p class="small">บนถุงมือ มุมเอียงใช้คัดก่อนว่าจะเทียบกับคำไหนบ้าง จากนั้นถุงมือจึงเทียบตัวเลขของ 5 นิ้วด้วย kNN (หาตัวอย่างที่ใกล้ที่สุด ดูหน้าลองเล่นที่ 1) หน้านี้แสดงเฉพาะส่วนมุมเอียง · On the glove, tilt first narrows down which taught words to compare. Then the glove compares the 5 finger numbers with kNN (finding the closest taught example; see playground 1). This page shows only the tilt part.</p>
+</div></details>
 
 <footer>
+VoCare ไม่ได้แปลภาษามือไทย และไม่ใช่อุปกรณ์การแพทย์ · not a sign-language translator, not a medical device
+<details class="x" data-k="about"><summary>เกี่ยวกับหน้านี้ / About this page</summary><div class="xb">
 หน้านี้เป็นการจำลองเพื่อการเรียนรู้ ใช้เซนเซอร์ของมือถือแทน IMU ของถุงมือ ตัวเลขจริงมาจากไฟล์โค้ดของถุงมือ (config.py และ orientation.py) · VoCare จำท่ามือที่ผู้ใช้สอนไว้เอง ไม่ได้แปลภาษามือไทยหรือภาษามือทางการใด ๆ และไม่ใช่อุปกรณ์การแพทย์<br>
 This page is a simulation for learning. It uses the phone's sensor in place of the glove's IMU. The real numbers come from the glove's code files (config.py and orientation.py). VoCare recognises hand shapes that the user teaches it. It does not translate Thai Sign Language or any official sign language, and it is not a medical device.
+</div></details>
 </footer>
 </main>
 
@@ -243,6 +278,12 @@ $("resetPoses").onclick = () => { poses = { you: EXAMPLE.you.slice(), me: EXAMPL
 window.__imu = { down, angle, get cur() { return cur; }, get poses() { return poses; } };
 fromSliders();
 }
+</script>
+<script>
+// show/hide rows remember open or closed on this device
+(() => { const K = 'vocare-imu:v1:open'; let s = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+  document.querySelectorAll('details.x[data-k]').forEach((d) => { if (s[d.dataset.k]) d.open = true;
+    d.addEventListener('toggle', () => { if (d.open) s[d.dataset.k] = 1; else delete s[d.dataset.k]; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} }); }); })();
 </script>
 </body>
 </html>
